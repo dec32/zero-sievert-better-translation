@@ -1,53 +1,16 @@
 # zero-sievert-better-translation
 
-Multilingual translation mods for ZERO Sievert. Requires Python 3.12+ and just.
+Multilingual translation mods for ZERO Sievert.
 
-Copy `.env.example` to `.env`; set `TARGET_LANG` to an official language ID and `GAME_DIR` to your Steam game directory.
+Requires Python 3.12+ and just. Copy `.env.example` to `.env` and set `TARGET_LANG` and `GAME_DIR`.
 
 ```sh
-just init                  # Import official files and sync progress
-just next                  # Export the next 20 tasks
-just next 10 npc.bark.      # Select a smaller batch by Descriptor prefix
-just check                 # Check final text and export reports
-just status                # Summarize progress and issues
-just mark <key> draft      # Record a completed draft
-just mark <key> reviewed   # Record a separate review
-just build                 # Check and build dist/<lang>/
-just install               # Rebuild and install into the game
-just test                  # Run tests
+just init       # Initialize the selected language
+just build      # Build dist/<lang>/
+just install    # Build and install the mod
+just --list     # Show all commands
 ```
 
-## Files
+Enable the mod and select its language in the game settings.
 
-```text
-vanilla/languages/<lang>/        Official sources
-translation/<lang>/<lang>.csv   Pending translations and custom overrides; official five columns
-translation/<lang>/glossary.csv  Key,Text
-translation/<lang>/regex.csv     Pattern,Replacement
-translation/<lang>/progress.csv  Descriptor,Status,Note
-work/<lang>/next.json            Agent tasks with source, context, final text, and feedback
-work/<lang>/issues.csv           Quality findings
-work/<lang>/regex-changes.csv    Per-rule matches and before/after text
-work/<lang>/report.json          Counts and summary
-dist/<lang>/                    Built mod
-```
-
-Init seeds official gaps with English for translation. Add official rows and edit `Text`; remove a row to use its official text.
-Build merges by `Descriptor`, expands `{key}`, then applies Python regex rules in file order to final `Text`.
-Use `{{` and `}}` for literal braces and `\g<1>` for regex replacement groups.
-
-## Review
-
-`progress.csv` tracks every official entry. Use these statuses:
-
-- `todo`: needs translation.
-- `draft`: awaits review, including inherited official text.
-- `reviewed`: final text has been reviewed.
-
-Write Note in the target language. Set affected entries to `draft` when changing translations, terms, or regex; mark them `reviewed` after review.
-
-Checks block newly introduced placeholder/tag errors. English seeds, number differences, length hints, line breaks, and inherited official problems are reported for assessment. Checks guide review; mark the final text reviewed after assessing its meaning and wording.
-
-Read `next.json`, translate a small batch, run `check`, inspect the reports, then review and mark entries. Files in `work/` are local reports; commit translation and progress files.
-
-After installing, enable the mod and select its language. Confirm font and translation licenses before publishing.
+See the [translation skill](.agents/skills/translate/SKILL.md) for the agent workflow.
