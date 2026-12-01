@@ -1,0 +1,7 @@
+vanilla/
+dist/
+tests/
+.env
+__pycache__/
+*.pyc
+/work/
