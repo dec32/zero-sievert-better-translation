@@ -24,8 +24,7 @@ vanilla/languages/<lang>/        Official sources
 translation/<lang>/<lang>.csv   Pending translations and custom overrides; official five columns
 translation/<lang>/glossary.csv  Key,Text
 translation/<lang>/regex.csv     Pattern,Replacement
-translation/<lang>/progress.csv  Descriptor,Status,TextHash,Note
-translation/<lang>/progress.md   Batch context and shared decisions
+translation/<lang>/progress.csv  Descriptor,Status,Note
 work/<lang>/next.json            Agent tasks with source, context, final text, and feedback
 work/<lang>/issues.csv           Quality findings
 work/<lang>/regex-changes.csv    Per-rule matches and before/after text
@@ -43,13 +42,11 @@ Use `{{` and `}}` for literal braces and `\g<1>` for regex replacement groups.
 
 - `todo`: needs translation.
 - `draft`: awaits review, including inherited official text.
-- `needs_changes`: needs correction or renewed review.
 - `reviewed`: final text has been reviewed.
-- `verified`: reviewed text has been checked in game; record evidence in Note.
 
-Write Note and batch documents in the target language. Use `mark` for reviewed/verified entries so TextHash records the final text. Changes through overrides, terms, or regex invalidate the review. `status`, `check`, and `next` show the effective state; `init` saves it while preserving notes.
+Write Note in the target language. Set affected entries to `draft` when changing translations, terms, or regex; mark them `reviewed` after review.
 
-Checks block newly introduced placeholder/tag errors. English seeds, number differences, length hints, line breaks, stale reviews, and inherited official problems are reported for assessment. Warnings and a successful build describe technical results; review and in-game verification remain separate steps.
+Checks block newly introduced placeholder/tag errors. English seeds, number differences, length hints, line breaks, and inherited official problems are reported for assessment. Checks guide review; mark the final text reviewed after assessing its meaning and wording.
 
 Read `next.json`, translate a small batch, run `check`, inspect the reports, then review and mark entries. Files in `work/` are local reports; commit translation and progress files.
 

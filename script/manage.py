@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME_FIELDS = ["Number", "Descriptor", "Context", "CharLimit", "Text"]
 GLOSSARY_FIELDS = ["Key", "Text"]
 REGEX_FIELDS = ["Pattern", "Replacement"]
-PROGRESS_FIELDS = ["Descriptor", "Status", "TextHash", "Note"]
-STATUSES = ("todo", "draft", "needs_changes", "reviewed", "verified")
+PROGRESS_FIELDS = ["Descriptor", "Status", "Note"]
+STATUSES = ("todo", "draft", "reviewed")
 PLACEHOLDERS = re.compile(r"\[[A-Z][A-Z0-9_]*\]|%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdif]|</?[A-Za-z_][A-Za-z0-9_]*(?:=[^<>]*)?>")
 
 
@@ -183,10 +183,6 @@ def regex_result(rows, rules):
     return result, changes
 
 
-def text_hash(text):
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
 def load_progress(path):
     if not path.exists():
         return {}
@@ -194,20 +190,15 @@ def load_progress(path):
     for row in rows:
         if row["Status"] not in STATUSES:
             raise ValueError(f"{path}: {row['Descriptor']}: invalid Status {row['Status']}; use {', '.join(STATUSES)}")
-        if row["TextHash"] and not re.fullmatch(r"[a-f0-9]{64}", row["TextHash"]):
-            raise ValueError(f"{path}: {row['Descriptor']}: invalid TextHash; use mark to record a review")
     return {row["Descriptor"]: row for row in rows}
 
 
 def review_state(row, progress, official, source, locale):
     status = progress["Status"] if progress else ("todo" if not official.strip() and source.strip() else "draft")
     seed = locale != "english" and bool(source.strip()) and not official.strip() and row["Text"].strip() == source.strip()
-    stale = bool(progress and status in {"reviewed", "verified"} and progress["TextHash"] != text_hash(row["Text"]))
-    if stale:
-        status = "needs_changes"
     if seed or (not row["Text"].strip() and source.strip()):
         status = "todo"
-    return status, stale, seed
+    return status, seed
 
 
 def inspect_translation(locale):
@@ -233,12 +224,10 @@ def inspect_translation(locale):
         source = sources.get(key, {}).get("Text", "")
         original = originals[key]["Text"]
         current = progress.get(key)
-        state, stale, seed = review_state(row, current, original, source, locale)
+        state, seed = review_state(row, current, original, source, locale)
         states[key] = state
         if current is None:
             issue("warning", key, "progress_missing", "Run just init to create the progress entry")
-        if stale:
-            issue("warning", key, "review_stale", "Final text changed after review; review again and run mark")
         if seed:
             issue("warning", key, "untranslated", "English seed text still needs translation")
         if source.strip() and not text.strip():
@@ -251,14 +240,14 @@ def inspect_translation(locale):
                 issue(severity, key, "placeholders", f"Expected {dict(expected)}, found {dict(actual)}; preserve game variables and tags")
             numbers = lambda value: Counter(re.findall(r"[+-]?\d+(?:[.,]\d+)?%?", PLACEHOLDERS.sub("", value)))
             if numbers(source) != numbers(text):
-                issue("warning", key, "numbers", "Numbers/signs/percentages differ from English; verify the game meaning")
+                issue("warning", key, "numbers", "Numbers/signs/percentages differ from English; check against the source meaning")
             if source.count("\\n") != text.count("\\n") or source.count("\n") != text.count("\n"):
                 issue("warning", key, "linebreaks", "Line breaks differ from English; check the intended layout")
             if locale != "english" and text.strip() == source.strip() and re.search(r"[A-Za-z]{3}", source) and not seed:
                 issue("warning", key, "same_as_english", "Confirm this is an intentional name or untranslated text")
         limit = row["CharLimit"]
         if limit.isdigit() and int(limit) > 0 and len(text) > int(limit):
-            issue("warning", key, "length", f"{len(text)} characters exceed the hint {limit}; check in game")
+            issue("warning", key, "length", f"{len(text)} characters exceed the hint {limit}; assess the text layout")
     return {"locale": locale, "folder": folder, "work": work, "official": official, "sources": sources,
             "final": final, "glossary": glossary, "progress": progress, "states": states,
             "issues": issues, "regex_changes": changes, "rules": rules}
@@ -275,7 +264,7 @@ def sync_progress(data):
         else:
             source = data["sources"].get(key, {}).get("Text", "")
             state = "todo" if not original[key].strip() and source.strip() else "draft"
-            rows.append({"Descriptor": key, "Status": state, "TextHash": "", "Note": ""})
+            rows.append({"Descriptor": key, "Status": state, "Note": ""})
     write_csv(data["folder"] / "progress.csv", PROGRESS_FIELDS, rows)
 
 
@@ -336,10 +325,6 @@ def init(locale, language, game):
         pending = pending_rows(base, english)
         write_csv(work, GAME_FIELDS, pending)
         print(f"Initialized {locale}: {len(pending)} pending translations for {len(base)} official entries")
-    # Agents write this document in the target language.
-    progress = work.parent / "progress.md"
-    if not progress.exists():
-        progress.write_text("", encoding="utf-8")
     glossary = work.parent / "glossary.csv"
     if not glossary.exists():
         write_csv(glossary, GLOSSARY_FIELDS, [])
@@ -420,8 +405,8 @@ def next_tasks(locale, limit=20, prefix=""):
     save_report(data)
     if limit < 1 or limit > 200:
         raise ValueError("Use a limit between 1 and 200")
-    priority = {"todo": 0, "needs_changes": 1, "draft": 2, "reviewed": 3, "verified": 4}
-    candidates = [row for row in data["final"] if row["Descriptor"].startswith(prefix) and data["states"][row["Descriptor"]] not in {"reviewed", "verified"}]
+    priority = {"todo": 0, "draft": 1, "reviewed": 2}
+    candidates = [row for row in data["final"] if row["Descriptor"].startswith(prefix) and data["states"][row["Descriptor"]] != "reviewed"]
     errors = {item["Descriptor"] for item in data["issues"] if item["Severity"] == "error"}
     candidates.sort(key=lambda row: (row["Descriptor"] not in errors, priority[data["states"][row["Descriptor"]]]))
     official = {row["Descriptor"]: row for row in data["official"]}
@@ -448,23 +433,21 @@ def mark(locale, descriptor, new_status, note=None):
         raise ValueError(f"Unknown Descriptor: {descriptor}")
     if new_status not in STATUSES:
         raise ValueError(f"Unknown status: {new_status}")
-    current = data["progress"].get(descriptor, {"Descriptor": descriptor, "Status": "draft", "TextHash": "", "Note": ""})
+    current = data["progress"].get(descriptor, {"Descriptor": descriptor, "Status": "draft", "Note": ""})
     message = current["Note"] if note is None else note
-    if new_status in {"reviewed", "verified"}:
+    if new_status == "reviewed":
         blocking = [i for i in data["issues"] if i["Descriptor"] == descriptor and (i["Severity"] == "error" or i["Code"] in {"untranslated", "placeholders"})]
         if blocking:
             raise ValueError(f"{descriptor}: resolve {', '.join(i['Code'] for i in blocking)} before marking reviewed")
-    if new_status == "verified" and (data["states"][descriptor] not in {"reviewed", "verified"} or not message.strip()):
-        raise ValueError("Mark reviewed first and record in-game verification evidence in Note")
     sync_progress(data)
     progress_path = data["folder"] / "progress.csv"
     rows = read_csv(progress_path, PROGRESS_FIELDS)
     for row in rows:
         if row["Descriptor"] == descriptor:
-            row.update(Status=new_status, TextHash=text_hash(final[descriptor]["Text"]) if new_status in {"reviewed", "verified"} else "", Note=message)
+            row.update(Status=new_status, Note=message)
     write_csv(progress_path, PROGRESS_FIELDS, rows)
     print(f"{descriptor}: {new_status}. Progress: {progress_path}")
-    warnings = sorted({i["Code"] for i in data["issues"] if i["Descriptor"] == descriptor and i["Severity"] == "warning" and i["Code"] not in {"progress_missing", "review_stale"}})
+    warnings = sorted({i["Code"] for i in data["issues"] if i["Descriptor"] == descriptor and i["Severity"] == "warning" and i["Code"] != "progress_missing"})
     if warnings:
         print("Review findings: " + ", ".join(warnings) + "; record decisions in progress.csv Note")
 

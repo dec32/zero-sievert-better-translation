@@ -31,7 +31,7 @@ check:
 next limit="20" prefix="":
     {{python}} script/manage.py next --limit {{limit}} --prefix="{{prefix}}"
 
-# Record a translation, review, or in-game verification state.
+# Record a translation or review state.
 mark descriptor status:
     {{python}} script/manage.py mark --descriptor "{{descriptor}}" --status "{{status}}"
 
