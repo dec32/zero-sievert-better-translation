@@ -3,134 +3,79 @@ name: translate
 description: Supply missing ZERO Sievert translations and review existing text when requested.
 ---
 
-Read `TARGET_LANG` from `.env` (defaults to `chinese_simplified`).
-Use imported `vanilla/` files; `GAME_DIR` is needed only for synchronization or installation.
-Run `just sync` to import updated game data or create absent translation inputs.
-`upstream.lock` records only Steam App ID and Build ID and is tracked in Git. Sync reads
-Steam's appmanifest for installed games, rejects older builds, and retains translation
-and review work. For standalone depot directories without an appmanifest, set GAME_DIR
-and run `just sync <verified-build-id>`. Do not guess the build or relabel old files.
-Existing vanilla can be used offline without GAME_DIR after a build has been locked.
-By default, focus on supplying missing translations and leave official translations alone.
-When review is requested, use the explicit review workflow below; review state does not
-affect missing-translation tasks.
+Use `TARGET_LANG` from `.env` (default: `chinese_simplified`). Start with `just status`.
+By default, supply missing translations; systematically review official text only when
+requested. Use existing `vanilla/`; run `just sync` if inputs are absent or an update is
+requested, with `GAME_DIR` pointing at the game. Standalone depots without a Steam
+manifest need `just sync <verified-build-id>`; never guess the version.
 
-Run `just status` for counts and `just groups` for missing translations grouped by the
-first three Descriptor segments. Use `just groups 4 npc.bark.` for finer groups.
-Choose a related group to keep tone consistent, then run `just next 20 npc.bark.bandit.`.
-Read `work/<lang>/next.json` for English source, context, character limits, and patch text.
-`next` only exports tasks and does not run quality checks. Use repeated `--descriptor`
-flags with `python3 script/cli.py next`
-when exact selection is needed.
+## Translation judgment
 
-Tasks have empty official Text, no nonempty patch translation, and nonempty
-English source. Saving a translation removes it from subsequent batches.
-Write natural, consistent translations using source and context. Preserve game variables,
-tags, escapes, and intended line breaks. Metadata comes from official files.
-Write complete translations directly in fix/fill inputs; braces are literal text, not references.
-Before using an existing item, faction, or skill name, find its corresponding name entry
-and related uses in current translations. Keep the same concept identifiable in the same
-context, without forcing unrelated meanings or grammatical forms to use identical text.
-When changing terminology, inspect related entries and explain the evidence and scope.
-Persist unresolved mappings in review notes, rather than inventing global substitutions.
+- Compare each English/current pair and its context. Check quantities, conditions,
+  affected entities, damage direction, thresholds, locations, and rewards, not just fluency.
+- For UI labels, confirm what the field represents; a literal English word alone may
+  not establish its meaning. Consult game data or other official languages when useful.
+- Find corresponding name entries and related uses before naming items, people, factions,
+  or skills. Inspect every affected context when changing terminology; explain its scope
+  and evidence rather than forcing a global substitution.
+- Preserve variables, tags, escapes, and intended line breaks. Save complete, natural
+  translations; do not copy English seeds or unchanged official text into overrides.
+- Do not restyle correct text. If evidence is insufficient, record a specific deferred
+  question and the evidence needed, rather than inventing a meaning or marking it accepted.
 
-Prepare a batch under `work/<lang>/batch.csv` with only `Descriptor,Text`; use Python's
-CSV writer for reliable quoting. Run `just apply work/<lang>/batch.csv`. It routes each
-entry automatically: `translation/<lang>/fix.csv` corrects nonempty official Text;
-`fill.csv` supplies empty or whitespace-only official Text. Both use `Descriptor,Text`.
-Classification depends on official text: revising our own supplied translation leaves it
-in `fill.csv`. Never put a Descriptor in both files or copy English seeds/unchanged official
-text. Old `patch.csv` is rejected, not silently ignored. After upstream changes, readers
-classify existing overrides against current official text automatically; removed entries
-are excluded from tasks/builds but retained for inspection. `sync` and `apply` save the
-current classification and preserve removed overrides at the end of their existing file.
-New batches still reject unknown or duplicate Descriptors. `apply` retains other entries,
-orders each file by the official CSV, and validates the complete proposed translation
-before writing. Validation failures leave both files unchanged; replacement I/O errors
-roll back completed replacements. Warnings are printed. Remove a fix/fill row to restore
-official text. Empty Text explicitly clears it and remains pending when official Text is empty.
+## Supply missing translations
 
-Run `just check` after applying a batch. Fix/fill text is compared with English, suppressing
-inherited official differences that the translation preserves. Fix placeholder/tag errors;
-assess warnings introduced by our edits.
-Outside explicit review work, unchanged official translations do not need investigation.
+1. Run `just groups` to choose a related group, then `just next 20 npc.bark.bandit.`
+   (replace the example prefix). Read `work/<lang>/next.json` for source and constraints.
+2. Write `work/<lang>/batch.csv` with `Descriptor,Text`, using Python's CSV writer.
+3. Run `just apply work/<lang>/batch.csv`, then `just check`. Resolve blocking errors
+   and assess warnings introduced by the edits. Repeat with the next batch.
 
-Build merges fix/fill entries directly; stored translation text is the final output.
-For bulk terminology changes, search related entries, inspect every affected context,
-and write explicit fix/fill rows. Do not add persistent replacement rules.
+`apply` routes text to `translation/<lang>/fix.csv` for official translation corrections
+or `fill.csv` for official gaps. Revising our own supplied text still belongs in fill.
+Remove an override row to restore official text; empty Text explicitly clears it.
+Keep temporary batches/reports under `work/` and persistent results under `translation/`.
 
-Run `just next` again to continue. Keep translation inputs in Git and generated batches,
-tasks, and reports under `work/`. Run `just build` at the end and report supplied and
-remaining translations plus validation results. English source is required for task
-export; without it, checks/builds explicitly skip English comparisons.
-Include font licenses and attribution when preparing releases.
+## Review existing translations
 
-## Continuing after game updates
+Run `just review-status`, then `just review 30 item.` for a related group. Read
+`work/<lang>/review-next.json` and inspect every source/current pair. Stale records are
+selected first. Use `just review 30 item. deferred` to revisit unresolved questions.
 
-Run `just sync` with GAME_DIR pointing at the updated installation. Same-build sync is
-idempotent; a lower build or same-build source differing from existing vanilla is rejected.
-Sync validates and stages official files before replacing vanilla, lock, and reconciled
-translation files; recoverable I/O failures restore old files. All existing language
-folders are reconciled, not only TARGET_LANG. Sync never silently discards our translations,
-adopts competing official translations, or refreshes review hashes.
+Fill `work/<lang>/review-decisions.csv` (`Descriptor,Status,Hash,Note`):
 
-Then use the ordinary `status`, `groups`, `next`, `check`, and `review` commands. They show
-the locked build, review pending/stale counts, reclassification, and removed-entry notices.
-Fill newly missing text with `next`; inspect changed English, official translations, and
-constraints with `review` (stale entries come first). When official text was added or
-changed, compare it with our override before retaining a fix; remove an override if the
-new official text is preferable or identical. Inspect removed overrides and their saved
-review notes before removing them from source files. Renamed Descriptors are treated as
-removed plus new; do not transfer translations based only on similar keys.
+| Status | When to use | Note |
+| --- | --- | --- |
+| `deferred` | Evidence is insufficient | Question and missing evidence, required |
+| `fixed` | A confirmed problem has been corrected | Original problem and correction evidence, required |
+| `accepted` | Inspected text needs no change | Must be exactly empty |
 
-Do not conclude an update is complete merely because build succeeds: finish new missing
-text and stale reviews, or record specific deferred questions that need external evidence.
-Commit upstream.lock and affected translations/review records. Ordinary read commands do
-not rewrite source files or locks. Manual vanilla replacement cannot be version-verified
-without file fingerprints; use sync to establish a reliable build identity.
+Leave uninspected statuses blank. Write notes in the target language; avoid generic
+remarks. Accepted records indicate agent inspection, not human approval.
+Record unchanged/deferred decisions with `just review-record work/<lang>/review-decisions.csv`.
 
-## Reviewing existing translations
+Apply corrections through the same batch workflow. Before recording fixed decisions,
+re-export corrected entries to a separate batch and inspect the final text:
 
-Use `just review-status` to see pending, stale, accepted, fixed, and deferred counts by
-Descriptor group. Choose a related group and run `just review 30 item.` (limit and
-prefix are optional). Use `just review 30 item. deferred` to revisit unresolved work.
-The Python CLI also accepts repeated `--descriptor` flags and `--state all` for exact
-selection, including already recorded entries.
+```sh
+# Use python instead of python3 on Windows; repeat --descriptor for multiple entries.
+python3 script/cli.py review next --state all --descriptor inventory.info.melee --output work/<lang>/corrected.json
+```
 
-Read `work/<lang>/review-next.json`: each task includes English, official translation,
-current final text, raw override, context, character limit, previous decision,
-and a 12-character `Hash`. Compare meaning,
-conditions, quantities, item identity, and naturalness. Use game data to confirm mechanics
-when needed. Avoid changing correct text merely to impose a personal style.
+Fill fixed decisions in the resulting `corrected.csv`, using its new hashes, then run
+`just review-record work/<lang>/corrected.csv`. Never refresh hashes without inspection.
+Use separate `--output` paths when earlier batches still contain unrecorded decisions.
+Persistent decisions are saved in `translation/<lang>/review.csv`.
 
-Fill `work/<lang>/review-decisions.csv` (`Descriptor,Status,Hash,Note`) with one of:
-- `deferred`: unresolved; Note must state the question and evidence/context needed.
-- `fixed`: a confirmed issue has been corrected through fix/fill; Note must
-  explain the original problem and correction evidence, including related name entries
-  when consistency is the reason. This also applies to correcting our own fill text.
-- `accepted`: the inspected current text is acceptable; no change is needed. Note must
-  be exactly empty. Generic acceptance notes and whitespace are rejected, not discarded.
+## Updates and completion
 
-Leave uninspected rows' Status blank. Nonempty notes should use the target language.
-The tool saves `review.csv` in deferred/fixed/accepted order, with official order within
-each state. Only fixed/deferred rows carry explanations. Accepted means agent inspection,
-not human approval. Do not mark an entire batch accepted without inspecting every
-source/current pair.
-Apply fixes using the normal patch entry point. Since edits invalidate the exported Hash,
-re-export corrected Descriptors with `--state all`, inspect their final text, and use the
-new exported hashes for fixed decisions. Never silently refresh a Hash without inspection.
-Record decisions with `just review-record work/<lang>/review-decisions.csv`.
-Exports refuse to overwrite templates containing unrecorded decisions. For a separate
-batch (especially corrected Descriptors), use `--output work/<lang>/review-fixes.json`
-with the Python CLI; this writes `review-fixes.json` and `review-fixes.csv` without
-overwriting the original batch. Export cannot target the authoritative state file.
+After sync, continue with the same commands: supply new missing text and review stale
+entries. Compare changed official translations with our overrides; remove overrides if
+new official text is preferable or identical. Inspect removed entries before deleting
+saved translations/reviews; do not assume similar Descriptors identify the same content.
 
-The authoritative state is `translation/<lang>/review.csv`; pending entries have no record.
-Hash covers English, official target-language Text, final Text, and both languages'
-Context/CharLimit. Changed evidence is stale and returns to pending selection ahead of
-new pending entries. Unchanged records survive build changes. Deferred entries are excluded from default
-batches. Commit review state alongside the corresponding translation fixes so progress
-is available to future agents and other machines. Temporary review batches remain under
-`work/` and are ignored by Git. Removed Descriptors retain their records but are reported
-separately. Translation fixes and review records belong in language-scoped commits;
-mechanism changes use English.
+Run `just check` and `just build` at completion. A successful build alone does not finish
+an update: resolve missing translations and stale reviews, or explain specific blockers.
+Report supplied/corrected counts, remaining work, deferred issues, and validation results.
+Keep translation and review changes together; include `upstream.lock` when sync changed it.
+Follow CONTRIBUTING.md for commits. Tool internals are documented in docs/architecture.md.
