@@ -1,7 +1,9 @@
-vanilla/
-dist/
-tests/
-.env
 __pycache__/
 *.pyc
-/work/
+**/.DS_Store
+
+dist/
+tests/
+vanilla/
+work/
+.env

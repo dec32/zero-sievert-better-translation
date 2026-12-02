@@ -1,16 +1,24 @@
 # zero-sievert-better-translation
 
-Multilingual translation mods for ZERO Sievert.
+Community translation mods for ZERO Sievert, focused on filling missing translations.
 
-Requires Python 3.12+ and just. Copy `.env.example` to `.env` and set `TARGET_LANG` and `GAME_DIR`.
+Requires Python 3.12+ and [just](https://github.com/casey/just).
+Copy `.env.example` to `.env`, set `TARGET_LANG` (default: `chinese_simplified`),
+and set `GAME_DIR` to your ZERO Sievert installation directory.
+If official language files are already available under `vanilla/`, `GAME_DIR` is
+only needed for installation.
 
 ```sh
-just init       # Initialize the selected language
-just build      # Build dist/<lang>/
-just install    # Build and install the mod
-just --list     # Show all commands
+just init       # Import official files and initialize translation inputs
+just build      # Build the language mod under dist/<lang>/
+just install    # Build and copy the mod into the game
+just --list     # Show available commands
 ```
 
-Enable the mod and select its language in the game settings.
+Enable the mod and select its language in the game's settings.
 
-See the [translation skill](.agents/skills/translate/SKILL.md) for the agent workflow.
+Translations are maintained as patches in `translation/<lang>/patch.csv`.
+Official game files and generated outputs are not tracked in Git.
+
+For translation work, see the [translation skill](.agents/skills/translate/SKILL.md).
+For implementation details, see the [architecture reference](docs/architecture.md).

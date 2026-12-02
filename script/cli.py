@@ -1,0 +1,95 @@
+"""Local translation commands. Python 3.12+, no third-party dependencies."""
+import argparse
+import os
+from pathlib import Path
+import re
+import sys
+
+import build
+import workflow
+from localization import Project, read_json
+
+
+def settings(root):
+    env = {}
+    path = root / ".env"
+    if path.exists():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                key, value = line.split("=", 1)
+                env[key.strip()] = value.strip().strip('"').strip("'")
+    locale = os.environ.get("TARGET_LANG", env.get("TARGET_LANG", "chinese_simplified"))
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", locale):
+        raise ValueError("Invalid TARGET_LANG")
+    game_dir = os.environ.get("GAME_DIR", env.get("GAME_DIR"))
+    game = Path(game_dir).expanduser() if game_dir else None
+    config = root / "vanilla/languages.json"
+    if not config.exists():
+        if game is None:
+            raise ValueError("Import vanilla files or set GAME_DIR in .env (see .env.example)")
+        config = game / "ZS_vanilla/gamedata/languages.json"
+    languages = read_json(config)["data"]["languages"]
+    if locale not in languages:
+        raise ValueError(f"Unknown TARGET_LANG {locale}; choose an official language ID from {config}")
+    name = languages[locale]["display_name"] + " · Better Translation"
+    return Project(root=root, locale=locale, game=game, name=name)
+
+
+def print_report(project, data):
+    """Present validation results; saving artifacts belongs to the shared module."""
+    errors = sum(item["Severity"] == "error" for item in data["issues"])
+    warnings = len(data["issues"]) - errors
+    print(f"{project.locale}: {len(data['final'])} entries, {len(data['work'])} overrides, {len(data['pending'])} missing translations")
+    if not data["source_available"]:
+        print("English source CSV is absent; source comparisons skipped. Import it before running just next.")
+    print(f"Checks: {errors} errors, {warnings} warnings. Reports: {project.root / 'work' / project.locale}")
+    for item in sorted(data["issues"], key=lambda item: item["Severity"] != "error")[:5]:
+        print(f"{item['Severity'].upper()} {item['Descriptor']} [{item['Code']}]: {item['Message']}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("init", "build", "install", "status", "check"):
+        commands.add_parser(name)
+    next_parser = commands.add_parser("next", help="Export missing translations with English source")
+    next_parser.add_argument("--limit", type=int, default=20)
+    next_parser.add_argument("--prefix", default="")
+    next_parser.add_argument("--descriptor", action="append", default=[])
+    groups_parser = commands.add_parser("groups", help="Count missing translations by Descriptor prefix")
+    groups_parser.add_argument("--depth", type=int, default=3)
+    groups_parser.add_argument("--prefix", default="")
+    regex_parser = commands.add_parser("regex", help="Show each regex change and its affected text")
+    regex_parser.add_argument("--prefix", default="")
+    apply_parser = commands.add_parser("apply", help="Validate and merge a Descriptor,Text CSV batch")
+    apply_parser.add_argument("input", type=Path)
+    args = parser.parse_args()
+    try:
+        project = settings(Path(__file__).resolve().parents[1])
+        if args.command == "next":
+            workflow.next_tasks(project, args.limit, args.prefix, args.descriptor)
+        elif args.command == "groups":
+            workflow.task_groups(project, args.depth, args.prefix)
+        elif args.command == "regex":
+            workflow.regex_preview(project, args.prefix)
+        elif args.command == "apply":
+            workflow.apply_patch(project, args.input)
+        elif args.command == "build" or args.command == "install":
+            result = getattr(build, args.command)(project)
+            print_report(project, result["data"])
+            print(f"Built: {result['target']}")
+            if "installed" in result:
+                print(f"Installed: {result['installed']}\nEnable the mod and choose {project.name} in the game's language settings.")
+        elif args.command == "check":
+            print_report(project, workflow.check(project))
+        else:
+            getattr(workflow, args.command)(project)
+    except (OSError, ValueError, KeyError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

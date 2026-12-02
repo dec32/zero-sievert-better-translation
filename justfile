@@ -7,34 +7,38 @@ python := if os() == "windows" { "python" } else { "python3" }
 default:
     @just --list
 
-# Import official files, seed missing translations, and sync progress.
+# Import official files if needed and create an empty patch if absent.
 init:
-    {{python}} script/manage.py init
+    {{python}} script/cli.py init
 
 # Merge, check, report, and build the mod.
 build:
-    {{python}} script/manage.py build
+    {{python}} script/cli.py build
 
 # Rebuild and install the mod for local testing.
 install:
-    {{python}} script/manage.py install
+    {{python}} script/cli.py install
 
-# Summarize progress and quality checks.
+# Show counts without running checks or writing reports.
 status:
-    {{python}} script/manage.py status
+    {{python}} script/cli.py status
 
 # Check final text and write issue and regex reports.
 check:
-    {{python}} script/manage.py check
+    {{python}} script/cli.py check
 
-# Export the next batch, optionally filtered by Descriptor prefix.
+# Export missing translations with English source, optionally filtered by Descriptor prefix.
 next limit="20" prefix="":
-    {{python}} script/manage.py next --limit {{limit}} --prefix="{{prefix}}"
+    {{python}} script/cli.py next --limit {{limit}} --prefix="{{prefix}}"
 
-# Record a translation or review state.
-mark descriptor status:
-    {{python}} script/manage.py mark --descriptor "{{descriptor}}" --status "{{status}}"
+# Count missing translations by Descriptor depth, optionally filtered by prefix.
+groups depth="3" prefix="":
+    {{python}} script/cli.py groups --depth {{depth}} --prefix="{{prefix}}"
 
-# Test the workflow.
-test:
-    {{python}} -m unittest discover -s tests
+# Show regex impact, including every Descriptor and before/after text.
+regex prefix="":
+    {{python}} script/cli.py regex --prefix="{{prefix}}"
+
+# Validate and merge a Descriptor,Text CSV batch into patch.csv.
+apply batch:
+    {{python}} script/cli.py apply "{{batch}}"
