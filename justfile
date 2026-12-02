@@ -7,9 +7,9 @@ python := if os() == "windows" { "python" } else { "python3" }
 default:
     @just --list
 
-# Import official files if needed and create missing fix/fill inputs.
-init:
-    {{python}} script/cli.py init
+# Sync official data and translation inputs; rejects older Steam builds.
+sync build_id="":
+    {{python}} script/cli.py sync {{if build_id != "" { "--build-id " + build_id } else { "" }}}
 
 # Merge, check, report, and build the mod.
 build:

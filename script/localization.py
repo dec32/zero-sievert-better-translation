@@ -90,14 +90,20 @@ def load_translation(project, require_source=False, override_rows=None):
     folder = project.root / "translation" / locale
     reject_legacy_patch(folder)
     official = read_csv(project.root / "vanilla/languages" / locale / f"{locale}.csv", GAME_FIELDS)
-    if override_rows is None:
-        fixes = read_csv(folder / "fix.csv", TRANSLATION_FIELDS)
-        fills = read_csv(folder / "fill.csv", TRANSLATION_FIELDS)
-        expected_fixes, expected_fills = split_translations(fixes + fills, official)
-        if fixes != expected_fixes or fills != expected_fills:
-            raise ValueError(f"{folder}: wrong translation file; fix.csv requires nonempty official Text, fill.csv requires empty official Text")
-    else:
-        fixes, fills = split_translations(override_rows, official)
+    stored_fixes = read_csv(folder / "fix.csv", TRANSLATION_FIELDS)
+    stored_fills = read_csv(folder / "fill.csv", TRANSLATION_FIELDS)
+    stored = stored_fixes + stored_fills if override_rows is None else override_rows
+    known = {row["Descriptor"] for row in official}
+    seen = set()
+    for row in stored:
+        if row["Descriptor"] in seen:
+            raise ValueError(f"{row['Descriptor']}: duplicate translation across fix.csv and fill.csv")
+        seen.add(row["Descriptor"])
+    obsolete = [row for row in stored if row["Descriptor"] not in known]
+    fixes, fills = split_translations([row for row in stored if row["Descriptor"] in known], official)
+    original_fix_keys = {row["Descriptor"] for row in stored_fixes}
+    reclassified = [row["Descriptor"] for row in fixes if row["Descriptor"] not in original_fix_keys]
+    reclassified += [row["Descriptor"] for row in fills if row["Descriptor"] in original_fix_keys]
     work = fixes + fills
     source_path = project.root / "vanilla/languages/english/english.csv"
     english = read_csv(source_path, GAME_FIELDS) if require_source or source_path.exists() else []
@@ -106,8 +112,23 @@ def load_translation(project, require_source=False, override_rows=None):
     pending = [row for row in official if not row["Text"].strip()
                and not translated[row["Descriptor"]].strip()]
     return {"locale": locale, "folder": folder, "work": work, "fixes": fixes, "fills": fills, "official": official,
+            "stored_fixes": stored_fixes, "stored_fills": stored_fills,
+            "obsolete": obsolete, "reclassified": reclassified,
             "sources": {row["Descriptor"]: row for row in english}, "rendered": rendered, "final": rendered,
             "pending": pending, "source_available": source_path.exists()}
+
+
+def translation_inputs(data):
+    """Order active entries by vanilla; retain removed entries in their existing file."""
+    active = {row["Descriptor"]: row for row in data["work"]}
+    fixes, fills = split_translations(
+        [active[row["Descriptor"]] for row in data["official"] if row["Descriptor"] in active],
+        data["official"],
+    )
+    known = {row["Descriptor"] for row in data["official"]}
+    fixes += [row for row in data["stored_fixes"] if row["Descriptor"] not in known]
+    fills += [row for row in data["stored_fills"] if row["Descriptor"] not in known]
+    return fixes, fills
 
 
 def text_features(text):
@@ -168,6 +189,8 @@ def save_report(project, data):
     write_csv(folder / "issues.csv", ["Severity", "Descriptor", "Code", "Message"], data["issues"])
     report = {"locale": data["locale"], "entries": len(data["final"]), "overrides": len(data["work"]),
               "fixes": len(data["fixes"]), "fills": len(data["fills"]),
+              "obsolete_overrides": [row["Descriptor"] for row in data["obsolete"]],
+              "reclassified": data["reclassified"],
               "missing_translations": len(data["pending"]), "source_comparisons": data["source_available"],
               "errors": sum(i["Severity"] == "error" for i in data["issues"]),
               "warnings": sum(i["Severity"] == "warning" for i in data["issues"]),

@@ -4,8 +4,13 @@ description: Supply missing ZERO Sievert translations and review existing text w
 ---
 
 Read `TARGET_LANG` from `.env` (defaults to `chinese_simplified`).
-Use imported `vanilla/` files; `GAME_DIR` is needed only for game imports or installation.
-Run `just init` if translation inputs are absent; existing files are preserved.
+Use imported `vanilla/` files; `GAME_DIR` is needed only for synchronization or installation.
+Run `just sync` to import updated game data or create absent translation inputs.
+`upstream.lock` records only Steam App ID and Build ID and is tracked in Git. Sync reads
+Steam's appmanifest for installed games, rejects older builds, and retains translation
+and review work. For standalone depot directories without an appmanifest, set GAME_DIR
+and run `just sync <verified-build-id>`. Do not guess the build or relabel old files.
+Existing vanilla can be used offline without GAME_DIR after a build has been locked.
 By default, focus on supplying missing translations and leave official translations alone.
 When review is requested, use the explicit review workflow below; review state does not
 affect missing-translation tasks.
@@ -35,7 +40,11 @@ entry automatically: `translation/<lang>/fix.csv` corrects nonempty official Tex
 `fill.csv` supplies empty or whitespace-only official Text. Both use `Descriptor,Text`.
 Classification depends on official text: revising our own supplied translation leaves it
 in `fill.csv`. Never put a Descriptor in both files or copy English seeds/unchanged official
-text. Old `patch.csv` is rejected, not silently ignored. `apply` retains other entries,
+text. Old `patch.csv` is rejected, not silently ignored. After upstream changes, readers
+classify existing overrides against current official text automatically; removed entries
+are excluded from tasks/builds but retained for inspection. `sync` and `apply` save the
+current classification and preserve removed overrides at the end of their existing file.
+New batches still reject unknown or duplicate Descriptors. `apply` retains other entries,
 orders each file by the official CSV, and validates the complete proposed translation
 before writing. Validation failures leave both files unchanged; replacement I/O errors
 roll back completed replacements. Warnings are printed. Remove a fix/fill row to restore
@@ -55,6 +64,30 @@ tasks, and reports under `work/`. Run `just build` at the end and report supplie
 remaining translations plus validation results. English source is required for task
 export; without it, checks/builds explicitly skip English comparisons.
 Include font licenses and attribution when preparing releases.
+
+## Continuing after game updates
+
+Run `just sync` with GAME_DIR pointing at the updated installation. Same-build sync is
+idempotent; a lower build or same-build source differing from existing vanilla is rejected.
+Sync validates and stages official files before replacing vanilla, lock, and reconciled
+translation files; recoverable I/O failures restore old files. All existing language
+folders are reconciled, not only TARGET_LANG. Sync never silently discards our translations,
+adopts competing official translations, or refreshes review hashes.
+
+Then use the ordinary `status`, `groups`, `next`, `check`, and `review` commands. They show
+the locked build, review pending/stale counts, reclassification, and removed-entry notices.
+Fill newly missing text with `next`; inspect changed English, official translations, and
+constraints with `review` (stale entries come first). When official text was added or
+changed, compare it with our override before retaining a fix; remove an override if the
+new official text is preferable or identical. Inspect removed overrides and their saved
+review notes before removing them from source files. Renamed Descriptors are treated as
+removed plus new; do not transfer translations based only on similar keys.
+
+Do not conclude an update is complete merely because build succeeds: finish new missing
+text and stale reviews, or record specific deferred questions that need external evidence.
+Commit upstream.lock and affected translations/review records. Ordinary read commands do
+not rewrite source files or locks. Manual vanilla replacement cannot be version-verified
+without file fingerprints; use sync to establish a reliable build identity.
 
 ## Reviewing existing translations
 
@@ -93,8 +126,9 @@ with the Python CLI; this writes `review-fixes.json` and `review-fixes.csv` with
 overwriting the original batch. Export cannot target the authoritative state file.
 
 The authoritative state is `translation/<lang>/review.csv`; pending entries have no record.
-Hash covers English and final rendered Text. Changed content
-is stale and returns to pending selection. Deferred entries are excluded from default
+Hash covers English, official target-language Text, final Text, and both languages'
+Context/CharLimit. Changed evidence is stale and returns to pending selection ahead of
+new pending entries. Unchanged records survive build changes. Deferred entries are excluded from default
 batches. Commit review state alongside the corresponding translation fixes so progress
 is available to future agents and other machines. Temporary review batches remain under
 `work/` and are ignored by Git. Removed Descriptors retain their records but are reported

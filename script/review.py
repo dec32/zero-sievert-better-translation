@@ -31,8 +31,9 @@ def order_records(records, official):
                   order.get(row["Descriptor"], len(order)), row["Descriptor"]))
 
 
-def text_hash(source, current):
-    payload = json.dumps([source, current], ensure_ascii=False, separators=(",", ":"))
+def text_hash(source, current, official="", context="", char_limit="", source_context="", source_char_limit=""):
+    payload = json.dumps(["review-v2", source, official, current, context, char_limit,
+                          source_context, source_char_limit], ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
 
 
@@ -48,8 +49,10 @@ def load_review(project):
     tasks = []
     for row in data["final"]:
         key = row["Descriptor"]
-        source = data["sources"].get(key, {}).get("Text", "")
-        digest = text_hash(source, row["Text"])
+        source_row = data["sources"].get(key, {})
+        source = source_row.get("Text", "")
+        digest = text_hash(source, row["Text"], official[key]["Text"], row["Context"], row["CharLimit"],
+                           source_row.get("Context", ""), source_row.get("CharLimit", ""))
         previous = saved.get(key)
         state = "pending" if previous is None else (previous["Status"] if previous["Hash"] == digest else "stale")
         if not source.strip():
@@ -57,6 +60,8 @@ def load_review(project):
         tasks.append({"Descriptor": key, "Hash": digest, "State": state, "Source": source,
                       "Official": official[key]["Text"], "Override": overrides.get(key), "Current": row["Text"],
                       "Context": row["Context"], "CharLimit": row["CharLimit"],
+                      "SourceContext": source_row.get("Context", ""),
+                      "SourceCharLimit": source_row.get("CharLimit", ""),
                       "Previous": previous})
     return {**data, "review_path": path, "records": saved, "tasks": tasks}
 
@@ -96,6 +101,8 @@ def review_next(project, limit=30, prefix="", state="pending", descriptors=(), o
     candidates = [task for task in data["tasks"] if task["Descriptor"].startswith(prefix)
                   and (not requested or task["Descriptor"] in requested)
                   and task["State"] != "no_source" and (state == "all" or task["State"] in allowed)]
+    if state == "pending":
+        candidates.sort(key=lambda task: task["State"] != "stale")
     tasks = candidates[:limit]
     folder = project.root / "work" / project.locale
     batch = Path(output) if output is not None else folder / "review-next.json"

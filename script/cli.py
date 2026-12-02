@@ -8,6 +8,7 @@ import sys
 import build
 import review
 import workflow
+import upstream
 from localization import Project, read_json
 
 
@@ -52,8 +53,10 @@ def print_report(project, data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("init", "build", "install", "status", "check"):
+    for name in ("build", "install", "status", "check"):
         commands.add_parser(name)
+    sync_parser = commands.add_parser("sync", help="Import official data without downgrading the locked Steam build")
+    sync_parser.add_argument("--build-id", help="Verified Steam Build ID for standalone depot imports")
     next_parser = commands.add_parser("next", help="Export missing translations with English source")
     next_parser.add_argument("--limit", type=int, default=20)
     next_parser.add_argument("--prefix", default="")
@@ -79,6 +82,12 @@ def main():
     args = parser.parse_args()
     try:
         project = settings(Path(__file__).resolve().parents[1])
+        if args.command == "sync":
+            upstream.sync(project, args.build_id)
+            return 0
+        folder = project.root / "translation" / project.locale
+        if (folder / "fix.csv").exists() and (folder / "fill.csv").exists():
+            workflow.progress(project)
         if args.command == "review":
             if args.review_command == "next":
                 review.review_next(project, args.limit, args.prefix, args.state, args.descriptor, args.output)

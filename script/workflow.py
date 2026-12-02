@@ -1,49 +1,37 @@
 """Translation tasks, fix/fill editing, and inspection commands."""
 from collections import Counter
-import hashlib
 import json
 import os
 from pathlib import Path
-import re
-import shutil
 import tempfile
 
 from localization import (
-    GAME_FIELDS, TRANSLATION_FIELDS, inspect_translation, load_translation,
-    read_csv, read_json, reject_legacy_patch, save_report, split_translations, write_csv,
+    TRANSLATION_FIELDS, inspect_translation, load_translation,
+    read_csv, reject_legacy_patch, save_report, translation_inputs, write_csv,
 )
 
 
-def init(project):
-    locale, game = project.locale, project.game
-    target = project.root / "vanilla/languages"
-    if not target.exists():
-        if game is None:
-            raise ValueError("Import vanilla files or set GAME_DIR in .env")
-        source = game / "ZS_vanilla/languages"
-        if not source.is_dir():
-            raise ValueError(f"Game language directory missing: {source}")
-        # Verify original CSVs before importing; keep exact source bytes.
-        for path in source.glob("*/*.csv"):
-            read_csv(path, GAME_FIELDS)
-        shutil.copytree(source, target)
-        shutil.copyfile(game / "ZS_vanilla/gamedata/languages.json", project.root / "vanilla/languages.json")
-        manifest = game.parent.parent / "appmanifest_1782120.acf"
-        match = re.search(r'"buildid"\s+"(\d+)"', manifest.read_text(encoding="utf-8")) if manifest.exists() else None
-        provenance = {"source": str(game), "steam_build": match[1] if match else None, "files": {p.relative_to(project.root / "vanilla").as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((project.root / "vanilla").rglob("*")) if p.is_file()}}
-        (project.root / "vanilla/manifest.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
-    original = target / locale / f"{locale}.csv"
-    base = read_csv(original, GAME_FIELDS)
-    folder = project.root / "translation" / locale
-    reject_legacy_patch(folder)
-    for name in ("fix.csv", "fill.csv"):
-        path = folder / name
-        if path.exists():
-            print(f"Preserved existing translation input: {path}")
-        else:
-            write_csv(path, TRANSLATION_FIELDS, [])
-            print(f"Initialized {path}: empty translations for {len(base)} official entries")
-    print("Translation inputs ready; run just next to export missing translations")
+def progress(project):
+    """Surface update work without changing source files."""
+    from upstream import load_lock
+    from review import load_review
+    lock = load_lock(project.root)
+    print(f"Upstream Steam build: {lock['steam_build_id'] if lock else 'unlocked; run just sync'}")
+    data = load_translation(project)
+    if data["reclassified"]:
+        print(f"{len(data['reclassified'])} overrides changed fix/fill classification; run just sync to save current classification")
+    if data["obsolete"]:
+        print(f"{len(data['obsolete'])} removed overrides excluded from output; retained for inspection: "
+              + ", ".join(row["Descriptor"] for row in data["obsolete"][:5]))
+    if data["source_available"]:
+        reviewed = load_review(project)
+        counts = Counter(task["State"] for task in reviewed["tasks"])
+        print(f"Review: stale={counts['stale']}, pending={counts['pending']}, deferred={counts['deferred']}; "
+              "use just review (stale first)")
+        removed = set(reviewed["records"]) - {row["Descriptor"] for row in data["official"]}
+        if removed:
+            print(f"{len(removed)} removed review records retained")
+    return data
 
 
 def status(project):
@@ -60,7 +48,7 @@ def status(project):
         else:
             print("English source CSV is absent; import it before running just next")
     else:
-        print("Not initialized; run just init")
+        print("Not initialized; run just sync")
 
 
 def check(project):
@@ -130,12 +118,12 @@ def apply_translations(project, input_path):
     errors = [item for item in checked["issues"] if item["Severity"] == "error"]
     if errors:
         raise ValueError("Translations unchanged; " + "; ".join(f"{i['Descriptor']}: {i['Message']}" for i in errors))
-    fixes, fills = split_translations(rows, official)
+    fixes, fills = translation_inputs(checked)
     # Stage all changed files and their original bytes before replacing either one.
     # Roll back completed replacements on an I/O error; process crashes are not transactional.
     staged, backups, replaced = {}, {}, []
     try:
-        for name, previous, updated in (("fix.csv", data["fixes"], fixes), ("fill.csv", data["fills"], fills)):
+        for name, previous, updated in (("fix.csv", data["stored_fixes"], fixes), ("fill.csv", data["stored_fills"], fills)):
             if previous == updated:
                 continue
             path = folder / name
