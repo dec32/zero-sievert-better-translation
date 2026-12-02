@@ -1,5 +1,8 @@
 # Repository instructions
 
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) for Git commit conventions. Keep those rules
+in the contribution guide rather than duplicating them here.
+
 ## Documentation ownership
 
 - `README.md` is the concise, human-facing project entry point. Keep it limited to what the project does, prerequisites, basic setup/build/install instructions, and links to further documentation.
