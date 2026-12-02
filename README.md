@@ -19,7 +19,7 @@ just --list     # Show available commands
 update. For standalone depot downloads without a Steam appmanifest, use
 `just sync <verified-build-id>` with `GAME_DIR` pointing at the depot directory.
 
-Build and install require `translation/<lang>/config.json` with a nonempty `name`.
+Build and install require `mods/<lang>/config.json` with a nonempty `name`.
 The smallest configuration is `{"name": "My translation"}`; it uses the official font.
 Optional `fonts.pixel` and `fonts.sans` entries contain `name` and an HTTPS download
 `url`. Multi-font ZIPs also require `file`, the exact internal font path with `/`
@@ -38,8 +38,8 @@ The mod files (`meta.ini`, `init.script`, CSV, fonts, and licenses) sit directly
 Installation consolidates the old separate Sans mod when it has our `.zsbt-managed`
 marker. Unowned folders are retained.
 
-Translations are maintained in `translation/<lang>/fix.csv` (official translation fixes)
-and `translation/<lang>/fill.csv` (translations missing from the official files).
+Translations are maintained in `mods/<lang>/fix.csv` (official translation fixes)
+and `mods/<lang>/fill.csv` (translations missing from the official files).
 Official game files and generated outputs are not tracked in Git.
 
 For translation work, see the [translation skill](.agents/skills/translate/SKILL.md).

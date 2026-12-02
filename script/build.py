@@ -23,7 +23,7 @@ def mod_id(locale):
 
 
 def load_config(project):
-    path = project.root / "translation" / project.locale / "config.json"
+    path = project.root / "mods" / project.locale / "config.json"
     if not path.is_file():
         raise ValueError(f"Missing required build configuration: {path}; create it with a nonempty name")
 

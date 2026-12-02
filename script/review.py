@@ -117,7 +117,7 @@ def review_next(project, limit=30, prefix="", state="pending", descriptors=(), o
         raise ValueError("Review output must have a .json extension")
     decisions = batch.with_suffix(".csv") if output is not None else folder / "review-decisions.csv"
     if decisions.resolve() == data["review_path"].resolve():
-        raise ValueError("Choose another batch output; translation/<lang>/review.csv is the authoritative state file")
+        raise ValueError("Choose another batch output; mods/<lang>/review.csv is the authoritative state file")
     if decisions.exists():
         previous = read_csv(decisions, REVIEW_FIELDS)
         unsaved = [row["Descriptor"] for row in previous if row["Status"] and data["records"].get(row["Descriptor"]) != row]

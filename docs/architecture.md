@@ -1,6 +1,6 @@
 # Translation tooling architecture
 
-The tools keep original game data, editable translation inputs, and generated
+The tools keep original game data, editable mod sources under `mods/<lang>/`, and generated
 artifacts separate. All commands, including font configuration/downloads, use only the
 Python standard library.
 
@@ -24,7 +24,7 @@ validation artifacts is separate from presenting results in the CLI.
 ## Data and rendering
 
 Official CSVs under `vanilla/languages/` contain
-`Number,Descriptor,Context,CharLimit,Text`. Editable `translation/<lang>/fix.csv`
+`Number,Descriptor,Context,CharLimit,Text`. Editable `mods/<lang>/fix.csv`
 and `fill.csv` both contain only `Descriptor,Text`. `fix.csv` corrects nonempty official
 translations; `fill.csv` supplies translations where official Text is empty or whitespace.
 Classification depends solely on official text, including when a supplied translation is
@@ -72,7 +72,7 @@ Reports include separate fix/fill counts and remaining missing translations.
 ## Persistent review state
 
 Review is separate from missing-translation tasks and does not change build inputs.
-`translation/<lang>/review.csv` stores `Descriptor,Status,Hash,Note`; absent entries are pending.
+`mods/<lang>/review.csv` stores `Descriptor,Status,Hash,Note`; absent entries are pending.
 Records are saved in `deferred`, `fixed`, `accepted` order, then official entry order within
 each state. Removed Descriptors sort after current entries within their state.
 `accepted` requires an exactly empty Note; `fixed` requires the problem and correction
@@ -139,7 +139,7 @@ build is not a declaration that stale reviews or missing translations have been 
 
 ## Build and installation
 
-Build requires `translation/<lang>/config.json` with a nonempty single-line `name`, used
+Build requires `mods/<lang>/config.json` with a nonempty single-line `name`, used
 verbatim as the mod display name. The optional `fonts` object contains `pixel` and
 `sans` entries with `name`, HTTPS `url`, and optional `file` for an exact ZIP member path.
 Missing/null pixel uses the official font; missing/null sans omits that language entry.

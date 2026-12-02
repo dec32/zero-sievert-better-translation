@@ -40,7 +40,7 @@ def progress(project):
 
 def status(project):
     locale, game = project.locale, project.game
-    folder = project.root / "translation" / locale
+    folder = project.root / "mods" / locale
     reject_legacy_patch(folder)
     print(f"TARGET_LANG={locale}\nGAME_DIR={game}")
     official = project.root / "vanilla/languages" / locale / f"{locale}.csv"
