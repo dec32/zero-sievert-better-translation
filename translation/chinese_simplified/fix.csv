@@ -66,8 +66,8 @@ tips.loading.snipers_dmr_s_have_the_longest,狙击步枪和精准步枪的有效
 skill.name.friend_or_the_train_conductor,列车长之友
 skill.value.desc.5_0_6_max_carry_weight_per_level,+5KG（每级额外+0.6KG）负重上限
 skill.value.desc.10_1_enemies_sight_range_per_level,-10%（每级额外-1%）敌人视距\n100%（每级额外+5%）被敌人察觉所需时间\n+10%（每级额外+2%）未被察觉时伤害
-skill.desc.greatly_increase_ergonomic_while,使用瞄准镜时大幅提高人体工学\n使用瞄准镜时大幅提高伤害
-skill.value.desc.100_10_ergonomic_while_aiming_per,+100%（每级额外+10%）人体工学\n使用瞄准镜时+50%（每级额外+8%）伤害
+skill.desc.greatly_increase_ergonomic_while,使用瞄准镜时大幅提高手感\n使用瞄准镜时大幅提高伤害
+skill.value.desc.100_10_ergonomic_while_aiming_per,+100%（每级额外+10%）手感\n使用瞄准镜时+50%（每级额外+8%）伤害
 skill.name.workaholic,工作狂
 skill.name.pharmacist,药剂师
 skill.name.cooking,烹饪
@@ -143,7 +143,7 @@ item.name.bottle_of_rotten_water,变质瓶装水
 difficulty.menu.tooltip.upon_death_the_save_files_related_to,死亡时，当前槽位的所有存档文件都会被删除。\n注意：游戏崩溃不会被视为死亡，但仍建议在游戏修复所有错误之前不要使用此设置。
 difficulty.menu.tooltip.upon_death_you_lose_all_the_equipment,死亡时，你会失去所有已穿戴的装备
 inventory.info.melee,近战
-inventory.info.ergonomics,人体工学
+inventory.info.ergonomics,手感
 difficulty.modifier.hunger_thirst_decay_rate,饥饿/口渴消耗速率
 difficulty.modifier.human_damage_dealt,人类造成的伤害
 difficulty.modifier.mutant_damage_dealt,突变体造成的伤害
@@ -168,7 +168,7 @@ skill.gun.desc.a_killing_shot_will_result_in_the,击杀目标的子弹会继续�
 skill.gun.desc.hovering_over_the_target_with_the,准星悬停在目标上1秒后，提高该次射击的最大有效射程。
 skill.gun.desc.when_shooting_automatic_weapons_for_at,自动武器连续射击至少0.3秒后，即使弹匣清空，也能在短时间内继续射击。
 skill.gun.desc.increases_the_radius_of_the_circle_in,扩大准星可停留以避免擦边命中的圆形范围。
-skill.gun.desc.after_hitting_an_enemy_while_scoped,在开镜状态下命中目标后的2秒内，准星拖动的人体工学提高100%
+skill.gun.desc.after_hitting_an_enemy_while_scoped,在开镜状态下命中目标后的2秒内，准星拖动的手感提高100%
 tutorial.ftue.i_have_to_reload_my_gun,我必须给枪装弹。
 dialogue.i_will_move_slower_when_carrying_too,背的东西太多，我会走得更慢。
 achievement.name.finder_keepers,谁捡到就归谁

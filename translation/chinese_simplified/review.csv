@@ -80,8 +80,8 @@ tips.loading.snipers_dmr_s_have_the_longest,fixed,203ac301cb0f,补回用短程�
 skill.name.friend_or_the_train_conductor,fixed,740eb81313fb,沿用NPCConductor的既有名称列车长，不应译成不同工种列车调度员。
 skill.value.desc.5_0_6_max_carry_weight_per_level,fixed,b57ee5902d27,按英文+0.6每级修正原译+1。
 skill.value.desc.10_1_enemies_sight_range_per_level,fixed,ccb37c11c97d,英文基础检测时间标为100%，原译50%不符。
-skill.desc.greatly_increase_ergonomic_while,fixed,83d500c2647b,原译“人机工效”与同一Ergonomics属性名称不一致，统一为“人体工学”；将原正则替换结果明确保存为逐条修正。
-skill.value.desc.100_10_ergonomic_while_aiming_per,fixed,ef1ea2bf222d,按英文将瞄准伤害基础25%/每级5%改回50%/8%。
+skill.desc.greatly_increase_ergonomic_while,fixed,b77ff0c3ca81,按用户确定的术语，将Ergonomics统一译为两字属性名“手感”，与物品属性栏及其他技能保持一致。
+skill.value.desc.100_10_ergonomic_while_aiming_per,fixed,89272633fdf7,按英文将瞄准伤害基础25%/每级5%改为50%/8%；按用户确定的术语，将Ergonomics统一译为“手感”。
 skill.name.workaholic,fixed,9de5a71ed1a1,Workaholic为工作狂，原译代练改变职业/行为含义。
 skill.name.pharmacist,fixed,b33578e2acf4,Pharmacist为药剂师，原译挂逼是无关网络俚语。
 skill.name.cooking,fixed,6209d97c1dcf,Cooking为技能烹饪，不含小可专名。
@@ -157,7 +157,7 @@ item.name.bottle_of_rotten_water,fixed,2c2319083efc,同步已修正的同物品�
 difficulty.menu.tooltip.upon_death_the_save_files_related_to,fixed,a791fee1f500,补回当前存档槽范围和原文风险提示。
 difficulty.menu.tooltip.upon_death_you_lose_all_the_equipment,fixed,9f8d3746c374,have worn限定已穿戴，非库存中全部备用装备。
 inventory.info.melee,fixed,1193dfcda5f3,Melee为近战，不只限撕咬。
-inventory.info.ergonomics,fixed,9396f5e29da8,Ergonomics属性原译“人机”含义不完整，修正为“人体工学”；将原正则替换结果明确保存为逐条修正。
+inventory.info.ergonomics,fixed,544aa20ee7b8,Ergonomics原译“人机”含义不完整；按用户确定的术语，统一使用两字属性名“手感”。
 difficulty.modifier.hunger_thirst_decay_rate,fixed,2b2fdfa9f229,避免把资源消耗误解成自动缓解饥渴。
 difficulty.modifier.human_damage_dealt,fixed,70fe00447a92,Damage dealt为造成的伤害，与受到伤害方向相反。
 difficulty.modifier.mutant_damage_dealt,fixed,599d32518e69,Damage dealt为突变体输出伤害，不是其受到伤害。
@@ -182,7 +182,7 @@ skill.gun.desc.a_killing_shot_will_result_in_the,fixed,40a3a5b68697,穿透需要
 skill.gun.desc.hovering_over_the_target_with_the,fixed,24f4c528ab8e,for that shot限定单次射击，非永久提高。
 skill.gun.desc.when_shooting_automatic_weapons_for_at,fixed,bc2d92d31b6c,补回自动武器限定。
 skill.gun.desc.increases_the_radius_of_the_circle_in,fixed,0a247e18a5ce,glancing shot是擦边命中而非跳弹，沿用已修正的教程表述。
-skill.gun.desc.after_hitting_an_enemy_while_scoped,fixed,7ee94b8e4631,原译“人机功效”与同一Ergonomics属性名称不一致，统一为“人体工学”；保留命中后2秒内属性翻倍的效果，将原正则替换结果明确保存为逐条修正。
+skill.gun.desc.after_hitting_an_enemy_while_scoped,fixed,718fbe09f687,按用户确定的术语，将Ergonomics统一译为“手感”；保留开镜命中后2秒内准星拖动相关属性提高100%的效果。
 tutorial.ftue.i_have_to_reload_my_gun,fixed,653bae479b42,教程应明确reload操作，不用含糊的往枪里塞东西。
 dialogue.i_will_move_slower_when_carrying_too,fixed,2f8e47595da2,move slower不是完全走不动。
 achievement.name.finder_keepers,fixed,882f5dc1c06f,Finders keepers为发现者据为己有，原译见者有份表示共享，含义相反。
