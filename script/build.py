@@ -118,9 +118,12 @@ def build(project):
             languages.append({"variant": variant, "name": language_name, "font": font["name"]})
         (package / "FONT.txt").write_text("\n".join(sources), encoding="utf-8")
         (package / "init.script").write_text("".join(scripts), encoding="utf-8")
+        tags = ["language", "translation", "font"]
+        if "sans" in resolved:
+            tags.extend(["sans", "sans-serif", "non-pixel"])
         (package / "meta.ini").write_text(
             f'[mod]\nname={config["name"]}\ndescription=Translation for {official["display_name"]}\n'
-            'version=v0.1.0\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
+            f'version=v0.1.0\nauthor=dec32\ntags={",".join(tags)}\n[leave blank]\n', encoding="utf-8")
         (package / "icon.png").write_bytes(icon())
     except Exception:
         shutil.rmtree(stage)
