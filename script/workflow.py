@@ -24,7 +24,11 @@ def progress(project):
         print(f"{len(data['obsolete'])} removed overrides excluded from output; retained for inspection: "
               + ", ".join(row["Descriptor"] for row in data["obsolete"][:5]))
     if data["source_available"]:
-        reviewed = load_review(project)
+        try:
+            reviewed = load_review(project)
+        except (OSError, ValueError, KeyError) as error:
+            print(f"Review progress unavailable: {error}. Inspect review.csv or run just review-status for details.")
+            return data
         counts = Counter(task["State"] for task in reviewed["tasks"])
         print(f"Review: stale={counts['stale']}, pending={counts['pending']}, deferred={counts['deferred']}; "
               "use just review (stale first)")
@@ -39,7 +43,8 @@ def status(project):
     folder = project.root / "translation" / locale
     reject_legacy_patch(folder)
     print(f"TARGET_LANG={locale}\nGAME_DIR={game}")
-    if (folder / "fix.csv").exists() and (folder / "fill.csv").exists():
+    official = project.root / "vanilla/languages" / locale / f"{locale}.csv"
+    if official.is_file() and (folder / "fix.csv").exists() and (folder / "fill.csv").exists():
         data = load_translation(project)
         print(f"{locale}: {len(data['official'])} entries, {len(data['fixes'])} fixes, {len(data['fills'])} fills, {len(data['pending'])} missing translations")
         if data["source_available"]:

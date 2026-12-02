@@ -124,7 +124,11 @@ The lock is written last. Sync does not require old translations to pass quality
 so new placeholders or source changes remain available to the ordinary review workflow.
 
 Ordinary CLI commands report locked build, stale/pending/deferred counts and removed
-entries; reports also list reclassified and obsolete override Descriptors. They do not
+entries; reports also list reclassified and obsolete override Descriptors. Review progress
+is advisory: malformed review records produce a notice without blocking independent
+translation/check/build commands. Review commands still validate those records strictly.
+`status` works before synchronization or when local vanilla is missing, reporting the
+need for sync without requiring a language catalog first. Read commands do not
 require a separate update-preparation command or rewrite inputs during reads. A successful
 build is not a declaration that stale reviews or missing translations have been resolved.
 

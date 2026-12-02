@@ -12,7 +12,7 @@ import upstream
 from localization import Project, read_json
 
 
-def settings(root):
+def settings(root, allow_uninitialized=False):
     env = {}
     path = root / ".env"
     if path.exists():
@@ -28,9 +28,13 @@ def settings(root):
     game = Path(game_dir).expanduser() if game_dir else None
     config = root / "vanilla/languages.json"
     if not config.exists():
-        if game is None:
-            raise ValueError("Import vanilla files or set GAME_DIR in .env (see .env.example)")
-        config = game / "ZS_vanilla/gamedata/languages.json"
+        game_config = game / "ZS_vanilla/gamedata/languages.json" if game is not None else None
+        if game_config is not None and game_config.is_file():
+            config = game_config
+        elif allow_uninitialized:
+            return Project(root=root, locale=locale, game=game)
+        else:
+            raise ValueError("Official language files are unavailable; set GAME_DIR in .env and run just sync")
     languages = read_json(config)["data"]["languages"]
     if locale not in languages:
         raise ValueError(f"Unknown TARGET_LANG {locale}; choose an official language ID from {config}")
@@ -81,12 +85,13 @@ def main():
     review_record.add_argument("input", type=Path)
     args = parser.parse_args()
     try:
-        project = settings(Path(__file__).resolve().parents[1])
+        project = settings(Path(__file__).resolve().parents[1], allow_uninitialized=args.command == "status")
         if args.command == "sync":
             upstream.sync(project, args.build_id)
             return 0
         folder = project.root / "translation" / project.locale
-        if (folder / "fix.csv").exists() and (folder / "fill.csv").exists():
+        official = project.root / "vanilla/languages" / project.locale / f"{project.locale}.csv"
+        if official.is_file() and (folder / "fix.csv").exists() and (folder / "fill.csv").exists():
             workflow.progress(project)
         if args.command == "review":
             if args.review_command == "next":

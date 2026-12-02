@@ -20,7 +20,7 @@ def load_lock(root):
     if not path.exists():
         return None
     data = read_json(path)
-    if (set(data) != {"steam_app_id", "steam_build_id"} or data["steam_app_id"] != APP_ID
+    if (not isinstance(data, dict) or set(data) != {"steam_app_id", "steam_build_id"} or data["steam_app_id"] != APP_ID
             or not isinstance(data["steam_build_id"], str)
             or not re.fullmatch(r"[1-9][0-9]*", data["steam_build_id"])):
         raise ValueError(f"{path}: invalid upstream lock")
