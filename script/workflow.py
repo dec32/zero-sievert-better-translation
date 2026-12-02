@@ -1,4 +1,4 @@
-"""Translation tasks, patch editing, and inspection commands."""
+"""Translation tasks, fix/fill editing, and inspection commands."""
 from collections import Counter
 import hashlib
 import json
@@ -9,8 +9,9 @@ import shutil
 import tempfile
 
 from localization import (
-    GAME_FIELDS, PATCH_FIELDS, REGEX_FIELDS, inspect_translation, load_regex,
-    load_translation, read_csv, read_json, regex_result, save_report, write_csv,
+    GAME_FIELDS, TRANSLATION_FIELDS, REGEX_FIELDS, inspect_translation, load_regex,
+    load_translation, read_csv, read_json, regex_result, reject_legacy_patch,
+    save_report, split_translations, write_csv,
 )
 
 
@@ -34,13 +35,16 @@ def init(project):
         (project.root / "vanilla/manifest.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
     original = target / locale / f"{locale}.csv"
     base = read_csv(original, GAME_FIELDS)
-    work = project.root / "translation" / locale / "patch.csv"
-    if work.exists():
-        print(f"Preserved existing translation patch: {work}")
-    else:
-        write_csv(work, PATCH_FIELDS, [])
-        print(f"Initialized {locale}: empty translation patch for {len(base)} official entries")
-    regex = work.parent / "regex.csv"
+    folder = project.root / "translation" / locale
+    reject_legacy_patch(folder)
+    for name in ("fix.csv", "fill.csv"):
+        path = folder / name
+        if path.exists():
+            print(f"Preserved existing translation input: {path}")
+        else:
+            write_csv(path, TRANSLATION_FIELDS, [])
+            print(f"Initialized {path}: empty translations for {len(base)} official entries")
+    regex = folder / "regex.csv"
     if not regex.exists():
         write_csv(regex, REGEX_FIELDS, [])
     print("Translation inputs ready; run just next to export missing translations")
@@ -48,11 +52,12 @@ def init(project):
 
 def status(project):
     locale, game = project.locale, project.game
-    path = project.root / "translation" / locale / "patch.csv"
+    folder = project.root / "translation" / locale
+    reject_legacy_patch(folder)
     print(f"TARGET_LANG={locale}\nGAME_DIR={game}")
-    if path.exists():
+    if (folder / "fix.csv").exists() and (folder / "fill.csv").exists():
         data = load_translation(project)
-        print(f"{locale}: {len(data['official'])} entries, {len(data['work'])} patches, {len(data['pending'])} missing translations")
+        print(f"{locale}: {len(data['official'])} entries, {len(data['fixes'])} fixes, {len(data['fills'])} fills, {len(data['pending'])} missing translations")
         if data["source_available"]:
             eligible = sum(bool(data["sources"].get(row["Descriptor"], {}).get("Text", "").strip()) for row in data["pending"])
             print(f"{eligible} missing translations have English source; use just groups to choose a batch")
@@ -132,35 +137,55 @@ def regex_preview(project, prefix=""):
     return changes
 
 
-def apply_patch(project, input_path):
-    """Validate a CSV batch, upsert by Descriptor, and atomically save in official order."""
-    locale = project.locale
-    incoming = read_csv(input_path, PATCH_FIELDS)
-    folder = project.root / "translation" / locale
-    work = read_csv(folder / "patch.csv", PATCH_FIELDS)
-    official = read_csv(project.root / "vanilla/languages" / locale / f"{locale}.csv", GAME_FIELDS)
-    merged = {row["Descriptor"]: row for row in work}
+def apply_translations(project, input_path):
+    """Validate a batch and route entries to fix/fill by official text, in official order."""
+    incoming = read_csv(input_path, TRANSLATION_FIELDS)
+    data = load_translation(project)
+    folder, official = data["folder"], data["official"]
+    merged = {row["Descriptor"]: row for row in data["work"]}
     known = {row["Descriptor"] for row in official}
-    unknown = (set(merged) | {row["Descriptor"] for row in incoming}) - known
+    unknown = {row["Descriptor"] for row in incoming} - known
     if unknown:
         raise ValueError("Unknown Descriptor: " + ", ".join(sorted(unknown)))
     merged.update((row["Descriptor"], row) for row in incoming)
     rows = [merged[row["Descriptor"]] for row in official if row["Descriptor"] in merged]
-    checked = inspect_translation(project, patch_rows=rows)
+    checked = inspect_translation(project, override_rows=rows)
     errors = [item for item in checked["issues"] if item["Severity"] == "error"]
     if errors:
-        raise ValueError("Patch unchanged; " + "; ".join(f"{i['Descriptor']}: {i['Message']}" for i in errors))
-    path = folder / "patch.csv"
-    temporary = None
+        raise ValueError("Translations unchanged; " + "; ".join(f"{i['Descriptor']}: {i['Message']}" for i in errors))
+    fixes, fills = split_translations(rows, official)
+    # Stage all changed files and their original bytes before replacing either one.
+    # Roll back completed replacements on an I/O error; process crashes are not transactional.
+    staged, backups, replaced = {}, {}, []
     try:
-        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".patch-", suffix=".csv", delete=False) as handle:
-            temporary = Path(handle.name)
-        write_csv(temporary, PATCH_FIELDS, rows)
-        os.replace(temporary, path)
+        for name, previous, updated in (("fix.csv", data["fixes"], fixes), ("fill.csv", data["fills"], fills)):
+            if previous == updated:
+                continue
+            path = folder / name
+            with tempfile.NamedTemporaryFile(dir=folder, prefix=".translation-", suffix=".csv", delete=False) as handle:
+                temporary = Path(handle.name)
+            staged[path] = temporary
+            write_csv(temporary, TRANSLATION_FIELDS, updated)
+            with tempfile.NamedTemporaryFile(dir=folder, prefix=".translation-", suffix=".bak", delete=False) as handle:
+                backups[path] = Path(handle.name)
+                handle.write(path.read_bytes())
+        for path, temporary in staged.items():
+            os.replace(temporary, path)
+            replaced.append(path)
+    except OSError as error:
+        failed = []
+        for path in reversed(replaced):
+            try:
+                os.replace(backups[path], path)
+            except OSError:
+                failed.append(f"{path} (original saved in {backups.pop(path)})")
+        if failed:
+            raise OSError("Could not restore translation inputs: " + "; ".join(failed)) from error
+        raise
     finally:
-        if temporary is not None:
+        for temporary in (*staged.values(), *backups.values()):
             temporary.unlink(missing_ok=True)
-    print(f"Applied {len(incoming)} entries; patch now contains {len(rows)} entries: {path}")
+    print(f"Applied {len(incoming)} entries; {len(fixes)} fixes in {folder / 'fix.csv'}, {len(fills)} fills in {folder / 'fill.csv'}")
     for item in checked["issues"]:
         print(f"WARNING {item['Descriptor']} [{item['Code']}]: {item['Message']}")
     return rows

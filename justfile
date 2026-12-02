@@ -39,7 +39,7 @@ groups depth="3" prefix="":
 regex prefix="":
     {{python}} script/cli.py regex --prefix="{{prefix}}"
 
-# Validate and merge a Descriptor,Text CSV batch into patch.csv.
+# Validate a Descriptor,Text batch and route to fix.csv or fill.csv by official text.
 apply batch:
     {{python}} script/cli.py apply "{{batch}}"
 
@@ -51,6 +51,6 @@ review-status prefix="" depth="2":
 review limit="30" prefix="" state="pending":
     {{python}} script/cli.py review next --limit {{limit}} --prefix="{{prefix}}" --state {{state}}
 
-# Save accepted/fixed/deferred decisions after checking their short content hashes.
+# Save sorted review decisions; accepted forbids Note, fixed/deferred require Note.
 review-record batch:
     {{python}} script/cli.py review record "{{batch}}"

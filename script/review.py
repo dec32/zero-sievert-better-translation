@@ -10,7 +10,25 @@ import tempfile
 from localization import inspect_translation, load_regex, load_translation, read_csv, regex_result, write_csv
 
 REVIEW_FIELDS = ["Descriptor", "Status", "Hash", "Note"]
-REVIEW_STATUSES = ("accepted", "fixed", "deferred")
+REVIEW_STATUSES = ("deferred", "fixed", "accepted")
+
+
+def validate_record(row):
+    key, status = row["Descriptor"], row["Status"]
+    if status not in REVIEW_STATUSES:
+        raise ValueError(f"{key}: invalid Status; use deferred, fixed, or accepted")
+    if not re.fullmatch(r"[0-9a-f]{12}", row["Hash"]):
+        raise ValueError(f"{key}: invalid review Hash")
+    if status == "accepted" and row["Note"] != "":
+        raise ValueError(f"{key}: accepted decisions must have an empty Note")
+    if status in ("deferred", "fixed") and not row["Note"].strip():
+        raise ValueError(f"{key}: {status} decisions need a Note explaining the issue and evidence")
+
+
+def order_records(records, official):
+    order = {row["Descriptor"]: index for index, row in enumerate(official)}
+    return sorted(records, key=lambda row: (REVIEW_STATUSES.index(row["Status"]),
+                  order.get(row["Descriptor"], len(order)), row["Descriptor"]))
 
 
 def text_hash(source, current):
@@ -25,8 +43,7 @@ def load_review(project):
     path = data["folder"] / "review.csv"
     records = read_csv(path, REVIEW_FIELDS) if path.exists() else []
     for row in records:
-        if row["Status"] not in REVIEW_STATUSES or not re.fullmatch(r"[0-9a-f]{12}", row["Hash"]):
-            raise ValueError(f"{path}: {row['Descriptor']}: invalid review Status or Hash")
+        validate_record(row)
     saved = {row["Descriptor"]: row for row in records}
     official = {row["Descriptor"]: row for row in data["official"]}
     overrides = {row["Descriptor"]: row["Text"] for row in data["work"]}
@@ -52,7 +69,7 @@ def review_status(project, prefix="", depth=2):
     data = load_review(project)
     tasks = [task for task in data["tasks"] if task["Descriptor"].startswith(prefix)]
     counts = Counter(task["State"] for task in tasks)
-    states = ("pending", "stale", "accepted", "fixed", "deferred", "no_source")
+    states = ("pending", "stale", *REVIEW_STATUSES, "no_source")
     print(f"{project.locale}: {len(tasks)} entries; " + ", ".join(f"{s}={counts[s]}" for s in states))
     groups = {}
     for task in tasks:
@@ -99,7 +116,7 @@ def review_next(project, limit=30, prefix="", state="pending", descriptors=(), o
                                 ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_csv(decisions, REVIEW_FIELDS, [{"Descriptor": t["Descriptor"], "Status": "", "Hash": t["Hash"], "Note": ""} for t in tasks])
     print(f"Selected {len(tasks)} of {len(candidates)} review entries: {batch}")
-    print(f"Fill Status and Note in {decisions}; blank statuses are skipped. Unrecorded decisions are protected from export overwrites.")
+    print(f"Fill Status in {decisions}; Note is required for deferred/fixed and forbidden for accepted. Blank statuses are skipped. Unrecorded decisions are protected from export overwrites.")
     return tasks
 
 
@@ -119,22 +136,18 @@ def review_record(project, input_path):
         if key not in tasks:
             raise ValueError(f"Unknown Descriptor: {key}")
         task = tasks[key]
-        if row["Status"] not in REVIEW_STATUSES:
-            raise ValueError(f"{key}: invalid Status; use accepted, fixed, or deferred")
+        validate_record(row)
         if row["Hash"] != task["Hash"]:
             raise ValueError(f"{key}: text changed since export; export it again and inspect the current text before recording")
         if task["State"] == "no_source":
             raise ValueError(f"{key}: English source is empty")
-        if row["Status"] == "deferred" and not row["Note"].strip():
-            raise ValueError(f"{key}: deferred decisions need a Note explaining what is unresolved")
         if row["Status"] in ("accepted", "fixed") and (key in errors or not task["Current"].strip()):
             raise ValueError(f"{key}: resolve empty text or blocking validation errors first")
         if row["Status"] == "fixed" and (key not in changed or task["Current"] == task["Official"]):
-            raise ValueError(f"{key}: fixed requires a patch or regex correction that changes official text")
+            raise ValueError(f"{key}: fixed requires a fix, fill, or regex correction that changes official text")
     records = data["records"]
     records.update((row["Descriptor"], row) for row in decisions)
-    order = {task["Descriptor"]: index for index, task in enumerate(data["tasks"])}
-    saved = sorted(records.values(), key=lambda row: (order.get(row["Descriptor"], len(order)), row["Descriptor"]))
+    saved = order_records(records.values(), data["official"])
     path = data["review_path"]
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None

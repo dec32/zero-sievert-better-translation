@@ -41,7 +41,7 @@ def print_report(project, data):
     """Present validation results; saving artifacts belongs to the shared module."""
     errors = sum(item["Severity"] == "error" for item in data["issues"])
     warnings = len(data["issues"]) - errors
-    print(f"{project.locale}: {len(data['final'])} entries, {len(data['work'])} overrides, {len(data['pending'])} missing translations")
+    print(f"{project.locale}: {len(data['final'])} entries, {len(data['fixes'])} fixes, {len(data['fills'])} fills, {len(data['pending'])} missing translations")
     if not data["source_available"]:
         print("English source CSV is absent; source comparisons skipped. Import it before running just next.")
     print(f"Checks: {errors} errors, {warnings} warnings. Reports: {project.root / 'work' / project.locale}")
@@ -63,7 +63,7 @@ def main():
     groups_parser.add_argument("--prefix", default="")
     regex_parser = commands.add_parser("regex", help="Show each regex change and its affected text")
     regex_parser.add_argument("--prefix", default="")
-    apply_parser = commands.add_parser("apply", help="Validate and merge a Descriptor,Text CSV batch")
+    apply_parser = commands.add_parser("apply", help="Validate a Descriptor,Text batch and route to fix.csv or fill.csv by official text")
     apply_parser.add_argument("input", type=Path)
     review_parser = commands.add_parser("review", help="Export review batches and save local decisions")
     review_commands = review_parser.add_subparsers(dest="review_command", required=True)
@@ -95,7 +95,7 @@ def main():
         elif args.command == "regex":
             workflow.regex_preview(project, args.prefix)
         elif args.command == "apply":
-            workflow.apply_patch(project, args.input)
+            workflow.apply_translations(project, args.input)
         elif args.command == "build" or args.command == "install":
             result = getattr(build, args.command)(project)
             print_report(project, result["data"])

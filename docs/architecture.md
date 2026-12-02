@@ -21,29 +21,36 @@ validation artifacts is separate from presenting results in the CLI.
 ## Data and rendering
 
 Official CSVs under `vanilla/languages/` contain
-`Number,Descriptor,Context,CharLimit,Text`. Editable `translation/<lang>/patch.csv`
-contains only `Descriptor,Text`. Rendering preserves official row order and metadata,
-merges patches by Descriptor, and then applies ordered Python regex rules from
-`regex.csv` to Text.
+`Number,Descriptor,Context,CharLimit,Text`. Editable `translation/<lang>/fix.csv`
+and `fill.csv` both contain only `Descriptor,Text`. `fix.csv` corrects nonempty official
+translations; `fill.csv` supplies translations where official Text is empty or whitespace.
+Classification depends solely on official text, including when a supplied translation is
+later revised. Unknown Descriptors, duplicate entries across files, and entries in the
+wrong file are rejected. An old `patch.csv` is rejected explicitly rather than ignored;
+its rows must be split using the same official-text criterion.
+Rendering preserves official row order and metadata, merges both inputs by Descriptor,
+and then applies ordered Python regex rules from `regex.csv` to Text.
 
-A patch row with empty Text explicitly clears the official text. Removing a patch
-row restores the official text. Patch text is complete, literal translation text; braces
+A row with empty Text explicitly clears the official text. Removing a fix or fill row
+restores official text. Translation text is complete and literal; braces
 have no template meaning. Existing names and reviewed translations are terminology
 references, and unresolved mappings are recorded as deferred review decisions.
 
 Missing tasks are derived from empty official Text and empty or absent
-patch Text. Exportable tasks additionally require nonempty English source. Task
+fill Text. Exportable tasks additionally require nonempty English source. Task
 selection does not run regex or quality checks, so defects in regex rules do not
 block selecting translation work.
 
-Batch application validates the complete proposed patch, retains unrelated entries,
-and writes in official order. It uses a temporary file in the patch directory and
-an atomic replacement; validation or replacement failures preserve the old patch.
-It does not implement coordination between concurrent writers.
+Batch application validates the complete proposed translation, retains unrelated entries,
+and routes rows to fix/fill automatically in official order. It stages every changed file
+and a backup before replacing files atomically one at a time. Validation and staging
+failures leave both files unchanged; an I/O error during replacement rolls back completed
+replacements. The pair is not transactional across process crashes. It does not implement
+coordination between concurrent writers.
 
 ## Validation and reports
 
-Patch text is compared with English source. Existing official differences in
+Editable translation text is compared with English source. Existing official differences in
 placeholders, numbers, or line breaks are ignored when those features are preserved
 by the patch. Regex output is compared with the text before regex, so applying a
 terminology fix does not revive unrelated differences inherited from official text.
@@ -61,9 +68,17 @@ represent individual steps in the ordered rule pipeline.
 
 Review is separate from missing-translation tasks and does not change build inputs.
 `translation/<lang>/review.csv` stores `Descriptor,Status,Hash,Note`; absent entries are pending.
-Recorded states are `accepted`, `fixed`, and `deferred`. A 12-character SHA-256 prefix
+Records are saved in `deferred`, `fixed`, `accepted` order, then official entry order within
+each state. Removed Descriptors sort after current entries within their state.
+`accepted` requires an exactly empty Note; `fixed` requires the problem and correction
+evidence; `deferred` requires the unresolved question and missing evidence. Invalid notes
+are rejected both when importing decisions and reading saved state. `accepted` means the
+agent inspected the current text without finding a need for changes, not human approval.
+`fixed` can describe corrections to our own fill text as well as official translations;
+it does not determine which translation file holds an entry.
+A 12-character SHA-256 prefix
 of the JSON-encoded English/current-final-text pair binds each decision to the text
-actually inspected. Changes in source, patch text, or regex output make the
+actually inspected. Changes in source, fix/fill text, or regex output make the
 record stale. Context-only changes do not invalidate a decision. Removed Descriptors
 are retained and reported separately. State is tracked in Git alongside translation fixes
 so review progress survives moving machines. Writes are single-writer; concurrent changes

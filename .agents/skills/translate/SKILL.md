@@ -22,7 +22,7 @@ Tasks have empty official Text, no nonempty patch translation, and nonempty
 English source. Saving a translation removes it from subsequent batches.
 Write natural, consistent translations using source and context. Preserve game variables,
 tags, escapes, and intended line breaks. Metadata comes from official files.
-Write complete translations directly in patches; braces are literal text, not references.
+Write complete translations directly in fix/fill inputs; braces are literal text, not references.
 Before using an existing item, faction, or skill name, find its corresponding name entry
 and related uses in current translations. Keep the same concept identifiable in the same
 context, without forcing unrelated meanings or grammatical forms to use identical text.
@@ -30,20 +30,24 @@ When changing terminology, inspect related entries and explain the evidence and 
 Persist unresolved mappings in review notes, rather than inventing global substitutions.
 
 Prepare a batch under `work/<lang>/batch.csv` with only `Descriptor,Text`; use Python's
-CSV writer for reliable quoting. Run `just apply work/<lang>/batch.csv` to insert or
-update entries in `translation/<lang>/patch.csv`. Do not copy English seeds or unchanged
-official text. `apply` preserves other entries, orders by the official CSV, validates
-the complete proposed patch, and replaces it atomically. Errors leave the patch unchanged;
-warnings are printed. Remove a patch row to restore official text. Empty Text explicitly
-clears it and remains pending when official Text is empty.
+CSV writer for reliable quoting. Run `just apply work/<lang>/batch.csv`. It routes each
+entry automatically: `translation/<lang>/fix.csv` corrects nonempty official Text;
+`fill.csv` supplies empty or whitespace-only official Text. Both use `Descriptor,Text`.
+Classification depends on official text: revising our own supplied translation leaves it
+in `fill.csv`. Never put a Descriptor in both files or copy English seeds/unchanged official
+text. Old `patch.csv` is rejected, not silently ignored. `apply` retains other entries,
+orders each file by the official CSV, and validates the complete proposed translation
+before writing. Validation failures leave both files unchanged; replacement I/O errors
+roll back completed replacements. Warnings are printed. Remove a fix/fill row to restore
+official text. Empty Text explicitly clears it and remains pending when official Text is empty.
 
-Run `just check` after applying a batch. Patch text is compared with English, suppressing
-inherited official differences that the patch preserves. Regex changes are compared with
+Run `just check` after applying a batch. Fix/fill text is compared with English, suppressing
+inherited official differences that the translation preserves. Regex changes are compared with
 pre-regex text. Fix placeholder/tag errors; assess warnings introduced by our edits.
 Outside explicit review work, unchanged official translations do not need investigation.
 
 Define optional batch fixes in `regex.csv` as `Pattern,Replacement`; use Python regex
-and `\g<1>` for replacement groups. Build merges patch entries, applies regex rules in order. Run `just regex` after changing rules to see counts and
+and `\g<1>` for replacement groups. Build merges fix/fill entries, applies regex rules in order. Run `just regex` after changing rules to see counts and
 every affected Descriptor with before/after text; use `just regex skill.` to filter.
 Identity replacements are excluded. Full details are in `work/<lang>/regex-changes.csv`.
 
@@ -68,12 +72,18 @@ conditions, quantities, item identity, and naturalness. Use game data to confirm
 when needed. Avoid changing correct text merely to impose a personal style.
 
 Fill `work/<lang>/review-decisions.csv` (`Descriptor,Status,Hash,Note`) with one of:
-- `accepted`: the inspected current text is acceptable; no change is needed.
-- `fixed`: a confirmed issue has been corrected through patch or regex.
-- `deferred`: unresolved; explain what evidence or context is missing in Note.
+- `deferred`: unresolved; Note must state the question and evidence/context needed.
+- `fixed`: a confirmed issue has been corrected through fix/fill or regex; Note must
+  explain the original problem and correction evidence, including related name entries
+  when consistency is the reason. This also applies to correcting our own fill text.
+- `accepted`: the inspected current text is acceptable; no change is needed. Note must
+  be exactly empty. Generic acceptance notes and whitespace are rejected, not discarded.
 
-Leave uninspected rows' Status blank. Notes for decisions should use the target language.
-Do not mark an entire batch accepted without inspecting every source/current pair.
+Leave uninspected rows' Status blank. Nonempty notes should use the target language.
+The tool saves `review.csv` in deferred/fixed/accepted order, with official order within
+each state. Only fixed/deferred rows carry explanations. Accepted means agent inspection,
+not human approval. Do not mark an entire batch accepted without inspecting every
+source/current pair.
 Apply fixes using the normal patch entry point. Since edits invalidate the exported Hash,
 re-export corrected Descriptors with `--state all`, inspect their final text, and use the
 new exported hashes for fixed decisions. Never silently refresh a Hash without inspection.

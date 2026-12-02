@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 GAME_FIELDS = ["Number", "Descriptor", "Context", "CharLimit", "Text"]
-PATCH_FIELDS = ["Descriptor", "Text"]
+TRANSLATION_FIELDS = ["Descriptor", "Text"]
 REGEX_FIELDS = ["Pattern", "Replacement"]
 PLACEHOLDERS = re.compile(r"\[[A-Z][A-Z0-9_]*\]|%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdif]|</?[A-Za-z_][A-Za-z0-9_]*(?:=[^<>]*)?>")
 
@@ -91,19 +91,48 @@ def regex_result(rows, rules):
     return result, changes
 
 
-def load_translation(project, require_source=False, patch_rows=None):
+def split_translations(rows, official):
+    """Classify literal translations against official text, rejecting unknown/duplicate keys."""
+    originals = {row["Descriptor"]: row for row in official}
+    fixes, fills, seen = [], [], set()
+    for row in rows:
+        key = row["Descriptor"]
+        if key not in originals:
+            raise ValueError(f"Unknown Descriptor: {key}")
+        if key in seen:
+            raise ValueError(f"{key}: duplicate translation across fix.csv and fill.csv")
+        seen.add(key)
+        (fixes if originals[key]["Text"].strip() else fills).append(row)
+    return fixes, fills
+
+
+def reject_legacy_patch(folder):
+    if (folder / "patch.csv").exists():
+        raise ValueError(f"{folder / 'patch.csv'}: legacy input; split it into fix.csv and fill.csv according to whether official Text is nonempty")
+
+
+def load_translation(project, require_source=False, override_rows=None):
     """Load task inputs without applying regex rules or running quality checks."""
     locale = project.locale
     folder = project.root / "translation" / locale
-    work = read_csv(folder / "patch.csv", PATCH_FIELDS) if patch_rows is None else patch_rows
+    reject_legacy_patch(folder)
     official = read_csv(project.root / "vanilla/languages" / locale / f"{locale}.csv", GAME_FIELDS)
+    if override_rows is None:
+        fixes = read_csv(folder / "fix.csv", TRANSLATION_FIELDS)
+        fills = read_csv(folder / "fill.csv", TRANSLATION_FIELDS)
+        expected_fixes, expected_fills = split_translations(fixes + fills, official)
+        if fixes != expected_fixes or fills != expected_fills:
+            raise ValueError(f"{folder}: wrong translation file; fix.csv requires nonempty official Text, fill.csv requires empty official Text")
+    else:
+        fixes, fills = split_translations(override_rows, official)
+    work = fixes + fills
     source_path = project.root / "vanilla/languages/english/english.csv"
     english = read_csv(source_path, GAME_FIELDS) if require_source or source_path.exists() else []
     rendered = render_rows(work, official)
     translated = {row["Descriptor"]: row["Text"] for row in rendered}
     pending = [row for row in official if not row["Text"].strip()
                and not translated[row["Descriptor"]].strip()]
-    return {"locale": locale, "folder": folder, "work": work, "official": official,
+    return {"locale": locale, "folder": folder, "work": work, "fixes": fixes, "fills": fills, "official": official,
             "sources": {row["Descriptor"]: row for row in english}, "rendered": rendered,
             "pending": pending, "source_available": source_path.exists()}
 
@@ -116,9 +145,9 @@ def text_features(text):
     }
 
 
-def inspect_translation(project, patch_rows=None):
+def inspect_translation(project, override_rows=None):
     locale = project.locale
-    data = load_translation(project, patch_rows=patch_rows)
+    data = load_translation(project, override_rows=override_rows)
     rules = load_regex(data["folder"] / "regex.csv")
     final, changes = regex_result(data["rendered"], rules)
     originals = {row["Descriptor"]: row for row in data["official"]}
@@ -171,6 +200,7 @@ def save_report(project, data):
     write_csv(folder / "issues.csv", ["Severity", "Descriptor", "Code", "Message"], data["issues"])
     write_csv(folder / "regex-changes.csv", ["Rule", "Pattern", "Descriptor", "Before", "After", "Matches"], data["regex_changes"])
     report = {"locale": data["locale"], "entries": len(data["final"]), "overrides": len(data["work"]),
+              "fixes": len(data["fixes"]), "fills": len(data["fills"]),
               "missing_translations": len(data["pending"]), "source_comparisons": data["source_available"],
               "errors": sum(i["Severity"] == "error" for i in data["issues"]),
               "warnings": sum(i["Severity"] == "warning" for i in data["issues"]),

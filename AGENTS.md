@@ -10,7 +10,8 @@ in the contribution guide rather than duplicating them here.
 - Edit `README.md` only when the user explicitly requests a README change, or when a change makes its existing human-facing setup or usage instructions inaccurate. In the latter case, make only the necessary correction.
 - Agent translation workflow belongs in `.agents/skills/translate/SKILL.md`. When commands or workflow behavior change, update that skill. It is the single source of truth for agent procedures; do not duplicate those procedures in README or docs.
 - Stable technical reference and design decisions belong in focused files under `docs/`. Update an existing relevant document before creating another. Create a document only when the information will be useful beyond the current task.
-- Put temporary batches and generated reports under `work/`. Keep persistent review decisions in `translation/<lang>/review.csv` and commit them alongside translation fixes. Report task progress, checks, and commit IDs in the conversation, not in repository documentation.
+- Keep translated text in `translation/<lang>/fix.csv` for nonempty official translations and `fill.csv` for empty official translations, both with `Descriptor,Text`. Determine the file from official text, not whether our text has been edited before; never duplicate a Descriptor across files.
+- Put temporary batches and generated reports under `work/`. Keep persistent review decisions in `translation/<lang>/review.csv` and commit them alongside translation changes. Sort records by `deferred`, `fixed`, then `accepted`, preserving official order within each state. `accepted` must have an empty Note; `fixed` and `deferred` require meaningful notes. Report task progress, checks, and commit IDs in the conversation, not in repository documentation.
 - Do not create a new document merely to record that work was completed. Do not copy the same explanation into multiple documentation files.
 
 ## Code organization

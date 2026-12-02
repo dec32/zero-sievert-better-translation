@@ -17,7 +17,8 @@ just --list     # Show available commands
 
 Enable the mod and select its language in the game's settings.
 
-Translations are maintained as patches in `translation/<lang>/patch.csv`.
+Translations are maintained in `translation/<lang>/fix.csv` (official translation fixes)
+and `translation/<lang>/fill.csv` (translations missing from the official files).
 Official game files and generated outputs are not tracked in Git.
 
 For translation work, see the [translation skill](.agents/skills/translate/SKILL.md).
