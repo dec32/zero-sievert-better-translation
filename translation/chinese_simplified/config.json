@@ -1,0 +1,14 @@
+{
+  "name": "完整中文翻译与字体优化（含黑体与像素体）",
+  "fonts": {
+    "pixel": {
+      "name": "缝合像素字体 12px 比例简体中文",
+      "url": "https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.11.10/fusion-pixel-font-12px-proportional-ttf-v2026.11.10.zip",
+      "file": "fusion-pixel-12px-proportional-zh_hans.ttf"
+    },
+    "sans": {
+      "name": "思源黑体 SC Regular",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/2.005R/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf"
+    }
+  }
+}
