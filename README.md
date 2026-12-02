@@ -2,7 +2,7 @@
 
 Community translation mods for ZERO Sievert, focused on filling missing translations.
 
-Requires Python 3.12+ and [just](https://github.com/casey/just).
+Requires Python 3.9+ and [just](https://github.com/casey/just).
 Copy `.env.example` to `.env`, set `TARGET_LANG` (default: `chinese_simplified`),
 and set `GAME_DIR` to your ZERO Sievert installation directory.
 If official language files are already available under `vanilla/`, `GAME_DIR` is

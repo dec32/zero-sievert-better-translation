@@ -1,4 +1,4 @@
-"""Local translation commands. Python 3.12+, no third-party dependencies."""
+"""Local translation commands. Python 3.9+, no third-party dependencies."""
 import argparse
 import os
 from pathlib import Path

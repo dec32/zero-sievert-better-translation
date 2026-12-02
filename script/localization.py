@@ -4,6 +4,7 @@ import csv
 from dataclasses import dataclass
 import json
 from pathlib import Path
+from typing import Optional
 import re
 
 GAME_FIELDS = ["Number", "Descriptor", "Context", "CharLimit", "Text"]
@@ -18,7 +19,7 @@ class Project:
 
     root: Path
     locale: str = "chinese_simplified"
-    game: Path | None = None
+    game: Optional[Path] = None
     name: str = "Better Translation"
 
 
