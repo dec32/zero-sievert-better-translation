@@ -156,7 +156,7 @@ item.name.cooked_pasta,fixed,8127a414ff64,与相同物品item.consumable.cooked_
 item.name.bottle_of_rotten_water,fixed,2c2319083efc,同步已修正的同物品名称，rotten不只是过期。
 difficulty.menu.tooltip.upon_death_the_save_files_related_to,fixed,a791fee1f500,补回当前存档槽范围和原文风险提示。
 difficulty.menu.tooltip.upon_death_you_lose_all_the_equipment,fixed,9f8d3746c374,have worn限定已穿戴，非库存中全部备用装备。
-inventory.info.melee,fixed,1193dfcda5f3,Melee为近战，不只限撕咬。
+inventory.info.melee,fixed,1193dfcda5f3,原译“撕咬”将Melee缩小为单一攻击动作。参考繁体“近戰”、日语“近接”、德语“Nahkampf”等多数官方语言，按用户决定统一为“近战”；盔甲面板中作为防护的攻击类别标签，不额外推断具体减伤机制。
 inventory.info.ergonomics,fixed,544aa20ee7b8,Ergonomics原译“人机”含义不完整；按用户确定的术语，统一使用两字属性名“手感”。
 difficulty.modifier.hunger_thirst_decay_rate,fixed,2b2fdfa9f229,避免把资源消耗误解成自动缓解饥渴。
 difficulty.modifier.human_damage_dealt,fixed,70fe00447a92,Damage dealt为造成的伤害，与受到伤害方向相反。
