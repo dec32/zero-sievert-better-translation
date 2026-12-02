@@ -38,7 +38,7 @@ def settings(root, allow_uninitialized=False):
     languages = read_json(config)["data"]["languages"]
     if locale not in languages:
         raise ValueError(f"Unknown TARGET_LANG {locale}; choose an official language ID from {config}")
-    name = languages[locale]["display_name"] + " · Better Translation"
+    name = languages[locale]["display_name"]
     return Project(root=root, locale=locale, game=game, name=name)
 
 
@@ -109,9 +109,14 @@ def main():
         elif args.command == "build" or args.command == "install":
             result = getattr(build, args.command)(project)
             print_report(project, result["data"])
-            print(f"Built: {result['target']}")
+            for package in result["packages"]:
+                print(f"Built: {package['target']} ({package['name']})")
+                for language in package["languages"]:
+                    print(f"  {language['name']} (font: {language['font']})")
             if "installed" in result:
-                print(f"Installed: {result['installed']}\nEnable the mod and choose {project.name} in the game's language settings.")
+                for target in result["installed"]:
+                    print(f"Installed: {target}")
+                print("Enable the installed mod, then select its Pixel or Sans entry in the game's language settings.")
         elif args.command == "check":
             print_report(project, workflow.check(project))
         else:

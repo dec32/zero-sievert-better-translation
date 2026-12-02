@@ -1,7 +1,8 @@
 # Translation tooling architecture
 
 The tools keep original game data, editable translation inputs, and generated
-artifacts separate. The CLI has no third-party Python dependencies.
+artifacts separate. All commands, including font configuration/downloads, use only the
+Python standard library.
 
 ## Responsibilities
 
@@ -11,7 +12,8 @@ artifacts separate. The CLI has no third-party Python dependencies.
 | `script/workflow.py` | Select and group tasks, present update progress, and apply fix/fill batches. |
 | `script/upstream.py` | Import official data, enforce forward Steam build versions, and reconcile existing language inputs. |
 | `script/review.py` | Export temporary review batches and validate/save persistent content-bound decisions. |
-| `script/build.py` | Produce complete language mods and install them into managed game folders. |
+| `script/fonts.py` | Validate font profiles, download/cache resources, select explicit archive members, and retain licenses. |
+| `script/build.py` | Require per-language mod metadata, package font choices in one mod, and install managed language mods. |
 | `script/localization.py` | Read and validate translation inputs, merge fix/fill entries, validate text, and save reports. |
 
 Workflow and build both depend on localization; neither depends on the other.
@@ -137,12 +139,50 @@ build is not a declaration that stale reviews or missing translations have been 
 
 ## Build and installation
 
-Build validates inputs before writing mod artifacts under `dist/<lang>/`. The game
-CSV is copied byte for byte when rendering produces no changes; otherwise it is
-written with official metadata and rendered Text. Font and mod metadata files are
-packaged alongside it. Installation builds first and copies artifacts into the
-game's `Mods/ZSBT_<lang>/` directory, refusing to overwrite an existing folder without
-the `.zsbt-managed` marker.
+Build requires `translation/<lang>/config.json` with a nonempty single-line `name`, used
+verbatim as the mod display name. The optional `fonts` object contains `pixel` and
+`sans` entries with `name`, HTTPS `url`, and optional `file` for an exact ZIP member path.
+Missing/null pixel uses the official font; missing/null sans omits that language entry.
+`{"name": "My translation"}` is sufficient. Missing files, names, duplicate/unknown keys,
+malformed profiles, and invalid downloads are errors. There is no fallback mod name or
+legacy font.json loading. Only build/install require this file; sync, status, check,
+translation, and review commands do not parse it.
+
+Each language produces one package directly at `dist/<lang>/` without a nested mod-ID
+directory. Pixel and Sans
+registrations share one language CSV. It is copied byte for byte when rendering produces
+no changes, otherwise written with official metadata and rendered Text. Fonts are stored
+as `fonts/pixel.ttf|otf` and optionally `fonts/sans.ttf|otf`; licenses are grouped by
+font variant. The configured mod name has no effect on installation directories or IDs.
+
+Fonts may be direct static TTF/OTF files or ZIP archives. `file` selects an exact relative
+TTF/OTF path in the ZIP using `/` separators; it is required for multi-font ZIPs and must
+be omitted for direct font downloads. A sole font may be selected without `file`. No
+language/filename heuristic is used. Missing, duplicate, or ambiguous selections are
+rejected. ZIP paths are never extracted wholesale. Bundled OFL
+and LICENSE files are copied into each package. For direct fonts, licenses are sought
+beside the source and at the repository root for raw GitHub URLs. If no license is found,
+use an official archive containing it. FONT.txt records font name and source URL.
+
+Downloads use standard HTTPS/proxy environment settings. A cache keyed by locale,
+source URL, and ZIP member selection lives in ignored `work/fonts/`; complete cached resources are reused offline.
+The internal identity digest is a cache identifier, not a content checksum. No integrity hash,
+font binary, or font lock is stored in Git. Fixed-release URLs are recommended. Font
+headers are checked, but glyph coverage and game rendering are not established by that
+check. Font sizes and offsets currently inherit official language settings; visual tuning
+requires in-game verification.
+
+Game language labels use official `display_name` plus ` · Pixel` or ` · Sans`,
+independent of the configured mod name. The mod directory is
+`ZSBT_<lang>`; language IDs are `zsbt_<lang>` and optionally `zsbt_<lang>_sans`.
+
+All font resources and the package are prepared before replacing the previous language's
+build output, removing stale built packages. Installation checks `.zsbt-managed`, stages
+a complete replacement, and uses rollback on I/O failure. A previously separate managed
+`ZSBT_<lang>_sans` installation is removed in the same operation; unowned legacy directories
+are retained with a notice. Failed recovery preserves backups and reports their location.
+Unrelated mods are untouched. Replacements are single-writer operations, not transactional
+across process crashes.
 
 Agent procedures and command examples are maintained in the
 [translation skill](../.agents/skills/translate/SKILL.md).

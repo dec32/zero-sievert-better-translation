@@ -20,7 +20,7 @@ class Project:
     root: Path
     locale: str = "chinese_simplified"
     game: Optional[Path] = None
-    name: str = "Better Translation"
+    name: str = "ZSBT"
 
 
 def read_json(path):
