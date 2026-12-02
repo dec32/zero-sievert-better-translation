@@ -1,13 +1,14 @@
 ---
 name: translate
-description: Supply missing ZERO Sievert translations in this project.
+description: Supply missing ZERO Sievert translations and review existing text when requested.
 ---
 
 Read `TARGET_LANG` from `.env` (defaults to `chinese_simplified`).
 Use imported `vanilla/` files; `GAME_DIR` is needed only for game imports or installation.
 Run `just init` if translation inputs are absent; existing files are preserved.
-Focus on supplying missing translations. Treat existing official translations as correct;
-no review or status tracking is required.
+By default, focus on supplying missing translations and leave official translations alone.
+When review is requested, use the explicit review workflow below; review state does not
+affect missing-translation tasks.
 
 Run `just status` for counts and `just groups` for missing translations grouped by the
 first three Descriptor segments. Use `just groups 4 npc.bark.` for finer groups.
@@ -36,7 +37,7 @@ clears it and remains pending when official Text is empty.
 Run `just check` after applying a batch. Patch text is compared with English, suppressing
 inherited official differences that the patch preserves. Regex changes are compared with
 pre-regex text. Fix placeholder/tag errors; assess warnings introduced by our edits.
-Unchanged official translations do not need investigation or correction.
+Outside explicit review work, unchanged official translations do not need investigation.
 
 Define optional batch fixes in `regex.csv` as `Pattern,Replacement`; use Python regex
 and `\g<1>` for replacement groups. Build merges patch entries, expands terms, then
@@ -49,3 +50,42 @@ tasks, and reports under `work/`. Run `just build` at the end and report supplie
 remaining translations plus validation results. English source is required for task
 export; without it, checks/builds explicitly skip English comparisons.
 Include font licenses and attribution when preparing releases.
+
+## Reviewing existing translations
+
+Use `just review-status` to see pending, stale, accepted, fixed, and deferred counts by
+Descriptor group. Choose a related group and run `just review 30 item.` (limit and
+prefix are optional). Use `just review 30 item. deferred` to revisit unresolved work.
+The Python CLI also accepts repeated `--descriptor` flags and `--state all` for exact
+selection, including already recorded entries.
+
+Read `work/<lang>/review-next.json`: each task includes English, official translation,
+current final text, raw patch, context, character limit, regex effects, previous decision,
+and a 12-character `Hash`. The batch includes resolved glossary terms. Compare meaning,
+conditions, quantities, item identity, and naturalness. Use game data to confirm mechanics
+when needed. Avoid changing correct text merely to impose a personal style.
+
+Fill `work/<lang>/review-decisions.csv` (`Descriptor,Status,Hash,Note`) with one of:
+- `accepted`: the inspected current text is acceptable; no change is needed.
+- `fixed`: a confirmed issue has been corrected through patch or regex.
+- `deferred`: unresolved; explain what evidence or context is missing in Note.
+
+Leave uninspected rows' Status blank. Notes for decisions should use the target language.
+Do not mark an entire batch accepted without inspecting every source/current pair.
+Apply fixes using the normal patch entry point. Since edits invalidate the exported Hash,
+re-export corrected Descriptors with `--state all`, inspect their final text, and use the
+new exported hashes for fixed decisions. Never silently refresh a Hash without inspection.
+Record decisions with `just review-record work/<lang>/review-decisions.csv`.
+Exports refuse to overwrite templates containing unrecorded decisions. For a separate
+batch (especially corrected Descriptors), use `--output work/<lang>/review-fixes.json`
+with the Python CLI; this writes `review-fixes.json` and `review-fixes.csv` without
+overwriting the original batch. Export cannot target the authoritative state file.
+
+The authoritative state is `translation/<lang>/review.csv`; pending entries have no record.
+Hash covers English and final rendered Text (including glossary/regex). Changed content
+is stale and returns to pending selection. Deferred entries are excluded from default
+batches. Commit review state alongside the corresponding translation fixes so progress
+is available to future agents and other machines. Temporary review batches remain under
+`work/` and are ignored by Git. Removed Descriptors retain their records but are reported
+separately. Translation fixes and review records belong in language-scoped commits;
+mechanism changes use English.

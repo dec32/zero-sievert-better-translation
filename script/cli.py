@@ -6,6 +6,7 @@ import re
 import sys
 
 import build
+import review
 import workflow
 from localization import Project, read_json
 
@@ -64,10 +65,30 @@ def main():
     regex_parser.add_argument("--prefix", default="")
     apply_parser = commands.add_parser("apply", help="Validate and merge a Descriptor,Text CSV batch")
     apply_parser.add_argument("input", type=Path)
+    review_parser = commands.add_parser("review", help="Export review batches and save local decisions")
+    review_commands = review_parser.add_subparsers(dest="review_command", required=True)
+    review_status = review_commands.add_parser("status")
+    review_status.add_argument("--prefix", default="")
+    review_status.add_argument("--depth", type=int, default=2)
+    review_next = review_commands.add_parser("next")
+    review_next.add_argument("--limit", type=int, default=30)
+    review_next.add_argument("--prefix", default="")
+    review_next.add_argument("--state", choices=["pending", "deferred", "all"], default="pending")
+    review_next.add_argument("--descriptor", action="append", default=[])
+    review_next.add_argument("--output", type=Path, help="Custom batch JSON path; decisions use the same stem with .csv")
+    review_record = review_commands.add_parser("record")
+    review_record.add_argument("input", type=Path)
     args = parser.parse_args()
     try:
         project = settings(Path(__file__).resolve().parents[1])
-        if args.command == "next":
+        if args.command == "review":
+            if args.review_command == "next":
+                review.review_next(project, args.limit, args.prefix, args.state, args.descriptor, args.output)
+            elif args.review_command == "status":
+                review.review_status(project, args.prefix, args.depth)
+            else:
+                review.review_record(project, args.input)
+        elif args.command == "next":
             workflow.next_tasks(project, args.limit, args.prefix, args.descriptor)
         elif args.command == "groups":
             workflow.task_groups(project, args.depth, args.prefix)

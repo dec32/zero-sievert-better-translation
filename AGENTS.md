@@ -10,13 +10,14 @@ in the contribution guide rather than duplicating them here.
 - Edit `README.md` only when the user explicitly requests a README change, or when a change makes its existing human-facing setup or usage instructions inaccurate. In the latter case, make only the necessary correction.
 - Agent translation workflow belongs in `.agents/skills/translate/SKILL.md`. When commands or workflow behavior change, update that skill. It is the single source of truth for agent procedures; do not duplicate those procedures in README or docs.
 - Stable technical reference and design decisions belong in focused files under `docs/`. Update an existing relevant document before creating another. Create a document only when the information will be useful beyond the current task.
-- Put temporary batches and generated reports under `work/`. Report task progress, checks, and commit IDs in the conversation, not in repository documentation.
+- Put temporary batches and generated reports under `work/`. Keep persistent review decisions in `translation/<lang>/review.csv` and commit them alongside translation fixes. Report task progress, checks, and commit IDs in the conversation, not in repository documentation.
 - Do not create a new document merely to record that work was completed. Do not copy the same explanation into multiple documentation files.
 
 ## Code organization
 
 - `script/cli.py`: CLI arguments, configuration loading, command dispatch, and presentation of build/check results.
 - `script/workflow.py`: translation tasks, patch updates, and inspection commands.
+- `script/review.py`: temporary review batches and persistent decisions tied to source/current text hashes.
 - `script/build.py`: mod artifact generation and installation.
 - `script/localization.py`: shared translation loading, rendering, validation, and report storage.
 - Workflow and build depend on localization, not on each other. Pass `Project` explicitly rather than relying on mutable global project paths.

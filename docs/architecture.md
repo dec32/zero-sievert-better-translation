@@ -9,6 +9,7 @@ artifacts separate. The CLI has no third-party Python dependencies.
 | --- | --- |
 | `script/cli.py` | Parse commands, load configuration, dispatch operations, and present build/check results. |
 | `script/workflow.py` | Initialize translation inputs, select and group tasks, apply patch batches, and preview regex effects. |
+| `script/review.py` | Export temporary review batches and validate/save persistent content-bound decisions. |
 | `script/build.py` | Produce complete language mods and install them into managed game folders. |
 | `script/localization.py` | Read and validate translation inputs, expand glossary references, merge patches, apply regex, validate text, and save reports. |
 
@@ -56,6 +57,27 @@ Validation writes `issues.csv`, `regex-changes.csv`, and `report.json` under
 `work/<lang>/`. Regex preview shows each rule's affected Descriptors, before/after
 text, and match counts. Identity replacements are excluded. Before/after pairs
 represent individual steps in the ordered rule pipeline.
+
+## Persistent review state
+
+Review is separate from missing-translation tasks and does not change build inputs.
+`translation/<lang>/review.csv` stores `Descriptor,Status,Hash,Note`; absent entries are pending.
+Recorded states are `accepted`, `fixed`, and `deferred`. A 12-character SHA-256 prefix
+of the JSON-encoded English/current-final-text pair binds each decision to the text
+actually inspected. Changes in source, patch expansion, or regex output make the
+record stale. Context-only changes do not invalidate a decision. Removed Descriptors
+are retained and reported separately. State is tracked in Git alongside translation fixes
+so review progress survives moving machines. Writes are single-writer; concurrent changes
+must be reconciled through Git. Temporary batches remain under ignored `work/<lang>/`.
+
+Decision import validates all rows before atomically replacing the state file. It
+rejects stale hashes, unknown entries, invalid states, unsupported fixed decisions,
+and accepted/fixed decisions with blocking errors. Blank statuses are left unrecorded.
+Review export includes both official and final text, previous decisions, constraints,
+and resolved glossary definitions. It never marks tasks automatically. Export refuses
+to overwrite decision templates containing unrecorded results. Custom JSON output paths
+allow separate batches, with the same-stem CSV holding their decisions; the authoritative
+`review.csv` path is protected from use as an export target.
 
 ## Build and installation
 

@@ -42,3 +42,15 @@ regex prefix="":
 # Validate and merge a Descriptor,Text CSV batch into patch.csv.
 apply batch:
     {{python}} script/cli.py apply "{{batch}}"
+
+# Show persistent review progress, grouped by Descriptor.
+review-status prefix="" depth="2":
+    {{python}} script/cli.py review status --prefix="{{prefix}}" --depth {{depth}}
+
+# Export a review batch; pending includes text changed since its last review.
+review limit="30" prefix="" state="pending":
+    {{python}} script/cli.py review next --limit {{limit}} --prefix="{{prefix}}" --state {{state}}
+
+# Save accepted/fixed/deferred decisions after checking their short content hashes.
+review-record batch:
+    {{python}} script/cli.py review record "{{batch}}"
