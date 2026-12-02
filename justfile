@@ -7,7 +7,7 @@ python := if os() == "windows" { "python" } else { "python3" }
 default:
     @just --list
 
-# Import official files if needed and create an empty patch if absent.
+# Import official files if needed and create missing fix/fill inputs.
 init:
     {{python}} script/cli.py init
 
@@ -23,7 +23,7 @@ install:
 status:
     {{python}} script/cli.py status
 
-# Check final text and write issue and regex reports.
+# Check final text and write validation reports.
 check:
     {{python}} script/cli.py check
 
@@ -34,10 +34,6 @@ next limit="20" prefix="":
 # Count missing translations by Descriptor depth, optionally filtered by prefix.
 groups depth="3" prefix="":
     {{python}} script/cli.py groups --depth {{depth}} --prefix="{{prefix}}"
-
-# Show regex impact, including every Descriptor and before/after text.
-regex prefix="":
-    {{python}} script/cli.py regex --prefix="{{prefix}}"
 
 # Validate a Descriptor,Text batch and route to fix.csv or fill.csv by official text.
 apply batch:

@@ -8,7 +8,6 @@ import re
 
 GAME_FIELDS = ["Number", "Descriptor", "Context", "CharLimit", "Text"]
 TRANSLATION_FIELDS = ["Descriptor", "Text"]
-REGEX_FIELDS = ["Pattern", "Replacement"]
 PLACEHOLDERS = re.compile(r"\[[A-Z][A-Z0-9_]*\]|%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdif]|</?[A-Za-z_][A-Za-z0-9_]*(?:=[^<>]*)?>")
 
 
@@ -65,32 +64,6 @@ def render_rows(work, vanilla):
     return output
 
 
-def load_regex(path):
-    rules = []
-    for line, row in enumerate(read_csv(path, REGEX_FIELDS, key_field="Pattern"), start=2):
-        try:
-            pattern = re.compile(row["Pattern"])
-            pattern.sub(row["Replacement"], "")
-        except (re.error, IndexError) as error:
-            raise ValueError(f"{path}:{line}: invalid regex rule: {error}") from error
-        rules.append((pattern, row["Replacement"]))
-    return rules
-
-
-def regex_result(rows, rules):
-    result = []
-    changes = []
-    for row in rows:
-        text = row["Text"]
-        for index, (pattern, replacement) in enumerate(rules, start=1):
-            before = text
-            text, matches = pattern.subn(replacement, text)
-            if matches and text != before:
-                changes.append({"Rule": index, "Pattern": pattern.pattern, "Descriptor": row.get("Descriptor", ""), "Before": before, "After": text, "Matches": matches})
-        result.append({**row, "Text": text})
-    return result, changes
-
-
 def split_translations(rows, official):
     """Classify literal translations against official text, rejecting unknown/duplicate keys."""
     originals = {row["Descriptor"]: row for row in official}
@@ -112,7 +85,7 @@ def reject_legacy_patch(folder):
 
 
 def load_translation(project, require_source=False, override_rows=None):
-    """Load task inputs without applying regex rules or running quality checks."""
+    """Load literal translation inputs without running quality checks."""
     locale = project.locale
     folder = project.root / "translation" / locale
     reject_legacy_patch(folder)
@@ -133,7 +106,7 @@ def load_translation(project, require_source=False, override_rows=None):
     pending = [row for row in official if not row["Text"].strip()
                and not translated[row["Descriptor"]].strip()]
     return {"locale": locale, "folder": folder, "work": work, "fixes": fixes, "fills": fills, "official": official,
-            "sources": {row["Descriptor"]: row for row in english}, "rendered": rendered,
+            "sources": {row["Descriptor"]: row for row in english}, "rendered": rendered, "final": rendered,
             "pending": pending, "source_available": source_path.exists()}
 
 
@@ -148,13 +121,11 @@ def text_features(text):
 def inspect_translation(project, override_rows=None):
     locale = project.locale
     data = load_translation(project, override_rows=override_rows)
-    rules = load_regex(data["folder"] / "regex.csv")
-    final, changes = regex_result(data["rendered"], rules)
     originals = {row["Descriptor"]: row for row in data["official"]}
     sources = data["sources"]
     issues = []
 
-    def compare(row, reference, baseline=None, stage="patch"):
+    def compare(row, reference, baseline=None):
         key, text = row["Descriptor"], row["Text"]
         actual = text_features(text)
         expected = text_features(reference) if reference is not None else None
@@ -162,7 +133,7 @@ def inspect_translation(project, override_rows=None):
 
         def issue(severity, code, message):
             issues.append({"Severity": severity, "Descriptor": key, "Code": code,
-                           "Message": f"{stage}: {message}"})
+                           "Message": message})
 
         if reference and reference.strip() and not text.strip() and (baseline is None or baseline.strip()):
             issue("warning", "empty", "Text is empty")
@@ -171,11 +142,11 @@ def inspect_translation(project, override_rows=None):
                 continue
             issue("error" if code == "placeholders" else "warning", code,
                   f"Expected {expected[code]}, found {actual[code]}")
-        if stage == "patch" and reference is not None and locale != "english" and text.strip() == reference.strip() and re.search(r"[A-Za-z]{3}", reference):
+        if reference is not None and locale != "english" and text.strip() == reference.strip() and re.search(r"[A-Za-z]{3}", reference):
             issue("warning", "same_as_english", "Text is identical to English")
         limit = row["CharLimit"]
         previous = baseline if baseline is not None else (reference or "")
-        new_translation = baseline is None and stage == "patch"
+        new_translation = baseline is None
         if limit.isdigit() and 0 < int(limit) < len(text) and (new_translation or len(text) > len(previous)):
             issue("warning", "length", f"{len(text)} characters exceed the hint {limit}")
 
@@ -187,10 +158,7 @@ def inspect_translation(project, override_rows=None):
         source = sources.get(key)
         compare(row, source["Text"] if source is not None else None,
                 baseline=original if original.strip() else None)
-    for before, after in zip(data["rendered"], final):
-        if before["Text"] != after["Text"]:
-            compare(after, before["Text"], stage="regex")
-    return {**data, "final": final, "issues": issues, "regex_changes": changes, "rules": rules}
+    return {**data, "issues": issues}
 
 
 def save_report(project, data):
@@ -198,16 +166,11 @@ def save_report(project, data):
     folder = project.root / "work" / data["locale"]
     folder.mkdir(parents=True, exist_ok=True)
     write_csv(folder / "issues.csv", ["Severity", "Descriptor", "Code", "Message"], data["issues"])
-    write_csv(folder / "regex-changes.csv", ["Rule", "Pattern", "Descriptor", "Before", "After", "Matches"], data["regex_changes"])
     report = {"locale": data["locale"], "entries": len(data["final"]), "overrides": len(data["work"]),
               "fixes": len(data["fixes"]), "fills": len(data["fills"]),
               "missing_translations": len(data["pending"]), "source_comparisons": data["source_available"],
               "errors": sum(i["Severity"] == "error" for i in data["issues"]),
               "warnings": sum(i["Severity"] == "warning" for i in data["issues"]),
-              "issue_counts": dict(Counter(i["Code"] for i in data["issues"])),
-              "regex": [{"rule": index, "pattern": pattern.pattern,
-                         "entries": sum(c["Rule"] == index for c in data["regex_changes"]),
-                         "matches": sum(c["Matches"] for c in data["regex_changes"] if c["Rule"] == index)}
-                        for index, (pattern, _) in enumerate(data["rules"], start=1)]}
+              "issue_counts": dict(Counter(i["Code"] for i in data["issues"]))}
     (folder / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report

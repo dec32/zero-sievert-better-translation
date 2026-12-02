@@ -9,9 +9,8 @@ import shutil
 import tempfile
 
 from localization import (
-    GAME_FIELDS, TRANSLATION_FIELDS, REGEX_FIELDS, inspect_translation, load_regex,
-    load_translation, read_csv, read_json, regex_result, reject_legacy_patch,
-    save_report, split_translations, write_csv,
+    GAME_FIELDS, TRANSLATION_FIELDS, inspect_translation, load_translation,
+    read_csv, read_json, reject_legacy_patch, save_report, split_translations, write_csv,
 )
 
 
@@ -44,9 +43,6 @@ def init(project):
         else:
             write_csv(path, TRANSLATION_FIELDS, [])
             print(f"Initialized {path}: empty translations for {len(base)} official entries")
-    regex = folder / "regex.csv"
-    if not regex.exists():
-        write_csv(regex, REGEX_FIELDS, [])
     print("Translation inputs ready; run just next to export missing translations")
 
 
@@ -116,25 +112,6 @@ def task_groups(project, depth=3, prefix=""):
         print(f"{group}: {count}")
     print(f"{sum(groups.values())} missing translations in {len(groups)} groups (depth={depth})")
     return dict(sorted(groups.items()))
-
-
-def regex_preview(project, prefix=""):
-    locale = project.locale
-    data = load_translation(project)
-    rules = load_regex(data["folder"] / "regex.csv")
-    rows = [row for row in data["rendered"] if row["Descriptor"].startswith(prefix)]
-    _, changes = regex_result(rows, rules)
-    output = project.root / "work" / locale / "regex-changes.csv"
-    write_csv(output, ["Rule", "Pattern", "Descriptor", "Before", "After", "Matches"], changes)
-    for index, (pattern, replacement) in enumerate(rules, start=1):
-        affected = [change for change in changes if change["Rule"] == index]
-        print(f"Regex #{index} {pattern.pattern!r} -> {replacement!r}: {len(affected)} entries / {sum(c['Matches'] for c in affected)} matches")
-        for change in affected:
-            print(f"  {change['Descriptor']}")
-            print(f"    Before: {json.dumps(change['Before'], ensure_ascii=False)}")
-            print(f"    After:  {json.dumps(change['After'], ensure_ascii=False)}")
-    print(f"{len({c['Descriptor'] for c in changes})} entries affected; full details: {output}")
-    return changes
 
 
 def apply_translations(project, input_path):

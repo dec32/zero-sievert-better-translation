@@ -61,8 +61,6 @@ def main():
     groups_parser = commands.add_parser("groups", help="Count missing translations by Descriptor prefix")
     groups_parser.add_argument("--depth", type=int, default=3)
     groups_parser.add_argument("--prefix", default="")
-    regex_parser = commands.add_parser("regex", help="Show each regex change and its affected text")
-    regex_parser.add_argument("--prefix", default="")
     apply_parser = commands.add_parser("apply", help="Validate a Descriptor,Text batch and route to fix.csv or fill.csv by official text")
     apply_parser.add_argument("input", type=Path)
     review_parser = commands.add_parser("review", help="Export review batches and save local decisions")
@@ -92,8 +90,6 @@ def main():
             workflow.next_tasks(project, args.limit, args.prefix, args.descriptor)
         elif args.command == "groups":
             workflow.task_groups(project, args.depth, args.prefix)
-        elif args.command == "regex":
-            workflow.regex_preview(project, args.prefix)
         elif args.command == "apply":
             workflow.apply_translations(project, args.input)
         elif args.command == "build" or args.command == "install":

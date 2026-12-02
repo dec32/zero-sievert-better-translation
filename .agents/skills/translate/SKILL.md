@@ -14,8 +14,8 @@ Run `just status` for counts and `just groups` for missing translations grouped 
 first three Descriptor segments. Use `just groups 4 npc.bark.` for finer groups.
 Choose a related group to keep tone consistent, then run `just next 20 npc.bark.bandit.`.
 Read `work/<lang>/next.json` for English source, context, character limits, and patch text.
-`next` only exports tasks and does not run quality checks
-or regex rules. Use repeated `--descriptor` flags with `python3 script/cli.py next`
+`next` only exports tasks and does not run quality checks. Use repeated `--descriptor`
+flags with `python3 script/cli.py next`
 when exact selection is needed.
 
 Tasks have empty official Text, no nonempty patch translation, and nonempty
@@ -42,14 +42,13 @@ roll back completed replacements. Warnings are printed. Remove a fix/fill row to
 official text. Empty Text explicitly clears it and remains pending when official Text is empty.
 
 Run `just check` after applying a batch. Fix/fill text is compared with English, suppressing
-inherited official differences that the translation preserves. Regex changes are compared with
-pre-regex text. Fix placeholder/tag errors; assess warnings introduced by our edits.
+inherited official differences that the translation preserves. Fix placeholder/tag errors;
+assess warnings introduced by our edits.
 Outside explicit review work, unchanged official translations do not need investigation.
 
-Define optional batch fixes in `regex.csv` as `Pattern,Replacement`; use Python regex
-and `\g<1>` for replacement groups. Build merges fix/fill entries, applies regex rules in order. Run `just regex` after changing rules to see counts and
-every affected Descriptor with before/after text; use `just regex skill.` to filter.
-Identity replacements are excluded. Full details are in `work/<lang>/regex-changes.csv`.
+Build merges fix/fill entries directly; stored translation text is the final output.
+For bulk terminology changes, search related entries, inspect every affected context,
+and write explicit fix/fill rows. Do not add persistent replacement rules.
 
 Run `just next` again to continue. Keep translation inputs in Git and generated batches,
 tasks, and reports under `work/`. Run `just build` at the end and report supplied and
@@ -66,14 +65,14 @@ The Python CLI also accepts repeated `--descriptor` flags and `--state all` for 
 selection, including already recorded entries.
 
 Read `work/<lang>/review-next.json`: each task includes English, official translation,
-current final text, raw patch, context, character limit, regex effects, previous decision,
+current final text, raw override, context, character limit, previous decision,
 and a 12-character `Hash`. Compare meaning,
 conditions, quantities, item identity, and naturalness. Use game data to confirm mechanics
 when needed. Avoid changing correct text merely to impose a personal style.
 
 Fill `work/<lang>/review-decisions.csv` (`Descriptor,Status,Hash,Note`) with one of:
 - `deferred`: unresolved; Note must state the question and evidence/context needed.
-- `fixed`: a confirmed issue has been corrected through fix/fill or regex; Note must
+- `fixed`: a confirmed issue has been corrected through fix/fill; Note must
   explain the original problem and correction evidence, including related name entries
   when consistency is the reason. This also applies to correcting our own fill text.
 - `accepted`: the inspected current text is acceptable; no change is needed. Note must
@@ -94,7 +93,7 @@ with the Python CLI; this writes `review-fixes.json` and `review-fixes.csv` with
 overwriting the original batch. Export cannot target the authoritative state file.
 
 The authoritative state is `translation/<lang>/review.csv`; pending entries have no record.
-Hash covers English and final rendered Text (including regex). Changed content
+Hash covers English and final rendered Text. Changed content
 is stale and returns to pending selection. Deferred entries are excluded from default
 batches. Commit review state alongside the corresponding translation fixes so progress
 is available to future agents and other machines. Temporary review batches remain under

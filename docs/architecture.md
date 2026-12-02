@@ -8,10 +8,10 @@ artifacts separate. The CLI has no third-party Python dependencies.
 | Module | Responsibility |
 | --- | --- |
 | `script/cli.py` | Parse commands, load configuration, dispatch operations, and present build/check results. |
-| `script/workflow.py` | Initialize translation inputs, select and group tasks, apply patch batches, and preview regex effects. |
+| `script/workflow.py` | Initialize translation inputs, select and group tasks, and apply fix/fill batches. |
 | `script/review.py` | Export temporary review batches and validate/save persistent content-bound decisions. |
 | `script/build.py` | Produce complete language mods and install them into managed game folders. |
-| `script/localization.py` | Read and validate translation inputs, merge patches, apply regex, validate text, and save reports. |
+| `script/localization.py` | Read and validate translation inputs, merge fix/fill entries, validate text, and save reports. |
 
 Workflow and build both depend on localization; neither depends on the other.
 A `Project` value carries the repository root, target language, optional game path,
@@ -28,8 +28,9 @@ Classification depends solely on official text, including when a supplied transl
 later revised. Unknown Descriptors, duplicate entries across files, and entries in the
 wrong file are rejected. An old `patch.csv` is rejected explicitly rather than ignored;
 its rows must be split using the same official-text criterion.
-Rendering preserves official row order and metadata, merges both inputs by Descriptor,
-and then applies ordered Python regex rules from `regex.csv` to Text.
+Rendering preserves official row order and metadata and merges both inputs by Descriptor.
+Stored fix/fill text is the final translated text; there is no additional replacement stage.
+Bulk terminology corrections are explicit rows checked in their individual contexts.
 
 A row with empty Text explicitly clears the official text. Removing a fix or fill row
 restores official text. Translation text is complete and literal; braces
@@ -38,8 +39,8 @@ references, and unresolved mappings are recorded as deferred review decisions.
 
 Missing tasks are derived from empty official Text and empty or absent
 fill Text. Exportable tasks additionally require nonempty English source. Task
-selection does not run regex or quality checks, so defects in regex rules do not
-block selecting translation work.
+selection does not run quality checks, so text validation issues do not block selecting
+translation work.
 
 Batch application validates the complete proposed translation, retains unrelated entries,
 and routes rows to fix/fill automatically in official order. It stages every changed file
@@ -52,17 +53,13 @@ coordination between concurrent writers.
 
 Editable translation text is compared with English source. Existing official differences in
 placeholders, numbers, or line breaks are ignored when those features are preserved
-by the patch. Regex output is compared with the text before regex, so applying a
-terminology fix does not revive unrelated differences inherited from official text.
-Placeholder/tag errors block writes and builds; other findings are warnings.
+by the translation. Placeholder/tag errors block writes and builds; other findings are warnings.
 
 English source is required for task export and grouping. Validation and build can
 operate without it, explicitly reporting that English comparisons were skipped.
 
-Validation writes `issues.csv`, `regex-changes.csv`, and `report.json` under
-`work/<lang>/`. Regex preview shows each rule's affected Descriptors, before/after
-text, and match counts. Identity replacements are excluded. Before/after pairs
-represent individual steps in the ordered rule pipeline.
+Validation writes `issues.csv` and `report.json` under `work/<lang>/`.
+Reports include separate fix/fill counts and remaining missing translations.
 
 ## Persistent review state
 
@@ -78,7 +75,7 @@ agent inspected the current text without finding a need for changes, not human a
 it does not determine which translation file holds an entry.
 A 12-character SHA-256 prefix
 of the JSON-encoded English/current-final-text pair binds each decision to the text
-actually inspected. Changes in source, fix/fill text, or regex output make the
+actually inspected. Changes in source or fix/fill text make the
 record stale. Context-only changes do not invalidate a decision. Removed Descriptors
 are retained and reported separately. State is tracked in Git alongside translation fixes
 so review progress survives moving machines. Writes are single-writer; concurrent changes

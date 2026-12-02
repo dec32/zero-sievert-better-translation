@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import tempfile
 
-from localization import inspect_translation, load_regex, load_translation, read_csv, regex_result, write_csv
+from localization import inspect_translation, load_translation, read_csv, write_csv
 
 REVIEW_FIELDS = ["Descriptor", "Status", "Hash", "Note"]
 REVIEW_STATUSES = ("deferred", "fixed", "accepted")
@@ -38,8 +38,6 @@ def text_hash(source, current):
 
 def load_review(project):
     data = load_translation(project, require_source=True)
-    # Use the actual shipped text, including regex effects.
-    data["final"], data["regex_changes"] = regex_result(data["rendered"], load_regex(data["folder"] / "regex.csv"))
     path = data["folder"] / "review.csv"
     records = read_csv(path, REVIEW_FIELDS) if path.exists() else []
     for row in records:
@@ -59,7 +57,7 @@ def load_review(project):
         tasks.append({"Descriptor": key, "Hash": digest, "State": state, "Source": source,
                       "Official": official[key]["Text"], "Override": overrides.get(key), "Current": row["Text"],
                       "Context": row["Context"], "CharLimit": row["CharLimit"],
-                      "Previous": previous, "RegexChanges": [c for c in data["regex_changes"] if c["Descriptor"] == key]})
+                      "Previous": previous})
     return {**data, "review_path": path, "records": saved, "tasks": tasks}
 
 
@@ -128,7 +126,7 @@ def review_record(project, input_path):
         raise ValueError("No review decisions; fill Status with accepted, fixed, or deferred")
     data = load_review(project)
     tasks = {task["Descriptor"]: task for task in data["tasks"]}
-    changed = {row["Descriptor"] for row in data["work"]} | {row["Descriptor"] for row in data["regex_changes"]}
+    changed = {row["Descriptor"] for row in data["work"]}
     validation = inspect_translation(project)
     errors = {item["Descriptor"] for item in validation["issues"] if item["Severity"] == "error"}
     for row in decisions:
@@ -144,7 +142,7 @@ def review_record(project, input_path):
         if row["Status"] in ("accepted", "fixed") and (key in errors or not task["Current"].strip()):
             raise ValueError(f"{key}: resolve empty text or blocking validation errors first")
         if row["Status"] == "fixed" and (key not in changed or task["Current"] == task["Official"]):
-            raise ValueError(f"{key}: fixed requires a fix, fill, or regex correction that changes official text")
+            raise ValueError(f"{key}: fixed requires a fix or fill correction that changes official text")
     records = data["records"]
     records.update((row["Descriptor"], row) for row in decisions)
     saved = order_records(records.values(), data["official"])

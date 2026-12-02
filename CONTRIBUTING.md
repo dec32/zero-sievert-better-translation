@@ -11,7 +11,7 @@ translation(<lang>): <description in the target language>
 
 For translation changes, use `translation` with the official language ID as the
 required scope. Write the description in that language. This includes translations,
-review records, and language-specific regex corrections.
+review records, and language-specific terminology corrections.
 
 ```text
 translation(chinese_simplified): 补齐阵营战斗台词
