@@ -120,7 +120,7 @@ def build(project):
         (package / "init.script").write_text("".join(scripts), encoding="utf-8")
         (package / "meta.ini").write_text(
             f'[mod]\nname={config["name"]}\ndescription=Translation for {official["display_name"]}\n'
-            'version=v0.1.0\nauthor=zero-sievert-better-translation contributors\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
+            'version=v0.1.0\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
         (package / "icon.png").write_bytes(icon())
     except Exception:
         shutil.rmtree(stage)
