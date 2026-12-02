@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import tempfile
 
 from localization import inspect_translation, load_translation, read_csv, write_csv
@@ -104,6 +105,12 @@ def review_next(project, limit=30, prefix="", state="pending", descriptors=(), o
     if state == "pending":
         candidates.sort(key=lambda task: task["State"] != "stale")
     tasks = candidates[:limit]
+    if not tasks:
+        deferred = sum(task["State"] == "deferred" for task in data["tasks"])
+        print(f"No review entries match state={state!r}, prefix={prefix!r}. Nothing exported.")
+        if state == "pending" and deferred:
+            print(f"{deferred} deferred entries remain; use just review 30 '{prefix}' deferred to revisit them.")
+        return []
     folder = project.root / "work" / project.locale
     batch = Path(output) if output is not None else folder / "review-next.json"
     if batch.suffix != ".json":
@@ -115,13 +122,19 @@ def review_next(project, limit=30, prefix="", state="pending", descriptors=(), o
         previous = read_csv(decisions, REVIEW_FIELDS)
         unsaved = [row["Descriptor"] for row in previous if row["Status"] and data["records"].get(row["Descriptor"]) != row]
         if unsaved:
-            raise ValueError(f"Unrecorded decisions in {decisions}; record them first or choose --output for a separate batch")
+            history = decisions.parent / "review-history"
+            history.mkdir(parents=True, exist_ok=True)
+            backup = Path(tempfile.mkdtemp(prefix=decisions.stem + "-", dir=history))
+            shutil.copy2(decisions, backup / decisions.name)
+            if batch.exists():
+                shutil.copy2(batch, backup / batch.name)
+            print(f"Preserved previous batch with {len(unsaved)} unrecorded or superseded decisions in {backup}; exporting a separate current batch.")
     batch.parent.mkdir(parents=True, exist_ok=True)
     batch.write_text(json.dumps({"locale": project.locale, "tasks": tasks},
                                 ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_csv(decisions, REVIEW_FIELDS, [{"Descriptor": t["Descriptor"], "Status": "", "Hash": t["Hash"], "Note": ""} for t in tasks])
     print(f"Selected {len(tasks)} of {len(candidates)} review entries: {batch}")
-    print(f"Fill Status in {decisions}; Note is required for deferred/fixed and forbidden for accepted. Blank statuses are skipped. Unrecorded decisions are protected from export overwrites.")
+    print(f"Fill Status in {decisions}; Note is required for deferred/fixed and forbidden for accepted. Blank statuses are skipped. Previous unrecorded batches are backed up before replacement.")
     return tasks
 
 

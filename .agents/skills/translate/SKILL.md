@@ -64,7 +64,8 @@ python3 script/cli.py review next --state all --descriptor inventory.info.melee 
 
 Fill fixed decisions in the resulting `corrected.csv`, using its new hashes, then run
 `just review-record work/<lang>/corrected.csv`. Never refresh hashes without inspection.
-Use separate `--output` paths when earlier batches still contain unrecorded decisions.
+Use separate `--output` paths to keep batches distinct. Re-exporting backs up unrecorded
+batches under `review-history/` beside the decision CSV; no matching tasks leaves them untouched.
 Persistent decisions are saved in `translation/<lang>/review.csv`.
 
 ## Updates and completion

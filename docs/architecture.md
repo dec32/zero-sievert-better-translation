@@ -93,8 +93,11 @@ Decision import validates all rows before atomically replacing the state file. I
 rejects stale hashes, unknown entries, invalid states, unsupported fixed decisions,
 and accepted/fixed decisions with blocking errors. Blank statuses are left unrecorded.
 Review export includes both official and final text, previous decisions, and constraints.
-It never marks tasks automatically. Export refuses
-to overwrite decision templates containing unrecorded results. Custom JSON output paths
+It never marks tasks automatically. An export with no matching tasks reports that fact
+and leaves existing batches untouched. Before replacing a batch with unrecorded or
+superseded decisions, export copies its decision CSV and existing JSON into a unique
+`review-history/` directory beside the CSV, and reports the backup location. This protects
+work without blocking exports after a content/hash migration. Custom JSON output paths
 allow separate batches, with the same-stem CSV holding their decisions; the authoritative
 `review.csv` path is protected from use as an export target.
 
