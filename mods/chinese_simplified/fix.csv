@@ -16,6 +16,8 @@ item.book.read_this_book_to_learn_new_barter_and,阅读可解锁新的交易和�
 item.book.respec_book_gunsmith,枪械工艺专精重置
 trade.barter.coffee,咖啡粉
 item.consumable.bottle_of_rotten_water,变质瓶装水
+item.consumable.cooked_pasta,意面
+item.consumable.pasta,干意面
 ui.question,询问
 ui.kg_weight,kg：重量
 ui.you_can_only_receive_equipment_by,只有启用硬核难度选项后，才能领取装备
@@ -138,7 +140,8 @@ settings.video.fog_of_war_field_of_view,战争迷雾视野范围
 settings.gameplay.direct_input_devices,DirectInput设备
 item.name.immediate_use_of_food_and_drink_in_the,在地堡中立即使用食物和饮品，不播放动作
 item.name.key_tech_store,用于进入商场数码产品店上锁房间的钥匙
-item.name.cooked_pasta,意面料理
+item.name.pasta,干意面
+item.name.cooked_pasta,意面
 item.name.bottle_of_rotten_water,变质瓶装水
 difficulty.menu.tooltip.upon_death_the_save_files_related_to,死亡时，当前槽位的所有存档文件都会被删除。\n注意：游戏崩溃不会被视为死亡，但仍建议在游戏修复所有错误之前不要使用此设置。
 difficulty.menu.tooltip.upon_death_you_lose_all_the_equipment,死亡时，你会失去所有已穿戴的装备
@@ -237,7 +240,7 @@ settings.sound.general_pda_sounds,个人终端通用音效
 skill.hunter.desc.grenade_range_flashbang_immunity,手雷爆炸范围增加30%，免疫闪光弹效果，且不会受到自身手雷的伤害。
 quest.desc.you_can_upgrade_your_base_by,你可以通过安装新模块来升级基地。\n打开个人终端，进入基地建设页面，点击空栏位，\n选择模块并点击“安装”，\n然后在工作台制作对应的建造套件，\n右键点击库存中的套件并使用，将模块放入基地。
 quest.desc.coffee_located_in_zakov_inside,咖啡粉：位于扎科夫，Roundbucks商店内。
-quest.desc.pasta_located_in_zakov_inside_the,意面：位于扎科夫，市场内的货架附近。
+quest.desc.pasta_located_in_zakov_inside_the,干意面：位于扎科夫，市场内的货架附近。
 quest.desc.cctv_camera_located_in_zakov_in_the,监控摄像头：位于扎科夫，金融办公楼的休息区。
 quest.desc.usb_data_located_in_zakov_in_the,U盘：位于扎科夫，金融办公楼的蓝色办公室内。
 quest.desc.briefcase_located_in_zakov_in_the.financial_offices_largest,公文包：位于扎科夫，金融办公楼最大的办公室内。
@@ -261,6 +264,7 @@ ui.shootingrange.green_is_with_mastery,绿色表示应用枪械精通加成
 ui.position_already_occupied,该位置已被占用！
 item.name.cassette_my_home_the_zone,磁带 - 我的家，封锁区
 trade.barter.expensive_coffee_zakov,珍贵咖啡粉[扎科夫]
+trade.barter.pasta_zakov,干意面[扎科夫]
 ui.death_survival_time,存活时长
 tutorial.clear_weapon_jam,武器卡壳了，快排除故障！
 settings.gameplay.auto_switch_ammo_description,当前弹药不可用时，若物品栏中某种兼容弹药的数量多于当前弹药在武器和物品栏中的总数，则自动装填储备最充足的兼容弹药。

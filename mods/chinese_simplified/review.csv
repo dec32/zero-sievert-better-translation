@@ -30,6 +30,8 @@ item.book.read_this_to_gain_1_point_in_cardio,fixed,d62641a0bb4b,原译漏掉健
 item.book.read_this_book_to_learn_new_barter_and,fixed,814af8d83f2a,原文是解锁交易和制作选项，不是学习新的技能；并列关系为and。
 item.book.respec_book_gunsmith,fixed,cc18295b037e,本轮已纠正skill.name.gunsmith为枪械工艺，普通技能书也用同名，因此重置书可以确定使用该名称。
 item.consumable.bottle_of_rotten_water,fixed,8c921d8806be,rotten指变质，不只是超过保质期；与本批变质食物的命名保持一致。
+item.consumable.cooked_pasta,fixed,1317450b79aa,Cooked pasta为烹饪成品，统一称为“意面”，与食材“干意面”区分，替换原先不自然的料理称呼。
+item.consumable.pasta,fixed,9e2786d1d63e,Pasta为盒装干制食材，统一称为“干意面”，与Cooked pasta成品“意面”区分。
 ui.question,fixed,fdcba0bd923e,Question用于交互问题选项，不是描述。
 ui.kg_weight,fixed,73bde79cf53b,补回weight含义。
 ui.you_can_only_receive_equipment_by,fixed,964e578e95cd,原文指激活硬核难度选项，并非只能选择硬核预设。
@@ -152,7 +154,8 @@ settings.video.fog_of_war_field_of_view,fixed,102bf985d6ff,Field of View为视�
 settings.gameplay.direct_input_devices,fixed,a2784da15787,DirectInput为输入接口名称，保留技术专名避免误解为普通直接输入。
 item.name.immediate_use_of_food_and_drink_in_the,fixed,9cc96d23d360,without animation被原译反转为显示动画，恢复跳过动作含义。
 item.name.key_tech_store,fixed,0633778b8478,修正产品点错字为店。
-item.name.cooked_pasta,fixed,d16b09fd9684,与相同物品item.consumable.cooked_pasta的既有名称一致。
+item.name.pasta,fixed,9e2a02820215,Pasta为盒装干制食材，统一称为“干意面”，与Cooked pasta成品“意面”区分。
+item.name.cooked_pasta,fixed,d187cca6ed85,Cooked pasta为烹饪成品，统一称为“意面”，与食材“干意面”区分，替换原先不自然的料理称呼。
 item.name.bottle_of_rotten_water,fixed,2db14aee1a9f,同步已修正的同物品名称，rotten不只是过期。
 difficulty.menu.tooltip.upon_death_the_save_files_related_to,fixed,5eff4e5f5c11,补回当前存档槽范围和原文风险提示。
 difficulty.menu.tooltip.upon_death_you_lose_all_the_equipment,fixed,ee4f87215d72,have worn限定已穿戴，非库存中全部备用装备。
@@ -251,7 +254,7 @@ settings.sound.general_pda_sounds,fixed,6a9ad958c365,补明音量设置含义。
 skill.hunter.desc.grenade_range_flashbang_immunity,fixed,340cec56d55e,自伤免疫仅指自己的手雷，不应泛指所有自伤。
 quest.desc.you_can_upgrade_your_base_by,fixed,12355a44349e,步骤必须制作并使用建造套件，原译误为直接制作模块。
 quest.desc.coffee_located_in_zakov_inside,fixed,de715cfa639f,此任务咖啡属于交易品，沿用原料与可饮咖啡的区分。
-quest.desc.pasta_located_in_zakov_inside_the,fixed,a9a0d7af51d3,Zakov市内market不应与独立Mall地图商场混淆。
+quest.desc.pasta_located_in_zakov_inside_the,fixed,06864fcff3db,任务中的Pasta统一为食材名称“干意面”；保留market译作市场，避免与独立Mall地图商场混淆。
 quest.desc.cctv_camera_located_in_zakov_in_the,fixed,7d0374d1731a,补回financial以明确城市搜索地点。
 quest.desc.usb_data_located_in_zakov_in_the,fixed,cb320786e6da,补回financial以明确城市搜索地点。
 quest.desc.briefcase_located_in_zakov_in_the.financial_offices_largest,fixed,3e88a54d41fa,补回financial以明确城市搜索地点。
@@ -275,6 +278,7 @@ ui.shootingrange.green_is_with_mastery,fixed,d53eb7bbe6a6,补明绿色对比线�
 ui.position_already_occupied,fixed,fee1e68534c8,某个位置占用不等于所有配件位已满。
 item.name.cassette_my_home_the_zone,fixed,4dc8a3e862d6,与同曲credits.track.my_home_the_zone名称一致。
 trade.barter.expensive_coffee_zakov,fixed,12e871347f1d,与任务描述及同类交易原料的咖啡粉名称一致，区别饮品。
+trade.barter.pasta_zakov,fixed,bc1dc0ebabe1,交易标签中的Pasta统一为食材名称“干意面”，与成品“意面”区分。
 ui.death_survival_time,fixed,1253155c32ce,死亡界面的该字段显示生存时间，不是是否生还。
 tutorial.clear_weapon_jam,fixed,95d32329fec4,clear jam为排除卡壳，清膛不明确操作目的。
 settings.gameplay.auto_switch_ammo_description,fixed,d66db696b14f,明确比较武器中与物品栏中的当前弹药总数，不误解为必须全部耗尽。
@@ -1057,7 +1061,6 @@ item.name.cheese,accepted,8a8c7b58bb41,
 item.consumable.chips,accepted,8a44c4cf18e9,
 item.consumable.cooked_egg,accepted,396b6d110f9e,
 item.consumable.cooked_meat,accepted,f94b24921859,
-item.consumable.cooked_pasta,accepted,37c4074ea2a8,
 item.consumable.crackers,accepted,50cf774e0760,
 item.consumable.cup_of_coffee,accepted,0989c249c46e,
 item.consumable.cup_of_tea,accepted,361816b8755c,
@@ -1071,7 +1074,6 @@ item.name.meatballs,accepted,93f8e55fcd9c,
 item.consumable.milk,accepted,be40a99f20e3,
 item.consumable.molbaro_cigarette,accepted,fa02a8d398e9,
 item.consumable.mre,accepted,ce709dd4e9ae,
-item.consumable.pasta,accepted,781de4c058ab,
 item.consumable.premium_chocolate,accepted,5afb6fdb0775,
 item.consumable.raw_meat,accepted,cac54fc9cc54,
 item.consumable.red_wine,accepted,0566a09f2e80,
@@ -2413,7 +2415,6 @@ item.name.cooked_meat,accepted,1950430c9524,
 item.name.milk,accepted,a691bae1ed31,
 item.name.rotten_milk,accepted,5f70134688fd,
 item.name.mre,accepted,09afecf852ca,
-item.name.pasta,accepted,8e125218115f,
 item.name.raw_meat,accepted,53e4633d75fe,
 item.name.molbaro_cigarette,accepted,abc4630d4d60,
 item.name.red_wine,accepted,02d4f3c81555,
@@ -3977,7 +3978,6 @@ trade.barter.shoes_1_zakov,accepted,d88a284501d1,
 trade.barter.shoes_2_zakov,accepted,7c132f96bc30,
 trade.barter.expensive_wine_zakov,accepted,fc6de0a75b22,
 trade.barter.book_zakov,accepted,c0383fda3cca,
-trade.barter.pasta_zakov,accepted,0eaff2dd5ed5,
 trade.barter.cctv_zakov,accepted,628751b102a3,
 trade.barter.usb_data_2_zakov,accepted,9a39fecff410,
 trade.barter.briefcase_4_zakov,accepted,84284aec6d99,
