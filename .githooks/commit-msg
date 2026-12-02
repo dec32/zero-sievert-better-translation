@@ -1,0 +1,18 @@
+#!/bin/sh
+# Git for Windows includes sh; probe common Python launchers before running validation.
+validator="$(dirname "$0")/commit_msg.py"
+
+if command -v py >/dev/null 2>&1 &&
+    py -3 -c 'import sys; sys.exit(sys.version_info[0] != 3)' >/dev/null 2>&1; then
+    exec py -3 "$validator" "$@"
+fi
+
+for interpreter in python python3; do
+    if command -v "$interpreter" >/dev/null 2>&1 &&
+        "$interpreter" -c 'import sys; sys.exit(sys.version_info[0] != 3)' >/dev/null 2>&1; then
+        exec "$interpreter" "$validator" "$@"
+    fi
+done
+
+printf '%s\n' 'commit-msg requires Python 3. Install it and make py, python, or python3 available to Git.' >&2
+exit 1
