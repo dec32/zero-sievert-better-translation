@@ -13,18 +13,21 @@ affect missing-translation tasks.
 Run `just status` for counts and `just groups` for missing translations grouped by the
 first three Descriptor segments. Use `just groups 4 npc.bark.` for finer groups.
 Choose a related group to keep tone consistent, then run `just next 20 npc.bark.bandit.`.
-Read `work/<lang>/next.json` for English source, context, character limits, patch text,
-and resolved glossary terms. `next` only exports tasks and does not run quality checks
+Read `work/<lang>/next.json` for English source, context, character limits, and patch text.
+`next` only exports tasks and does not run quality checks
 or regex rules. Use repeated `--descriptor` flags with `python3 script/cli.py next`
 when exact selection is needed.
 
-Tasks have empty official Text, no nonempty expanded patch translation, and nonempty
+Tasks have empty official Text, no nonempty patch translation, and nonempty
 English source. Saving a translation removes it from subsequent batches.
 Write natural, consistent translations using source and context. Preserve game variables,
 tags, escapes, and intended line breaks. Metadata comes from official files.
-Use optional `translation/<lang>/glossary.csv` as `Key,Text` for preferred terminology;
-add established translations there when needed. Reference terms as `{Key}` and use
-`{{` and `}}` for literal braces. A missing glossary is empty; undefined references fail.
+Write complete translations directly in patches; braces are literal text, not references.
+Before using an existing item, faction, or skill name, find its corresponding name entry
+and related uses in current translations. Keep the same concept identifiable in the same
+context, without forcing unrelated meanings or grammatical forms to use identical text.
+When changing terminology, inspect related entries and explain the evidence and scope.
+Persist unresolved mappings in review notes, rather than inventing global substitutions.
 
 Prepare a batch under `work/<lang>/batch.csv` with only `Descriptor,Text`; use Python's
 CSV writer for reliable quoting. Run `just apply work/<lang>/batch.csv` to insert or
@@ -40,8 +43,7 @@ pre-regex text. Fix placeholder/tag errors; assess warnings introduced by our ed
 Outside explicit review work, unchanged official translations do not need investigation.
 
 Define optional batch fixes in `regex.csv` as `Pattern,Replacement`; use Python regex
-and `\g<1>` for replacement groups. Build merges patch entries, expands terms, then
-applies regex rules in order. Run `just regex` after changing rules to see counts and
+and `\g<1>` for replacement groups. Build merges patch entries, applies regex rules in order. Run `just regex` after changing rules to see counts and
 every affected Descriptor with before/after text; use `just regex skill.` to filter.
 Identity replacements are excluded. Full details are in `work/<lang>/regex-changes.csv`.
 
@@ -61,7 +63,7 @@ selection, including already recorded entries.
 
 Read `work/<lang>/review-next.json`: each task includes English, official translation,
 current final text, raw patch, context, character limit, regex effects, previous decision,
-and a 12-character `Hash`. The batch includes resolved glossary terms. Compare meaning,
+and a 12-character `Hash`. Compare meaning,
 conditions, quantities, item identity, and naturalness. Use game data to confirm mechanics
 when needed. Avoid changing correct text merely to impose a personal style.
 
@@ -82,7 +84,7 @@ with the Python CLI; this writes `review-fixes.json` and `review-fixes.csv` with
 overwriting the original batch. Export cannot target the authoritative state file.
 
 The authoritative state is `translation/<lang>/review.csv`; pending entries have no record.
-Hash covers English and final rendered Text (including glossary/regex). Changed content
+Hash covers English and final rendered Text (including regex). Changed content
 is stale and returns to pending selection. Deferred entries are excluded from default
 batches. Commit review state alongside the corresponding translation fixes so progress
 is available to future agents and other machines. Temporary review batches remain under

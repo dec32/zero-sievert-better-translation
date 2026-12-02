@@ -92,7 +92,7 @@ def next_tasks(project, limit=20, prefix="", descriptors=()):
                       "Context": row["Context"], "CharLimit": row["CharLimit"]})
     output = project.root / "work" / locale / "next.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps({"locale": locale, "tasks": tasks, "glossary": data["glossary"]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_text(json.dumps({"locale": locale, "tasks": tasks}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Selected {len(tasks)} of {len(candidates)} missing translations: {output}")
     for task in tasks[:5]:
         print(f"{task['Descriptor']} ({task['Context']})")

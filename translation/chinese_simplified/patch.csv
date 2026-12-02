@@ -266,7 +266,7 @@ difficulty.menu.tooltip.npc_defend_bodies,NPC会保护正在搜刮的尸体：�
 difficulty.menu.early_enemy_reveal,提前显示敌人
 difficulty.menu.tooltip.early_enemy_reveal,敌人尚未完全进入视野时，就会提前显示：肩膀刚露出墙角的敌人会显示出来；即将走出掩体的敌人，以及刚好位于视野边缘之外的敌人，会以淡影显示。敌人发现你的方式保持不变。0 = 关闭，1 = 正常，2 = 更宽松。
 difficulty.menu.enemy_out_of_sight_visibility,敌人脱离视线后显示时长
-difficulty.menu.tooltip.enemy_out_of_sight_visibility,敌人离开你的视线后，仍会显示多少秒才开始淡出。显示的是敌人的真实位置，因此时间越长，就越容易追踪掩体后的敌人。“{scout}”技能可延长此时间。0 = 丢失视野后立即开始淡出。
+difficulty.menu.tooltip.enemy_out_of_sight_visibility,敌人离开你的视线后，仍会显示多少秒才开始淡出。显示的是敌人的真实位置，因此时间越长，就越容易追踪掩体后的敌人。“眼疾手快”技能可延长此时间。0 = 丢失视野后立即开始淡出。
 platform.cloud_consent_pending,等待 Epic 登录
 platform.cloud_consent_declined,已拒绝 Epic 登录
 platform.cloud_offline,离线

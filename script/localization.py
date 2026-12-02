@@ -8,7 +8,6 @@ import re
 
 GAME_FIELDS = ["Number", "Descriptor", "Context", "CharLimit", "Text"]
 PATCH_FIELDS = ["Descriptor", "Text"]
-GLOSSARY_FIELDS = ["Key", "Text"]
 REGEX_FIELDS = ["Pattern", "Replacement"]
 PLACEHOLDERS = re.compile(r"\[[A-Z][A-Z0-9_]*\]|%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdif]|</?[A-Za-z_][A-Za-z0-9_]*(?:=[^<>]*)?>")
 
@@ -51,80 +50,14 @@ def write_csv(path, fields, rows):
         writer.writerows(rows)
 
 
-def expand_text(text, resolve):
-    """Expand references once; doubled braces produce literal braces."""
-    output = []
-    index = 0
-    while index < len(text):
-        if text.startswith("{{", index):
-            output.append("{")
-            index += 2
-        elif text.startswith("}}", index):
-            output.append("}")
-            index += 2
-        elif text[index] == "{":
-            end = text.find("}", index + 1)
-            if end == -1:
-                raise ValueError("Unclosed reference; use {{ for a literal opening brace")
-            key = text[index + 1:end]
-            if not re.fullmatch(r"[^\W\d][\w.-]*", key):
-                raise ValueError(f"Invalid glossary reference: {{{key}}}")
-            output.append(resolve(key))
-            index = end + 1
-        elif text[index] == "}":
-            raise ValueError("Unmatched closing brace; use }} for a literal closing brace")
-        else:
-            output.append(text[index])
-            index += 1
-    return "".join(output)
-
-
-def load_glossary(path):
-    if not path.exists():
-        return {}
-    entries = read_csv(path, GLOSSARY_FIELDS, key_field="Key")
-    raw = {}
-    for row in entries:
-        key = row["Key"]
-        if not re.fullmatch(r"[^\W\d][\w.-]*", key):
-            raise ValueError(f"Invalid glossary key: {key}")
-        if not row["Text"]:
-            raise ValueError(f"Empty glossary definition: {key}")
-        raw[key] = row["Text"]
-    resolved = {}
-
-    def resolve(key, chain=()):
-        if key in resolved:
-            return resolved[key]
-        if key in chain:
-            raise ValueError("Circular glossary reference: " + " -> ".join((*chain, key)))
-        if key not in raw:
-            raise ValueError("Unknown glossary key: " + " -> ".join((*chain, key)))
-        if len(chain) >= 100:
-            raise ValueError("Glossary nesting exceeds 100 references: " + key)
-        resolved[key] = expand_text(raw[key], lambda nested: resolve(nested, (*chain, key)))
-        return resolved[key]
-
-    for key in raw:
-        resolve(key)
-    return resolved
-
-
-def render_rows(work, vanilla, glossary):
+def render_rows(work, vanilla):
     official_keys = {row["Descriptor"] for row in vanilla}
     overrides = {}
     for row in work:
         descriptor = row["Descriptor"]
         if descriptor not in official_keys:
             raise ValueError(f"{descriptor}: override has no matching official entry")
-        def resolve(key):
-            if key not in glossary:
-                raise ValueError(f"Unknown glossary key: {key}")
-            return glossary[key]
-        try:
-            overrides[descriptor] = expand_text(row["Text"], resolve)
-        except ValueError as error:
-            raise ValueError(f"{descriptor}: {error}") from error
+        overrides[descriptor] = row["Text"]
     output = []
     for row in vanilla:
         descriptor = row["Descriptor"]
@@ -166,14 +99,13 @@ def load_translation(project, require_source=False, patch_rows=None):
     official = read_csv(project.root / "vanilla/languages" / locale / f"{locale}.csv", GAME_FIELDS)
     source_path = project.root / "vanilla/languages/english/english.csv"
     english = read_csv(source_path, GAME_FIELDS) if require_source or source_path.exists() else []
-    glossary = load_glossary(folder / "glossary.csv")
-    rendered = render_rows(work, official, glossary)
+    rendered = render_rows(work, official)
     translated = {row["Descriptor"]: row["Text"] for row in rendered}
     pending = [row for row in official if not row["Text"].strip()
                and not translated[row["Descriptor"]].strip()]
     return {"locale": locale, "folder": folder, "work": work, "official": official,
             "sources": {row["Descriptor"]: row for row in english}, "rendered": rendered,
-            "glossary": glossary, "pending": pending, "source_available": source_path.exists()}
+            "pending": pending, "source_available": source_path.exists()}
 
 
 def text_features(text):

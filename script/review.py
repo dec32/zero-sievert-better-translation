@@ -20,7 +20,7 @@ def text_hash(source, current):
 
 def load_review(project):
     data = load_translation(project, require_source=True)
-    # Use the actual shipped text, including glossary expansion and regex effects.
+    # Use the actual shipped text, including regex effects.
     data["final"], data["regex_changes"] = regex_result(data["rendered"], load_regex(data["folder"] / "regex.csv"))
     path = data["folder"] / "review.csv"
     records = read_csv(path, REVIEW_FIELDS) if path.exists() else []
@@ -95,7 +95,7 @@ def review_next(project, limit=30, prefix="", state="pending", descriptors=(), o
         if unsaved:
             raise ValueError(f"Unrecorded decisions in {decisions}; record them first or choose --output for a separate batch")
     batch.parent.mkdir(parents=True, exist_ok=True)
-    batch.write_text(json.dumps({"locale": project.locale, "tasks": tasks, "glossary": data["glossary"]},
+    batch.write_text(json.dumps({"locale": project.locale, "tasks": tasks},
                                 ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_csv(decisions, REVIEW_FIELDS, [{"Descriptor": t["Descriptor"], "Status": "", "Hash": t["Hash"], "Note": ""} for t in tasks])
     print(f"Selected {len(tasks)} of {len(candidates)} review entries: {batch}")

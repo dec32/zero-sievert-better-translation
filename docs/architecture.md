@@ -11,7 +11,7 @@ artifacts separate. The CLI has no third-party Python dependencies.
 | `script/workflow.py` | Initialize translation inputs, select and group tasks, apply patch batches, and preview regex effects. |
 | `script/review.py` | Export temporary review batches and validate/save persistent content-bound decisions. |
 | `script/build.py` | Produce complete language mods and install them into managed game folders. |
-| `script/localization.py` | Read and validate translation inputs, expand glossary references, merge patches, apply regex, validate text, and save reports. |
+| `script/localization.py` | Read and validate translation inputs, merge patches, apply regex, validate text, and save reports. |
 
 Workflow and build both depend on localization; neither depends on the other.
 A `Project` value carries the repository root, target language, optional game path,
@@ -23,16 +23,15 @@ validation artifacts is separate from presenting results in the CLI.
 Official CSVs under `vanilla/languages/` contain
 `Number,Descriptor,Context,CharLimit,Text`. Editable `translation/<lang>/patch.csv`
 contains only `Descriptor,Text`. Rendering preserves official row order and metadata,
-merges patches by Descriptor, expands glossary references, and then applies ordered
-Python regex rules from `regex.csv` to Text.
+merges patches by Descriptor, and then applies ordered Python regex rules from
+`regex.csv` to Text.
 
 A patch row with empty Text explicitly clears the official text. Removing a patch
-row restores the official text. An absent `glossary.csv` means no defined terms;
-references to undefined terms are errors. Glossary entries use `Key,Text`, may
-reference other terms, and are checked for cycles. Doubled braces escape literal
-braces in patch and glossary text.
+row restores the official text. Patch text is complete, literal translation text; braces
+have no template meaning. Existing names and reviewed translations are terminology
+references, and unresolved mappings are recorded as deferred review decisions.
 
-Missing tasks are derived from empty official Text and empty or absent expanded
+Missing tasks are derived from empty official Text and empty or absent
 patch Text. Exportable tasks additionally require nonempty English source. Task
 selection does not run regex or quality checks, so defects in regex rules do not
 block selecting translation work.
@@ -64,7 +63,7 @@ Review is separate from missing-translation tasks and does not change build inpu
 `translation/<lang>/review.csv` stores `Descriptor,Status,Hash,Note`; absent entries are pending.
 Recorded states are `accepted`, `fixed`, and `deferred`. A 12-character SHA-256 prefix
 of the JSON-encoded English/current-final-text pair binds each decision to the text
-actually inspected. Changes in source, patch expansion, or regex output make the
+actually inspected. Changes in source, patch text, or regex output make the
 record stale. Context-only changes do not invalidate a decision. Removed Descriptors
 are retained and reported separately. State is tracked in Git alongside translation fixes
 so review progress survives moving machines. Writes are single-writer; concurrent changes
@@ -73,8 +72,8 @@ must be reconciled through Git. Temporary batches remain under ignored `work/<la
 Decision import validates all rows before atomically replacing the state file. It
 rejects stale hashes, unknown entries, invalid states, unsupported fixed decisions,
 and accepted/fixed decisions with blocking errors. Blank statuses are left unrecorded.
-Review export includes both official and final text, previous decisions, constraints,
-and resolved glossary definitions. It never marks tasks automatically. Export refuses
+Review export includes both official and final text, previous decisions, and constraints.
+It never marks tasks automatically. Export refuses
 to overwrite decision templates containing unrecorded results. Custom JSON output paths
 allow separate batches, with the same-stem CSV holding their decisions; the authoritative
 `review.csv` path is protected from use as an export target.
