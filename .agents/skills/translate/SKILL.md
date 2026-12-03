@@ -31,10 +31,10 @@ manifest need `just sync <verified-build-id>`; never guess the version.
 3. Run `just apply work/<lang>/batch.csv`, then `just check`. Resolve blocking errors
    and assess warnings introduced by the edits. Repeat with the next batch.
 
-`apply` routes text to `mods/<lang>/fix.csv` for official translation corrections
+`apply` routes text to `patch/<lang>/fix.csv` for official translation corrections
 or `fill.csv` for official gaps. Revising our own supplied text still belongs in fill.
 Remove an override row to restore official text; empty Text explicitly clears it.
-Keep temporary batches/reports under `work/` and persistent results under `mods/`.
+Keep temporary batches/reports under `work/` and persistent results under `patch/`.
 
 ## Review existing translations
 
@@ -66,7 +66,7 @@ Fill fixed decisions in the resulting `corrected.csv`, using its new hashes, the
 `just review-record work/<lang>/corrected.csv`. Never refresh hashes without inspection.
 Use separate `--output` paths to keep batches distinct. Re-exporting backs up unrecorded
 batches under `review-history/` beside the decision CSV; no matching tasks leaves them untouched.
-Persistent decisions are saved in `mods/<lang>/review.csv`.
+Persistent decisions are saved in `patch/<lang>/review.csv`.
 
 ## Updates and completion
 

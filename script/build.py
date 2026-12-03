@@ -73,10 +73,10 @@ def publish(replacements, stage):
 
 def build(project):
     official_languages = read_json(project.root / "vanilla/languages.json")["data"]["languages"]
-    locales = sorted(folder.name for folder in (project.root / "mods").iterdir()
+    locales = sorted(folder.name for folder in (project.root / "patch").iterdir()
                      if folder.is_dir() and ((folder / "fix.csv").exists() or (folder / "fill.csv").exists()))
     if not locales:
-        raise ValueError("No maintained language sources found under mods/<lang>/")
+        raise ValueError("No maintained language sources found under patch/<lang>/")
     translations = []
     resources = {}
     for locale in locales:

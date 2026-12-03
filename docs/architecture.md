@@ -1,6 +1,6 @@
 # Translation tooling architecture
 
-The tools keep original game data, editable mod sources under `mods/<lang>/`, and generated
+The tools keep original game data, editable mod sources under `patch/<lang>/`, and generated
 artifacts separate. All commands use only the Python standard library.
 
 ## Responsibilities
@@ -22,7 +22,7 @@ validation artifacts is separate from presenting results in the CLI.
 ## Data and rendering
 
 Official CSVs under `vanilla/languages/` contain
-`Number,Descriptor,Context,CharLimit,Text`. Editable `mods/<lang>/fix.csv`
+`Number,Descriptor,Context,CharLimit,Text`. Editable `patch/<lang>/fix.csv`
 and `fill.csv` both contain only `Descriptor,Text`. `fix.csv` corrects nonempty official
 translations; `fill.csv` supplies translations where official Text is empty or whitespace.
 Classification depends solely on official text, including when a supplied translation is
@@ -70,7 +70,7 @@ Reports include separate fix/fill counts and remaining missing translations.
 ## Persistent review state
 
 Review is separate from missing-translation tasks and does not change build inputs.
-`mods/<lang>/review.csv` stores `Descriptor,Status,Hash,Note`; absent entries are pending.
+`patch/<lang>/review.csv` stores `Descriptor,Status,Hash,Note`; absent entries are pending.
 Records are saved in `deferred`, `fixed`, `accepted` order, then official entry order within
 each state. Removed Descriptors sort after current entries within their state.
 `accepted` requires an exactly empty Note; `fixed` requires the problem and correction
@@ -137,7 +137,7 @@ build is not a declaration that stale reviews or missing translations have been 
 
 ## Build and installation
 
-Build and install aggregate all language folders under `mods/` containing fix.csv or
+Build and install aggregate all language folders under `patch/` containing fix.csv or
 fill.csv, independent of TARGET_LANG. No config.json or language-specific mod metadata is
 required: the shared mod name is `Better Trans`, directory ID `better_trans`, and author
 `dec32`. A maintained language absent from the official language catalog fails the build

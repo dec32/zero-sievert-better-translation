@@ -130,15 +130,15 @@ def sync(project, build_id=None):
         if lock and build == lock["steam_build_id"] and (target / "languages").exists():
             if not same_inputs(staged_vanilla, target):
                 raise ValueError(f"Build {build} has different official content; check the source version before syncing")
-        mods = project.root / "mods"
-        if mods.exists():
-            shutil.copytree(mods, stage / "mods")
-        locales = {p.name for p in (stage / "mods").iterdir() if p.is_dir()} if (stage / "mods").exists() else set()
+        patches = project.root / "patch"
+        if patches.exists():
+            shutil.copytree(patches, stage / "patch")
+        locales = {p.name for p in (stage / "patch").iterdir() if p.is_dir()} if (stage / "patch").exists() else set()
         locales.add(project.locale)
         plans = []
         from review import REVIEW_FIELDS, order_records, validate_record
         for locale in sorted(locales):
-            folder = stage / "mods" / locale
+            folder = stage / "patch" / locale
             reject_legacy_patch(folder)
             if not (staged_vanilla / "languages" / locale / f"{locale}.csv").exists():
                 print(f"{locale}: language removed upstream; retained translation files, skipped reconciliation")
@@ -162,10 +162,10 @@ def sync(project, build_id=None):
         (stage / "upstream.lock").write_text(json.dumps(new_lock, indent=2) + "\n", encoding="utf-8")
         replacements = [(staged_vanilla, target)]
         for locale, names, _, _ in plans:
-            destination = mods / locale
+            destination = patches / locale
             destination.mkdir(parents=True, exist_ok=True)
             for name in names:
-                source, output = stage / "mods" / locale / name, destination / name
+                source, output = stage / "patch" / locale / name, destination / name
                 if not output.exists() or source.read_bytes() != output.read_bytes():
                     replacements.append((source, output))
         replacements.append((stage / "upstream.lock", project.root / "upstream.lock"))

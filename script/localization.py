@@ -88,7 +88,7 @@ def reject_legacy_patch(folder):
 def load_translation(project, require_source=False, override_rows=None):
     """Load literal translation inputs without running quality checks."""
     locale = project.locale
-    folder = project.root / "mods" / locale
+    folder = project.root / "patch" / locale
     reject_legacy_patch(folder)
     official = read_csv(project.root / "vanilla/languages" / locale / f"{locale}.csv", GAME_FIELDS)
     stored_fixes = read_csv(folder / "fix.csv", TRANSLATION_FIELDS)

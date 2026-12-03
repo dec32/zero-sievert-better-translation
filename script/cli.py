@@ -90,7 +90,7 @@ def main():
         if args.command == "sync":
             upstream.sync(project, args.build_id)
             return 0
-        folder = project.root / "mods" / project.locale
+        folder = project.root / "patch" / project.locale
         official = project.root / "vanilla/languages" / project.locale / f"{project.locale}.csv"
         if official.is_file() and (folder / "fix.csv").exists() and (folder / "fill.csv").exists():
             workflow.progress(project)
