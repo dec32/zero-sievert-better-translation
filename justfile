@@ -11,11 +11,11 @@ default:
 sync build_id="":
     {{python}} script/cli.py sync {{if build_id != "" { "--build-id " + build_id } else { "" }}}
 
-# Validate translations and build one mod using the official font.
+# Validate all maintained translations and build dist/workshop/better_trans.
 build:
     {{python}} script/cli.py build
 
-# Rebuild and install the translation mod.
+# Rebuild and install the combined Better Trans mod.
 install:
     {{python}} script/cli.py install
 

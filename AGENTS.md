@@ -21,6 +21,6 @@ in the contribution guide rather than duplicating them here.
 - `script/upstream.py`: forward-only game synchronization, version lock, and translation reconciliation.
 - `script/workflow.py`: translation tasks, translation updates, and inspection commands.
 - `script/review.py`: temporary review batches and persistent decisions tied to source/current text hashes.
-- `script/build.py`: required per-language config.json metadata, official-font translation packaging, and installation.
+- `script/build.py`: all-language Better Trans Workshop packaging with official fonts and installation.
 - `script/localization.py`: shared translation loading, rendering, validation, and report storage.
 - Workflow and build depend on localization, not on each other. Pass `Project` explicitly rather than relying on mutable global project paths.

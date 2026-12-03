@@ -11,7 +11,7 @@ artifacts separate. All commands use only the Python standard library.
 | `script/workflow.py` | Select and group tasks, present update progress, and apply fix/fill batches. |
 | `script/upstream.py` | Import official data, enforce forward Steam build versions, and reconcile existing language inputs. |
 | `script/review.py` | Export temporary review batches and validate/save persistent content-bound decisions. |
-| `script/build.py` | Require per-language mod metadata, package translations with official font settings, and install managed language mods. |
+| `script/build.py` | Package all maintained translations in one Better Trans Workshop mod and install it with official font settings. |
 | `script/localization.py` | Read and validate translation inputs, merge fix/fill entries, validate text, and save reports. |
 
 Workflow and build both depend on localization; neither depends on the other.
@@ -137,28 +137,29 @@ build is not a declaration that stale reviews or missing translations have been 
 
 ## Build and installation
 
-Build requires `mods/<lang>/config.json` containing only a nonempty single-line `name`,
-used verbatim as the mod display name. Missing files/names, duplicate keys, and unknown
-fields (including obsolete font settings) are errors. Only build/install require this
-configuration; sync, status, check, translation, and review do not parse it.
+Build and install aggregate all language folders under `mods/` containing fix.csv or
+fill.csv, independent of TARGET_LANG. No config.json or language-specific mod metadata is
+required: the shared mod name is `Better Trans`, directory ID `better_trans`, and author
+`dec32`. A maintained language absent from the official language catalog fails the build
+with its language ID rather than silently disappearing from the package.
 
-Each language produces one translation package directly at `dist/<lang>/`. The language
-CSV is copied byte for byte when rendering produces no changes, otherwise written with
-official metadata and rendered Text. The original target-language `silver.ttf` is copied
-unchanged, with original font sizes, offsets, and line heights in the language registration.
-There is no custom font configuration, download, cache management, or font variant support.
+Every language is inspected and its report saved before output is staged. Any blocking
+translation error or missing official font preserves the previous package. One package is
+written directly to `dist/workshop/better_trans/`, with all CSVs and fonts at its root.
+Unmodified CSVs are copied byte for byte; modified ones use official metadata and final
+Text. Same-named official fonts with identical bytes are shared; a differing font receives
+a language-prefixed filename so each language preserves its own original font. Original
+sizes, offsets, and line heights are retained. No custom font support is included.
 
-One new language option is registered: official `display_name` plus ` · Better Trans`,
-with ID `<lang>_modded`. Original game language entries remain available. Installation
-still uses `Mods/ZSBT_<lang>/`; the configured display name does not affect stable IDs or
-installation directories. The generated init.script has spaced arguments, one offset
-per line, and JSON-escaped strings.
+Each maintained language registers official `display_name` plus ` · Better Trans`, with
+ID `<lang>_modded`; the original language remains available. init.script contains all
+registrations, with spaced arguments, one offset per line, and JSON-escaped strings.
 
-The package is staged before replacing build output, so obsolete custom fonts and variant
-scripts are removed from rebuilt packages. Installation replaces only the managed target
-folder after checking `.zsbt-managed`; unrelated and old separate mod folders are not
-modified. Publication and installation roll back recoverable I/O failures and retain
-backups if rollback fails. Operations are single-writer, not crash-transactional.
+Installation uses `<GAME_DIR>/Mods/better_trans/`, stages a complete replacement, and
+checks `.zsbt-managed` before overwriting. Old per-language ZSBT folders are left alone;
+users should disable them when adopting the combined mod. Recoverable I/O failures roll
+back and failed recovery preserves backups. Operations are single-writer, not
+crash-transactional.
 
 Agent procedures and command examples are maintained in the
 [translation skill](../.agents/skills/translate/SKILL.md).

@@ -1,4 +1,5 @@
 """Build and install translation mods using the original game font and layout."""
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -17,8 +18,8 @@ def icon():
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 64, 64, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
 
 
-def mod_id(locale):
-    return f"ZSBT_{locale}"
+def mod_id():
+    return "better_trans"
 
 
 def mod_language_id(locale):
@@ -39,32 +40,6 @@ def format_script(language_id, language_name, locale, font_file, official):
         f"LanguageSetFontSizes({lid}, {json.dumps(official['font_sizes'])})\n"
         f"LanguageSetFontOffsets({lid}, [\n{offsets}\n])\n"
     )
-
-
-def load_config(project):
-    path = project.root / "mods" / project.locale / "config.json"
-    if not path.is_file():
-        raise ValueError(f"Missing required build configuration: {path}; create it with a nonempty name")
-
-    def mapping(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError(f"{path}: duplicate JSON key: {key!r}")
-            result[key] = value
-        return result
-
-    try:
-        config = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=mapping)
-    except json.JSONDecodeError as error:
-        raise ValueError(f"{path}: invalid JSON: {error}") from error
-    if not isinstance(config, dict) or set(config) != {"name"}:
-        raise ValueError(f"{path}: expected only name; font configuration is no longer supported")
-    name = config.get("name")
-    if (not isinstance(name, str) or not name.strip() or name != name.strip()
-            or any(ord(character) < 32 for character in name)):
-        raise ValueError(f"{path}: name must be a nonempty single-line string without surrounding whitespace")
-    return {"name": name}
 
 
 def publish(replacements, stage):
@@ -97,53 +72,68 @@ def publish(replacements, stage):
 
 
 def build(project):
-    locale = project.locale
-    config = load_config(project)
-    data = inspect_translation(project)
-    report = save_report(project, data)
-    if report["errors"]:
-        raise ValueError("Build stopped before modifying the mod; fix errors listed in issues.csv")
-    official = read_json(project.root / "vanilla/languages.json")["data"]["languages"][locale]
-    font = project.root / "vanilla/languages" / locale / Path(official["font"]).name
-    if not font.is_file():
-        raise ValueError(f"Official font missing: {font}")
-    target = project.root / "dist" / locale
+    official_languages = read_json(project.root / "vanilla/languages.json")["data"]["languages"]
+    locales = sorted(folder.name for folder in (project.root / "mods").iterdir()
+                     if folder.is_dir() and ((folder / "fix.csv").exists() or (folder / "fill.csv").exists()))
+    if not locales:
+        raise ValueError("No maintained language sources found under mods/<lang>/")
+    translations = []
+    resources = {}
+    for locale in locales:
+        if locale not in official_languages:
+            raise ValueError(f"{locale}: maintained language is unavailable upstream; cannot include it in the Workshop mod")
+        language_project = replace(project, locale=locale)
+        data = inspect_translation(language_project)
+        report = save_report(language_project, data)
+        if report["errors"]:
+            raise ValueError(f"{locale}: build stopped before modifying the mod; fix errors listed in work/{locale}/issues.csv")
+        translations.append(data)
+        official = official_languages[locale]
+        font = project.root / "vanilla/languages" / locale / Path(official["font"]).name
+        if not font.is_file():
+            raise ValueError(f"Official font missing: {font}")
+        resources[locale] = font
+    target = project.root / "dist" / "workshop" / mod_id()
     target.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=".build-", dir=target.parent))
-    output = stage / locale
+    output = stage / mod_id()
     output.mkdir()
-    package = output
-    languages = []
+    languages, scripts = [], []
     try:
-        if data["final"] == data["official"]:
-            shutil.copyfile(project.root / "vanilla/languages" / locale / f"{locale}.csv", package / f"{locale}.csv")
-        else:
-            write_csv(package / f"{locale}.csv", GAME_FIELDS, data["final"])
-        shutil.copyfile(font, package / font.name)
-        language_name = official["display_name"] + " · Better Trans"
-        language_id = mod_language_id(locale)
-        script = format_script(language_id, language_name, locale, font.name, official)
-        (package / "init.script").write_text(script, encoding="utf-8")
-        languages.append({"name": language_name})
-        tags = ["language", "translation"]
-        (package / "meta.ini").write_text(
-            f'[mod]\nname={config["name"]}\ndescription=Translation for {official["display_name"]}\n'
-            f'version=v0.1.0\nauthor=dec32\ntags={",".join(tags)}\n[leave blank]\n', encoding="utf-8")
-        (package / "icon.png").write_bytes(icon())
+        for data in translations:
+            locale = data["locale"]
+            official = official_languages[locale]
+            if data["final"] == data["official"]:
+                shutil.copyfile(project.root / "vanilla/languages" / locale / f"{locale}.csv", output / f"{locale}.csv")
+            else:
+                write_csv(output / f"{locale}.csv", GAME_FIELDS, data["final"])
+            font = resources[locale]
+            font_name = font.name
+            if (output / font_name).exists() and (output / font_name).read_bytes() != font.read_bytes():
+                font_name = locale + "_" + font.name
+            if not (output / font_name).exists():
+                shutil.copyfile(font, output / font_name)
+            language_name = official["display_name"] + " · Better Trans"
+            scripts.append(format_script(mod_language_id(locale), language_name, locale, font_name, official))
+            languages.append({"name": language_name, "locale": locale})
+        (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
+        (output / "meta.ini").write_text(
+            '[mod]\nname=Better Trans\ndescription=Translation corrections and missing translations\n'
+            'version=v0.1.0\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
+        (output / "icon.png").write_bytes(icon())
     except Exception:
         shutil.rmtree(stage)
         raise
     publish([(output, target)], stage)
-    return {"data": data, "target": target,
-            "packages": [{"target": target, "name": config["name"], "languages": languages}]}
+    return {"data": translations[0], "translations": translations, "target": target,
+            "packages": [{"target": target, "name": "Better Trans", "languages": languages}]}
 
 
 def install(project):
-    locale, game = project.locale, project.game
+    game = project.game
     if game is None:
         raise ValueError("Set GAME_DIR in .env to install the mod")
-    load_config(project)
-    target = game / "Mods" / mod_id(locale)
+    target = game / "Mods" / mod_id()
     if target.exists() and not (target / ".zsbt-managed").is_file():
         raise ValueError(f"Refusing to overwrite an unowned folder: {target}")
     result = build(project)

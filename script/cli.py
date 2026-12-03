@@ -1,4 +1,5 @@
 """Local translation commands. Python 3.9+, no third-party dependencies."""
+from dataclasses import replace
 import argparse
 import os
 from pathlib import Path
@@ -108,7 +109,8 @@ def main():
             workflow.apply_translations(project, args.input)
         elif args.command == "build" or args.command == "install":
             result = getattr(build, args.command)(project)
-            print_report(project, result["data"])
+            for data in result["translations"]:
+                print_report(replace(project, locale=data["locale"]), data)
             for package in result["packages"]:
                 print(f"Built: {package['target']} ({package['name']})")
                 for language in package["languages"]:

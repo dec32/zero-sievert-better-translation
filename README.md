@@ -10,7 +10,7 @@ only needed for synchronization or installation.
 
 ```sh
 just sync       # Import or update official files; rejects older Steam builds
-just build      # Build the translation mod under dist/<lang>/
+just build      # Build all maintained translations under dist/workshop/better_trans/
 just install    # Build and copy the mod into the game
 just --list     # Show available commands
 ```
@@ -19,14 +19,17 @@ just --list     # Show available commands
 update. For standalone depot downloads without a Steam appmanifest, use
 `just sync <verified-build-id>` with `GAME_DIR` pointing at the depot directory.
 
-Build and install require `mods/<lang>/config.json` with a nonempty `name`, for example
-`{"name": "My translation"}`. This repository only supplies translation fixes and gaps;
-it uses the official language font (`silver.ttf`) and original size/offset settings.
-Builds do not download or configure custom fonts.
+Build and install combine all maintained languages under `mods/` into one Workshop mod
+named **Better Trans**. `TARGET_LANG` selects translation/review work, not build contents.
+No mod configuration file is required. The package uses each language's official
+`silver.ttf` and original size/offset settings, with no custom font downloads.
 
-The mod files (`meta.ini`, `init.script`, CSV, `silver.ttf`, and icon) sit directly under
-`dist/<lang>/`. Install and enable the mod, then select `<official language> · Better Trans`
-in the language settings. The official language option remains available.
+The mod files (`meta.ini`, `init.script`, language CSVs, official fonts, and icon) sit
+directly under `dist/workshop/better_trans/`, without per-language subfolders. Identical
+same-named fonts are shared; different files with the same name are kept separately.
+`just install` installs the package in `<GAME_DIR>/Mods/better_trans/`. Enable it and
+select `<official language> · Better Trans`; official language options remain available.
+If you previously installed separate `ZSBT_<lang>` mods, disable those old mods.
 
 Translations are maintained in `mods/<lang>/fix.csv` (official translation fixes)
 and `mods/<lang>/fill.csv` (translations missing from the official files).
