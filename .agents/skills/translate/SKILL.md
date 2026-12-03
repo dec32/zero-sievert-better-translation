@@ -26,7 +26,8 @@ manifest need `just sync <verified-build-id>`; never guess the version.
 ## Supply missing translations
 
 1. Run `just groups` to choose a related group, then `just next 20 npc.bark.bandit.`
-   (replace the example prefix). Read `work/<lang>/next.json` for source and constraints.
+   (replace the example prefix). Read `work/<lang>/next.json` for source and constraints,
+   including English `SourceContext` and target-language official `Context`.
 2. Write `work/<lang>/batch.csv` with `Descriptor,Text`, using Python's CSV writer.
 3. Run `just apply work/<lang>/batch.csv`, then `just check`. Resolve blocking errors
    and assess warnings introduced by the edits. Repeat with the next batch.

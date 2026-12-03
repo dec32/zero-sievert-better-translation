@@ -81,9 +81,11 @@ def next_tasks(project, limit=20, prefix="", descriptors=()):
     tasks = []
     for row in candidates[:limit]:
         key = row["Descriptor"]
-        tasks.append({"Descriptor": key, "Source": data["sources"][key]["Text"],
+        source_row = data["sources"][key]
+        tasks.append({"Descriptor": key, "Source": source_row["Text"],
                       "Official": row["Text"], "Override": overrides.get(key), "Current": final[key]["Text"],
-                      "Context": row["Context"], "CharLimit": row["CharLimit"]})
+                      "Context": row["Context"], "CharLimit": row["CharLimit"],
+                      "SourceContext": source_row.get("Context", "")})
     output = project.root / "work" / locale / "next.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps({"locale": locale, "tasks": tasks}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
