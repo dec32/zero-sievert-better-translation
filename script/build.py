@@ -22,6 +22,26 @@ def mod_id(locale):
     return f"ZSBT_{locale}"
 
 
+def mod_language_id(locale, variant):
+    return f"{locale}_modded_{variant}".lower().replace("-", "_")
+
+
+def format_script(language_id, language_name, locale, font_file, official):
+    offsets = ",\n".join(
+        f"\t{{x : {item['x']}, y : {item['y']}, linebreak_height : {item['linebreak_height']}}}"
+        for item in official["font_offset"]
+    )
+    lid = json.dumps(language_id)
+    name = json.dumps(language_name, ensure_ascii=False)
+    csv_file = json.dumps(f"{locale}.csv")
+    font = json.dumps(font_file)
+    return (
+        f"LanguageCreate({lid}, {name}, {csv_file}, {font})\n"
+        f"LanguageSetFontSizes({lid}, {json.dumps(official['font_sizes'])})\n"
+        f"LanguageSetFontOffsets({lid}, [\n{offsets}\n])\n"
+    )
+
+
 def load_config(project):
     path = project.root / "mods" / project.locale / "config.json"
     if not path.is_file():
@@ -92,7 +112,6 @@ def build(project):
     stage = Path(tempfile.mkdtemp(prefix=".build-", dir=target.parent))
     output = stage / locale
     output.mkdir()
-    identifier = mod_id(locale)
     package = output
     languages = []
     try:
@@ -102,7 +121,6 @@ def build(project):
             write_csv(package / f"{locale}.csv", GAME_FIELDS, data["final"])
         (package / "fonts").mkdir()
         scripts, sources = [], []
-        offsets = ",".join("{x:%s,y:%s,linebreak_height:%s}" % (o["x"], o["y"], o["linebreak_height"]) for o in official["font_offset"])
         for variant, font in resolved.items():
             font_file = "fonts/" + variant + font["path"].suffix.lower()
             shutil.copyfile(font["path"], package / font_file)
@@ -110,14 +128,11 @@ def build(project):
                 shutil.copytree(font["licenses"], package / "licenses" / variant)
             sources.append(f"[{variant}]\nFont: {font['name']}\nSource: {font['url'] or 'Official game font'}\n")
             language_name = official["display_name"] + " · " + ("Sans" if variant == "sans" else "Pixel")
-            language_id = identifier.lower().replace("-", "_") + ("_sans" if variant == "sans" else "")
-            lid = json.dumps(language_id)
-            scripts.append(f'LanguageCreate({lid},{json.dumps(language_name, ensure_ascii=False)},"{locale}.csv","{font_file}")\n'
-                           f'LanguageSetFontSizes({lid},{json.dumps(official["font_sizes"])})\n'
-                           f'LanguageSetFontOffsets({lid},[{offsets}])\n')
+            language_id = mod_language_id(locale, variant)
+            scripts.append(format_script(language_id, language_name, locale, font_file, official))
             languages.append({"variant": variant, "name": language_name, "font": font["name"]})
         (package / "FONT.txt").write_text("\n".join(sources), encoding="utf-8")
-        (package / "init.script").write_text("".join(scripts), encoding="utf-8")
+        (package / "init.script").write_text("\n".join(scripts), encoding="utf-8")
         tags = ["language", "translation", "font"]
         if "sans" in resolved:
             tags.extend(["sans", "sans-serif", "non-pixel"])

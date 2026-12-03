@@ -174,7 +174,9 @@ requires in-game verification.
 
 Game language labels use official `display_name` plus ` · Pixel` or ` · Sans`,
 independent of the configured mod name. The mod directory is
-`ZSBT_<lang>`; language IDs are `zsbt_<lang>` and optionally `zsbt_<lang>_sans`.
+`ZSBT_<lang>`; language IDs are `<lang>_modded_pixel` and optionally `<lang>_modded_sans`.
+Generated init.script uses spaced arguments, one offset per line, and blank lines between
+font registrations; string arguments remain JSON-escaped.
 
 All font resources and the package are prepared before replacing the previous language's
 build output, removing stale built packages. Installation checks `.zsbt-managed`, stages
