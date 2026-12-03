@@ -11,11 +11,11 @@ default:
 sync build_id="":
     {{python}} script/cli.py sync {{if build_id != "" { "--build-id " + build_id } else { "" }}}
 
-# Validate translations and build one mod with configured pixel/Sans language choices.
+# Validate translations and build one mod using the official font.
 build:
     {{python}} script/cli.py build
 
-# Rebuild and install the language mod, including all configured font choices.
+# Rebuild and install the translation mod.
 install:
     {{python}} script/cli.py install
 

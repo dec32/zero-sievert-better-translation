@@ -75,8 +75,8 @@ entries. Compare changed official translations with our overrides; remove overri
 new official text is preferable or identical. Inspect removed entries before deleting
 saved translations/reviews; do not assume similar Descriptors identify the same content.
 
-Run `just check` and `just build` at completion. Build requires config.json with a name;
-its optional fonts configure pixel/Sans choices within one mod, downloading uncached fonts.
+Run `just check` and `just build` at completion. Build requires config.json with a name
+and uses the official font/layout; this repository does not maintain font replacements.
 A successful build alone does not finish
 an update: resolve missing translations and stale reviews, or explain specific blockers.
 Report supplied/corrected counts, remaining work, deferred issues, and validation results.

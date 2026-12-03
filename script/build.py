@@ -1,4 +1,4 @@
-"""Build one language mod with pixel/optional sans choices and install it."""
+"""Build and install translation mods using the original game font and layout."""
 import json
 import os
 from pathlib import Path
@@ -7,7 +7,6 @@ import struct
 import tempfile
 import zlib
 
-import fonts
 from localization import GAME_FIELDS, inspect_translation, read_json, save_report, write_csv
 
 
@@ -22,8 +21,8 @@ def mod_id(locale):
     return f"ZSBT_{locale}"
 
 
-def mod_language_id(locale, variant):
-    return f"{locale}_modded_{variant}".lower().replace("-", "_")
+def mod_language_id(locale):
+    return f"{locale}_modded".lower().replace("-", "_")
 
 
 def format_script(language_id, language_name, locale, font_file, official):
@@ -59,13 +58,13 @@ def load_config(project):
         config = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=mapping)
     except json.JSONDecodeError as error:
         raise ValueError(f"{path}: invalid JSON: {error}") from error
-    if not isinstance(config, dict) or set(config) - {"name", "fonts"}:
-        raise ValueError(f"{path}: expected name and optional fonts")
+    if not isinstance(config, dict) or set(config) != {"name"}:
+        raise ValueError(f"{path}: expected only name; font configuration is no longer supported")
     name = config.get("name")
     if (not isinstance(name, str) or not name.strip() or name != name.strip()
             or any(ord(character) < 32 for character in name)):
         raise ValueError(f"{path}: name must be a nonempty single-line string without surrounding whitespace")
-    return {"name": name, "fonts": fonts.profiles(config.get("fonts"), path)}
+    return {"name": name}
 
 
 def publish(replacements, stage):
@@ -105,8 +104,9 @@ def build(project):
     if report["errors"]:
         raise ValueError("Build stopped before modifying the mod; fix errors listed in issues.csv")
     official = read_json(project.root / "vanilla/languages.json")["data"]["languages"][locale]
-    resolved = {variant: fonts.resolve(project, variant, entry, official)
-                for variant, entry in config["fonts"].items()}
+    font = project.root / "vanilla/languages" / locale / Path(official["font"]).name
+    if not font.is_file():
+        raise ValueError(f"Official font missing: {font}")
     target = project.root / "dist" / locale
     target.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=".build-", dir=target.parent))
@@ -119,23 +119,13 @@ def build(project):
             shutil.copyfile(project.root / "vanilla/languages" / locale / f"{locale}.csv", package / f"{locale}.csv")
         else:
             write_csv(package / f"{locale}.csv", GAME_FIELDS, data["final"])
-        (package / "fonts").mkdir()
-        scripts, sources = [], []
-        for variant, font in resolved.items():
-            font_file = "fonts/" + variant + font["path"].suffix.lower()
-            shutil.copyfile(font["path"], package / font_file)
-            if font["licenses"] is not None:
-                shutil.copytree(font["licenses"], package / "licenses" / variant)
-            sources.append(f"[{variant}]\nFont: {font['name']}\nSource: {font['url'] or 'Official game font'}\n")
-            language_name = official["display_name"] + " · " + ("Sans" if variant == "sans" else "Pixel")
-            language_id = mod_language_id(locale, variant)
-            scripts.append(format_script(language_id, language_name, locale, font_file, official))
-            languages.append({"variant": variant, "name": language_name, "font": font["name"]})
-        (package / "FONT.txt").write_text("\n".join(sources), encoding="utf-8")
-        (package / "init.script").write_text("\n".join(scripts), encoding="utf-8")
-        tags = ["language", "translation", "font"]
-        if "sans" in resolved:
-            tags.extend(["sans", "sans-serif", "non-pixel"])
+        shutil.copyfile(font, package / font.name)
+        language_name = official["display_name"] + " · Better Trans"
+        language_id = mod_language_id(locale)
+        script = format_script(language_id, language_name, locale, font.name, official)
+        (package / "init.script").write_text(script, encoding="utf-8")
+        languages.append({"name": language_name})
+        tags = ["language", "translation"]
         (package / "meta.ini").write_text(
             f'[mod]\nname={config["name"]}\ndescription=Translation for {official["display_name"]}\n'
             f'version=v0.1.0\nauthor=dec32\ntags={",".join(tags)}\n[leave blank]\n', encoding="utf-8")
@@ -167,13 +157,5 @@ def install(project):
     except Exception:
         shutil.rmtree(stage)
         raise
-    replacements = [(source, target)]
-    legacy_sans = mods / (mod_id(locale) + "_sans")
-    if legacy_sans.exists():
-        if (legacy_sans / ".zsbt-managed").is_file():
-            replacements.append((None, legacy_sans))
-            print(f"Consolidating previous managed Sans mod into {target}")
-        else:
-            print(f"Retained unowned legacy Sans folder: {legacy_sans}; disable it to avoid duplicate language entries")
-    publish(replacements, stage)
+    publish([(source, target)], stage)
     return {**result, "installed": [target]}

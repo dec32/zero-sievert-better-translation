@@ -10,7 +10,7 @@ only needed for synchronization or installation.
 
 ```sh
 just sync       # Import or update official files; rejects older Steam builds
-just build      # Build the language mod with configured font choices under dist/<lang>/
+just build      # Build the translation mod under dist/<lang>/
 just install    # Build and copy the mod into the game
 just --list     # Show available commands
 ```
@@ -19,24 +19,14 @@ just --list     # Show available commands
 update. For standalone depot downloads without a Steam appmanifest, use
 `just sync <verified-build-id>` with `GAME_DIR` pointing at the depot directory.
 
-Build and install require `mods/<lang>/config.json` with a nonempty `name`.
-The smallest configuration is `{"name": "My translation"}`; it uses the official font.
-Optional `fonts.pixel` and `fonts.sans` entries contain `name` and an HTTPS download
-`url`. Multi-font ZIPs also require `file`, the exact internal font path with `/`
-separators. Direct TTF/OTF downloads must omit `file`.
+Build and install require `mods/<lang>/config.json` with a nonempty `name`, for example
+`{"name": "My translation"}`. This repository only supplies translation fixes and gaps;
+it uses the official language font (`silver.ttf`) and original size/offset settings.
+Builds do not download or configure custom fonts.
 
-Pixel and Sans choices are bundled in one mod. Without `fonts.pixel`, the official
-font is used; without `fonts.sans`, only the default language entry is registered.
-Fonts/licenses are cached in ignored `work/fonts/` and reused offline; configured
-downloads do not silently fall back. Enable the mod and select `<official language> · Pixel`
-or `<official language> · Sans` in the language settings. Build/install report a
-missing mod configuration; synchronization, translation, and review do not require it.
-
-The mod files (`meta.ini`, `init.script`, CSV, fonts, and licenses) sit directly under
-`dist/<lang>/`, ready to package or copy into a mod directory.
-
-Installation consolidates the old separate Sans mod when it has our `.zsbt-managed`
-marker. Unowned folders are retained.
+The mod files (`meta.ini`, `init.script`, CSV, `silver.ttf`, and icon) sit directly under
+`dist/<lang>/`. Install and enable the mod, then select `<official language> · Better Trans`
+in the language settings. The official language option remains available.
 
 Translations are maintained in `mods/<lang>/fix.csv` (official translation fixes)
 and `mods/<lang>/fill.csv` (translations missing from the official files).

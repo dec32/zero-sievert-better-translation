@@ -112,11 +112,11 @@ def main():
             for package in result["packages"]:
                 print(f"Built: {package['target']} ({package['name']})")
                 for language in package["languages"]:
-                    print(f"  {language['name']} (font: {language['font']})")
+                    print(f"  Language: {language['name']}")
             if "installed" in result:
                 for target in result["installed"]:
                     print(f"Installed: {target}")
-                print("Enable the installed mod, then select its Pixel or Sans entry in the game's language settings.")
+                print("Enable the installed translation mod, then select its Better Trans entry in the game's language settings.")
         elif args.command == "check":
             print_report(project, workflow.check(project))
         else:
