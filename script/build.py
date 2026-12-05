@@ -7,6 +7,7 @@ import shutil
 import struct
 import tempfile
 import zlib
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from localization import GAME_FIELDS, inspect_translation, read_json, save_report, write_csv
 
@@ -19,7 +20,7 @@ def icon():
 
 
 def mod_id():
-    return "better_trans"
+    return "BetterTrans"
 
 
 def mod_language_id(locale):
@@ -59,7 +60,10 @@ def publish(replacements, stage):
         for target, backup, existed in reversed(completed):
             try:
                 if target.exists():
-                    shutil.rmtree(target)
+                    if target.is_dir():
+                        shutil.rmtree(target)
+                    else:
+                        target.unlink()
                 if existed:
                     os.replace(backup, target)
             except OSError:
@@ -93,11 +97,13 @@ def build(project):
         if not font.is_file():
             raise ValueError(f"Official font missing: {font}")
         resources[locale] = font
-    target = project.root / "dist" / "workshop" / mod_id()
+    target = project.root / "dist" / "better-trans"
+    archive = target.with_suffix(".zip")
     target.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=".build-", dir=target.parent))
-    output = stage / mod_id()
-    output.mkdir()
+    release = stage / target.name
+    output = release / "mods" / mod_id()
+    output.mkdir(parents=True)
     languages, scripts = [], []
     try:
         for data in translations:
@@ -121,23 +127,30 @@ def build(project):
             '[mod]\nname=Better Trans\ndescription=Translation corrections and missing translations\n'
             'version=v0.1.0\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
         (output / "icon.png").write_bytes(icon())
+        shutil.copyfile(project.root / "INSTALL.md", release / "INSTALL.md")
+        staged_archive = stage / archive.name
+        with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as package:
+            for source in sorted(release.rglob("*")):
+                if source.is_file():
+                    package.write(source, source.relative_to(release).as_posix())
     except Exception:
         shutil.rmtree(stage)
         raise
-    publish([(output, target)], stage)
+    publish([(release, target), (staged_archive, archive)], stage)
     return {"data": translations[0], "translations": translations, "target": target,
-            "packages": [{"target": target, "name": "Better Trans", "languages": languages}]}
+            "archive": archive,
+            "packages": [{"target": target / "mods" / mod_id(), "name": "Better Trans", "languages": languages}]}
 
 
 def install(project):
     game = project.game
     if game is None:
         raise ValueError("Set GAME_DIR in .env to install the mod")
-    target = game / "Mods" / mod_id()
+    target = game / "mods" / mod_id()
     if target.exists() and not (target / ".zsbt-managed").is_file():
         raise ValueError(f"Refusing to overwrite an unowned folder: {target}")
     result = build(project)
-    mods = game / "Mods"
+    mods = game / "mods"
     mods.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=".zsbt-install-", dir=mods))
     try:

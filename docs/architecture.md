@@ -139,13 +139,16 @@ build is not a declaration that stale reviews or missing translations have been 
 
 Build and install aggregate all language folders under `patch/` containing fix.csv or
 fill.csv, independent of TARGET_LANG. No config.json or language-specific mod metadata is
-required: the shared mod name is `Better Trans`, directory ID `better_trans`, and author
+required: the shared mod name is `Better Trans`, directory ID `BetterTrans`, and author
 `dec32`. A maintained language absent from the official language catalog fails the build
 with its language ID rather than silently disappearing from the package.
 
 Every language is inspected and its report saved before output is staged. Any blocking
 translation error or missing official font preserves the previous package. One package is
-written directly to `dist/workshop/better_trans/`, with all CSVs and fonts at its root.
+written to `dist/better-trans/mods/BetterTrans/`, with all CSVs and fonts at its root.
+The release tree includes the root `INSTALL.md` beside `mods/`. Build also creates
+`dist/better-trans.zip` with the same contents, without an enclosing release directory.
+The tree and ZIP are staged before either replaces the previous output.
 Unmodified CSVs are copied byte for byte; modified ones use official metadata and final
 Text. Same-named official fonts with identical bytes are shared; a differing font receives
 a language-prefixed filename so each language preserves its own original font. Original
@@ -155,7 +158,7 @@ Each maintained language registers official `display_name` plus ` · Better Tran
 ID `<lang>_modded`; the original language remains available. init.script contains all
 registrations, with spaced arguments, one offset per line, and JSON-escaped strings.
 
-Installation uses `<GAME_DIR>/Mods/better_trans/`, stages a complete replacement, and
+Installation copies only the mod folder to `<GAME_DIR>/mods/BetterTrans/`, stages a complete replacement, and
 checks `.zsbt-managed` before overwriting. Old per-language ZSBT folders are left alone;
 users should disable them when adopting the combined mod. Recoverable I/O failures roll
 back and failed recovery preserves backups. Operations are single-writer, not

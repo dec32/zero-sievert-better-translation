@@ -10,7 +10,7 @@ only needed for synchronization or installation.
 
 ```sh
 just sync       # Import or update official files; rejects older Steam builds
-just build      # Build all maintained translations under dist/workshop/better_trans/
+just build      # Build dist/better-trans/ and dist/better-trans.zip
 just install    # Build and copy the mod into the game
 just --list     # Show available commands
 ```
@@ -24,12 +24,14 @@ named **Better Trans**. `TARGET_LANG` selects translation/review work, not build
 No mod configuration file is required. The package uses each language's official
 `silver.ttf` and original size/offset settings, with no custom font downloads.
 
+The release directory and ZIP contain `INSTALL.md` beside `mods/BetterTrans/`.
 The mod files (`meta.ini`, `init.script`, language CSVs, official fonts, and icon) sit
-directly under `dist/workshop/better_trans/`, without per-language subfolders. Identical
+directly under `mods/BetterTrans/`, without per-language subfolders. Identical
 same-named fonts are shared; different files with the same name are kept separately.
-`just install` installs the package in `<GAME_DIR>/Mods/better_trans/`. Enable it and
+`just install` installs the package in `<GAME_DIR>/mods/BetterTrans/`. Enable it and
 select `<official language> · Better Trans`; official language options remain available.
 If you previously installed separate `ZSBT_<lang>` mods, disable those old mods.
+For manual installation, see [INSTALL.md](INSTALL.md).
 
 Translations are maintained in `patch/<lang>/fix.csv` (official translation fixes)
 and `patch/<lang>/fill.csv` (translations missing from the official files).

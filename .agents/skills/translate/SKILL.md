@@ -77,7 +77,8 @@ new official text is preferable or identical. Inspect removed entries before del
 saved translations/reviews; do not assume similar Descriptors identify the same content.
 
 Run `just check` and `just build` at completion. Build combines all maintained languages
-into `dist/workshop/better_trans/` using official fonts/layout, independent of TARGET_LANG.
+into `dist/better-trans/mods/BetterTrans/` using official fonts/layout, independent of TARGET_LANG.
+The release directory and `dist/better-trans.zip` contain `INSTALL.md` beside `mods/`.
 A successful build alone does not finish
 an update: resolve missing translations and stale reviews, or explain specific blockers.
 Report supplied/corrected counts, remaining work, deferred issues, and validation results.

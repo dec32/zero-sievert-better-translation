@@ -111,6 +111,8 @@ def main():
             result = getattr(build, args.command)(project)
             for data in result["translations"]:
                 print_report(replace(project, locale=data["locale"]), data)
+            print(f"Release: {result['target']}")
+            print(f"Archive: {result['archive']}")
             for package in result["packages"]:
                 print(f"Built: {package['target']} ({package['name']})")
                 for language in package["languages"]:

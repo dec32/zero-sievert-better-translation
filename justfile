@@ -11,7 +11,7 @@ default:
 sync build_id="":
     {{python}} script/cli.py sync {{if build_id != "" { "--build-id " + build_id } else { "" }}}
 
-# Validate all maintained translations and build dist/workshop/better_trans.
+# Validate all maintained translations and build the release tree and ZIP.
 build:
     {{python}} script/cli.py build
 
