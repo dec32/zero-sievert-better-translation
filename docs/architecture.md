@@ -158,8 +158,9 @@ Each maintained language registers official `display_name` plus ` · Better Tran
 ID `<lang>_modded`; the original language remains available. init.script contains all
 registrations, with spaced arguments, one offset per line, and JSON-escaped strings.
 
-Installation copies only the mod folder to `<GAME_DIR>/mods/BetterTrans/`, stages a complete replacement, and
-checks `.zsbt-managed` before overwriting. Old per-language ZSBT folders are left alone;
+Installation copies only the mod folder to `<GAME_DIR>/mods/BetterTrans/` and stages a
+complete replacement of that directory without creating or requiring an ownership marker.
+Old per-language ZSBT folders are left alone;
 users should disable them when adopting the combined mod. Recoverable I/O failures roll
 back and failed recovery preserves backups. Operations are single-writer, not
 crash-transactional.

@@ -147,8 +147,6 @@ def install(project):
     if game is None:
         raise ValueError("Set GAME_DIR in .env to install the mod")
     target = game / "mods" / mod_id()
-    if target.exists() and not (target / ".zsbt-managed").is_file():
-        raise ValueError(f"Refusing to overwrite an unowned folder: {target}")
     result = build(project)
     mods = game / "mods"
     mods.mkdir(parents=True, exist_ok=True)
@@ -156,7 +154,6 @@ def install(project):
     try:
         source = stage / target.name
         shutil.copytree(result["packages"][0]["target"], source)
-        (source / ".zsbt-managed").write_text("Managed by zero-sievert-better-translation\n", encoding="utf-8")
     except Exception:
         shutil.rmtree(stage)
         raise
