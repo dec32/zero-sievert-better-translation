@@ -120,7 +120,7 @@ def main():
             if "installed" in result:
                 for target in result["installed"]:
                     print(f"Installed: {target}")
-                print("Enable the installed translation mod, then select its Better Trans entry in the game's language settings.")
+                print("Enable Better Trans, then reselect the official language in the game's language settings to reload its text.")
         elif args.command == "check":
             print_report(project, workflow.check(project))
         else:

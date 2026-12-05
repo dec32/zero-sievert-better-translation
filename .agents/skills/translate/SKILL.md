@@ -79,6 +79,8 @@ saved translations/reviews; do not assume similar Descriptors identify the same 
 Run `just check` and `just build` at completion. Build combines all maintained languages
 into `dist/better-trans/mods/BetterTrans/` using official fonts/layout, independent of TARGET_LANG.
 The release directory and `dist/better-trans.zip` contain `INSTALL.md` beside `mods/`.
+Build preserves official language IDs and display names, replacing existing menu entries.
+After installation, reselect the official language to reload potentially cached text.
 A successful build alone does not finish
 an update: resolve missing translations and stale reviews, or explain specific blockers.
 Report supplied/corrected counts, remaining work, deferred issues, and validation results.

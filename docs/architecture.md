@@ -154,8 +154,11 @@ Text. Same-named official fonts with identical bytes are shared; a differing fon
 a language-prefixed filename so each language preserves its own original font. Original
 sizes, offsets, and line heights are retained. No custom font support is included.
 
-Each maintained language registers official `display_name` plus ` · Better Trans`, with
-ID `<lang>_modded`; the original language remains available. init.script contains all
+Each maintained language registers its official ID and `display_name`, replacing the
+existing language record without adding a menu option. LanguageCreate checks only the
+mod language registry for duplicates before writing to the shared language table, so
+two mods registering the same ID conflict. The current language text can remain cached;
+reselect the official language after enabling or disabling the mod. init.script contains all
 registrations, with spaced arguments, one offset per line, and JSON-escaped strings.
 
 Installation copies only the mod folder to `<GAME_DIR>/mods/BetterTrans/` and stages a

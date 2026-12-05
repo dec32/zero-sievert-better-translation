@@ -23,10 +23,6 @@ def mod_id():
     return "BetterTrans"
 
 
-def mod_language_id(locale):
-    return f"{locale}_modded".lower().replace("-", "_")
-
-
 def format_script(language_id, language_name, locale, font_file, official):
     offsets = ",\n".join(
         f"\t{{x : {item['x']}, y : {item['y']}, linebreak_height : {item['linebreak_height']}}}"
@@ -119,8 +115,8 @@ def build(project):
                 font_name = locale + "_" + font.name
             if not (output / font_name).exists():
                 shutil.copyfile(font, output / font_name)
-            language_name = official["display_name"] + " · Better Trans"
-            scripts.append(format_script(mod_language_id(locale), language_name, locale, font_name, official))
+            language_name = official["display_name"]
+            scripts.append(format_script(locale, language_name, locale, font_name, official))
             languages.append({"name": language_name, "locale": locale})
         (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
         (output / "meta.ini").write_text(

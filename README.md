@@ -29,7 +29,8 @@ The mod files (`meta.ini`, `init.script`, language CSVs, official fonts, and ico
 directly under `mods/BetterTrans/`, without per-language subfolders. Identical
 same-named fonts are shared; different files with the same name are kept separately.
 `just install` installs the package in `<GAME_DIR>/mods/BetterTrans/`. Enable it and
-select `<official language> · Better Trans`; official language options remain available.
+reselect the official language to reload its text; the mod replaces that entry without
+adding a new language option.
 If you previously installed separate `ZSBT_<lang>` mods, disable those old mods.
 For manual installation, see [INSTALL.md](INSTALL.md).
 
