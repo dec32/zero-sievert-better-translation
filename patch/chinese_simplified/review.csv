@@ -22,6 +22,7 @@ loadout.who_needs_big_guns_reposition_quickly,fixed,00b9d6a4fe13,补回快速转
 loadout.someone_packed_light_this_is_going_to,fixed,5bb435265d3c,原文表示装备轻导致艰难，官方没什么可怕的反转语义。
 npc.engineer_volkov,fixed,ce3ea36e2929,工程师是称谓而非姓名组成部分，去除误用的姓名间隔号。
 item.desc.to_use_this_repair_kit_put_the_weapon,fixed,f77732494ca6,补明右键点击维修工具，而不是武器；保留主武器栏位的操作条件。
+trade.trader.sniper_rifle_and_dmr,fixed,c396c4cf7577,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 weapon.mod.tr_15_b_mag_magazine_gen_t3_green,fixed,3f11b2b7c239,补回Green颜色标识，与普通及沙色GEN T3弹匣区分。
 weapon.mod.grusa_30_round_magazine,fixed,1880f54290fe,官方20发与英文及w_mod.json中magazine_size=30不符。
 weapon.mod.fanaz_attachment_rail,fixed,8f307605ce12,原文attachment rail不含advanced，避免与Fanaz高级导轨混淆。
@@ -29,6 +30,7 @@ weapon.mod.snake_sight,fixed,4405ffe74d4a,修正品牌字母顺序拼错Sanke，
 item.book.read_this_to_gain_1_point_in_cardio,fixed,d62641a0bb4b,原译漏掉健身运动技能名，补明增加的技能及1点数值。
 item.book.read_this_book_to_learn_new_barter_and,fixed,814af8d83f2a,原文是解锁交易和制作选项，不是学习新的技能；并列关系为and。
 item.book.respec_book_gunsmith,fixed,cc18295b037e,本轮已纠正skill.name.gunsmith为枪械工艺，普通技能书也用同名，因此重置书可以确定使用该名称。
+chest.sniper,fixed,f0423939d0ff,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 item.consumable.bottle_of_rotten_water,fixed,8c921d8806be,rotten指变质，不只是超过保质期；与本批变质食物的命名保持一致。
 item.consumable.cooked_pasta,fixed,1317450b79aa,Cooked pasta为烹饪成品，统一称为“意面”，与食材“干意面”区分，替换原先不自然的料理称呼。
 item.consumable.pasta,fixed,9e2786d1d63e,Pasta为盒装干制食材，统一称为“干意面”，与Cooked pasta成品“意面”区分。
@@ -78,10 +80,11 @@ tips.loading.shooting_with_a_scope_grants_100,fixed,0e8f830b589d,补回100%精�
 tips.loading.reticle_placement_matters_reduce,fixed,63e2bf9bc564,glancing shot是擦边命中，不是弹丸反弹的跳弹。
 tips.loading.grenades_are_a_great_way_to_make_an,fixed,413982b3fd97,原文重点是迫使敌人离开阵位，不只是压制。
 tips.loading.attaching_a_reflex_sight_to_your,fixed,c92a5140207d,reflex sight是反射式瞄具，不是高倍率瞄准镜；glancing不是跳弹。
-tips.loading.snipers_dmr_s_have_the_longest,fixed,69bc0c9d10ea,补回用短程武器弥补近战弱点的建议。
+tips.loading.snipers_dmr_s_have_the_longest,fixed,6d4970fc8872,补回用短程武器弥补近战弱点的建议；将“狙击步枪”统一为“狙击枪”。
 skill.name.friend_or_the_train_conductor,fixed,b5e6ede956d1,沿用NPCConductor的既有名称列车长，不应译成不同工种列车调度员。
 skill.value.desc.5_0_6_max_carry_weight_per_level,fixed,3a7ccfbf5603,按英文+0.6每级修正原译+1。
 skill.value.desc.10_1_enemies_sight_range_per_level,fixed,fd73b67f7dd3,英文基础检测时间标为100%，原译50%不符。
+weapon.type.sniper,fixed,5c8ad09dd4d6,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 skill.desc.greatly_increase_ergonomic_while,fixed,203080b821cb,按用户确定的术语，将Ergonomics统一译为两字属性名“手感”，与物品属性栏及其他技能保持一致。
 skill.value.desc.100_10_ergonomic_while_aiming_per,fixed,0a0733ba6f56,按英文将瞄准伤害基础25%/每级5%改为50%/8%；按用户确定的术语，将Ergonomics统一译为“手感”。
 skill.name.workaholic,fixed,d16576d8e86d,Workaholic为工作狂，原译代练改变职业/行为含义。
@@ -188,13 +191,17 @@ skill.gun.desc.increases_the_radius_of_the_circle_in,fixed,90a389eb8e83,glancing
 skill.gun.desc.after_hitting_an_enemy_while_scoped,fixed,35c13acba11a,按用户确定的术语，将Ergonomics统一译为“手感”；保留开镜命中后2秒内准星拖动相关属性提高100%的效果。
 tutorial.ftue.i_have_to_reload_my_gun,fixed,cfaba541770f,教程应明确reload操作，不用含糊的往枪里塞东西。
 dialogue.i_will_move_slower_when_carrying_too,fixed,6405add880ab,move slower不是完全走不动。
+stats.sniper_kills,fixed,5989d2e3b6a9,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
+stats.experience.sniper_exp,fixed,08c496b8887e,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 achievement.name.finder_keepers,fixed,0fb3a204dd89,Finders keepers为发现者据为己有，原译见者有份表示共享，含义相反。
 achievement.name.nothing_but_junk,fixed,08b3f3acae97,Nothing but Junk不含猛攻含义，恢复与垃圾主题的对应。
 achievement.name.cannibal,fixed,40ebbc447d37,Cannibal与舔舐伤口不是同义名称。
 achievement.name.aliens_exist,fixed,6f0235529db9,补译原本未本地化的成就标题。
+achievement.name.maxed_out_sniper,fixed,8d56ff3a64cb,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 achievement.desc.kill_50_animals,fixed,62670be2c361,animals不泛指所有变异体，恢复动物类别。
 achievement.desc.heal_bleed_heal_hp_at_10hp_or_less,fixed,5c076abf9533,不是使用任意医疗用品都满足条件，应明确治疗出血或生命。
 achievement.desc.hold_less_than_10_roubles_at_once,fixed,21188c83367d,less than 10不包含10，原译不超过包含边界。
+achievement.desc.reach_maximum_level_for_sniper,fixed,751c5ecc6cf9,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 skill.hunter.desc.the_weight_of_equipped_armour_is,fixed,a68ecbf7154d,仅equipped armor受影响，非背包中的所有护甲。
 skill.hunter.desc.low_durability_guns_will_jam_less,fixed,a8782924a2f5,fixing a jam是排除卡壳，不是修复武器耐久，并补回低耐久限定。
 skill.hunter.desc.improves_your_night_vision_and_also,fixed,c30f1ea49adc,补回同样适用于室内的重要范围。
@@ -495,7 +502,6 @@ trade.trader.medication_and_food,accepted,043aac6fed03,
 trade.trader.equipment,accepted,68daba4b2999,
 trade.trader.pistol_and_smg,accepted,0edea390bad6,
 weapon.type.shotgun,accepted,0badbbc390e5,
-trade.trader.sniper_rifle_and_dmr,accepted,8461a3e06a0b,
 trade.trader.stock_and_barrel,accepted,de8011d75b39,
 trade.trader.magazine,accepted,70b41ca95c76,
 trade.trader.handguard_and_pistol_grip,accepted,137f4d6a0500,
@@ -912,7 +918,6 @@ chest.rifle,accepted,822806a8c6ce,
 chest.secret_chest,accepted,46a072acad3f,
 chest.secret_safe,accepted,ddcc78ea5b7b,
 chest.smg,accepted,966ca174f9c4,
-chest.sniper,accepted,aa9943138e0d,
 chest.spider,accepted,f82bf7ee7a9a,
 chest.strange_machinery,accepted,e14877f7b27b,
 chest.supermarket_shelves,accepted,64d2c90a1aec,
@@ -1753,7 +1758,6 @@ skill.value.desc.15_2_recoil_per_level_n_5_1_reloading,accepted,06f27efcaf9c,
 skill.gun.name.fast_hands,accepted,75401d42f877,
 skill.desc.greatly_increase_reloading_speed_and,accepted,645c3d98e370,
 skill.value.desc.5_1_recoil_per_level_n_20_2_reloading,accepted,30704f46a70a,
-weapon.type.sniper,accepted,5863c4bd626b,
 skill.name.charisma,accepted,37e0db4ecfc8,
 skill.desc.better_deals_with_vendors,accepted,bc10c89c9796,
 skill.value.desc.1_selling_price_per_level_2_traders,accepted,b5c08352ca2d,
@@ -2754,13 +2758,11 @@ stats.smg_kills,accepted,264310485851,
 stats.shotgun_kills,accepted,c58447af3fe1,
 stats.rifle_kills,accepted,c0f626e89541,
 stats.dmr_kills,accepted,7d86c0de1dda,
-stats.sniper_kills,accepted,4cf33b23574b,
 stats.experience.pistol_exp,accepted,0a964b40ff94,
 stats.experience.smg_exp,accepted,d7c0a331a82e,
 stats.experience.shotgun_exp,accepted,f18963b09e18,
 stats.experience.rifle_exp,accepted,5b82d2421cf0,
 stats.experience.dmr_exp,accepted,043b853a9fd8,
-stats.experience.sniper_exp,accepted,6c532d6369fa,
 achievement.name.first_blood,accepted,0757390577ad,
 achievement.name.welcome_to_zero_sievert,accepted,48e7aad7b64c,
 achievement.name.die_trying,accepted,5e6029f10200,
@@ -2791,7 +2793,6 @@ achievement.name.maxed_out_smg,accepted,1223de53d00b,
 achievement.name.maxed_out_shotgun,accepted,b7380dd2a76a,
 achievement.name.maxed_out_rifle,accepted,8f65d9e51f19,
 achievement.name.maxed_out_dmr,accepted,29a666181905,
-achievement.name.maxed_out_sniper,accepted,921a9aae1053,
 achievement.desc.defeat_your_first_enemy,accepted,577529530dca,
 achievement.desc.die_for_the_first_time,accepted,03665cf1265a,
 achievement.desc.die_100_times,accepted,329a5cf869bd,
@@ -2824,7 +2825,6 @@ achievement.desc.reach_maximum_level_for_smgs,accepted,f4780d61b7ec,
 achievement.desc.reach_maximum_level_for_shotguns,accepted,2e844d79444f,
 achievement.desc.reach_maximum_level_for_rifles,accepted,5c5ae5ca43b0,
 achievement.desc.reach_maximum_level_for_dmr,accepted,45443de6dad3,
-achievement.desc.reach_maximum_level_for_sniper,accepted,ab6d9431445f,
 ui.popup.reached_max_x_rank,accepted,efcb9ee74a8e,
 ui.popup.only_available_from_the_main_menu,accepted,172fbe8d09c3,
 item.rotate,accepted,92a26bbaef2e,

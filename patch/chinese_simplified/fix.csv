@@ -7,6 +7,7 @@ loadout.who_needs_big_guns_reposition_quickly,谁还需要大枪？快速转移�
 loadout.someone_packed_light_this_is_going_to,有人轻装上阵了。这趟可不好过。
 npc.engineer_volkov,工程师 沃尔科夫
 item.desc.to_use_this_repair_kit_put_the_weapon,将武器装备到主武器栏位，然后右键点击维修工具并选择使用，即可修理武器。
+trade.trader.sniper_rifle_and_dmr,狙击枪和精准步枪
 weapon.mod.tr_15_b_mag_magazine_gen_t3_green,TR-15 B 绿色弹匣 GEN T3
 weapon.mod.grusa_30_round_magazine,Grusa 30发弹匣
 weapon.mod.fanaz_attachment_rail,Fanaz 配件导轨
@@ -14,6 +15,7 @@ weapon.mod.snake_sight,Snake 瞄准镜
 item.book.read_this_to_gain_1_point_in_cardio,阅读可使健身运动技能提高1点
 item.book.read_this_book_to_learn_new_barter_and,阅读可解锁新的交易和制作选项
 item.book.respec_book_gunsmith,枪械工艺专精重置
+chest.sniper,狙击枪箱
 trade.barter.coffee,咖啡粉
 item.consumable.bottle_of_rotten_water,变质瓶装水
 item.consumable.cooked_pasta,意面
@@ -64,10 +66,11 @@ tips.loading.shooting_with_a_scope_grants_100,使用瞄准镜射击可获得100%
 tips.loading.reticle_placement_matters_reduce,准星位置很重要。射击时将准星直接放在目标身上，可减少擦边命中。
 tips.loading.grenades_are_a_great_way_to_make_an,手雷能迫使敌人移动，否则就会被炸死。用它们突破敌人的阵位。
 tips.loading.attaching_a_reflex_sight_to_your,给武器安装反射式瞄具，可提高准星定位的容错，减少擦边命中。
-tips.loading.snipers_dmr_s_have_the_longest,狙击步枪和精准步枪的有效射程最远，但近距离难以正中目标，最好搭配近战用的短程武器。
+tips.loading.snipers_dmr_s_have_the_longest,狙击枪和精准步枪的有效射程最远，但近距离难以正中目标，最好搭配近战用的短程武器。
 skill.name.friend_or_the_train_conductor,列车长之友
 skill.value.desc.5_0_6_max_carry_weight_per_level,+5KG（每级额外+0.6KG）负重上限
 skill.value.desc.10_1_enemies_sight_range_per_level,-10%（每级额外-1%）敌人视距\n100%（每级额外+5%）被敌人察觉所需时间\n+10%（每级额外+2%）未被察觉时伤害
+weapon.type.sniper,狙击枪
 skill.desc.greatly_increase_ergonomic_while,使用瞄准镜时大幅提高手感\n使用瞄准镜时大幅提高伤害
 skill.value.desc.100_10_ergonomic_while_aiming_per,+100%（每级额外+10%）手感\n使用瞄准镜时+50%（每级额外+8%）伤害
 skill.name.workaholic,工作狂
@@ -174,13 +177,17 @@ skill.gun.desc.increases_the_radius_of_the_circle_in,扩大准星可停留以避
 skill.gun.desc.after_hitting_an_enemy_while_scoped,在开镜状态下命中目标后的2秒内，准星拖动的手感提高100%
 tutorial.ftue.i_have_to_reload_my_gun,我必须给枪装弹。
 dialogue.i_will_move_slower_when_carrying_too,背的东西太多，我会走得更慢。
+stats.sniper_kills,狙击枪击杀
+stats.experience.sniper_exp,狙击枪经验
 achievement.name.finder_keepers,谁捡到就归谁
 achievement.name.nothing_but_junk,全是垃圾
 achievement.name.cannibal,食人者
 achievement.name.aliens_exist,外星人确实存在
+achievement.name.maxed_out_sniper,登峰造极：狙击枪
 achievement.desc.kill_50_animals,击杀50只动物
 achievement.desc.heal_bleed_heal_hp_at_10hp_or_less,在生命不超过10时止血或恢复生命
 achievement.desc.hold_less_than_10_roubles_at_once,持有少于10卢布
+achievement.desc.reach_maximum_level_for_sniper,狙击枪技能达到等级上限
 skill.hunter.desc.the_weight_of_equipped_armour_is,已装备护甲的重量降低70%
 skill.hunter.desc.low_durability_guns_will_jam_less,低耐久枪械更不容易卡壳；排除卡壳后，枪械在接下来的5秒内不会再次卡壳。
 skill.hunter.desc.improves_your_night_vision_and_also,增强夜视能力，在室内也生效
