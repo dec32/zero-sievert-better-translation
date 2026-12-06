@@ -144,15 +144,19 @@ required: the shared mod name is `Better Trans`, directory ID `BetterTrans`, and
 with its language ID rather than silently disappearing from the package.
 
 Every language is inspected and its report saved before output is staged. Any blocking
-translation error or missing official font preserves the previous package. One package is
-written to `dist/better-trans/mods/BetterTrans/`, with all CSVs and fonts at its root.
+translation error preserves the previous package. One package is
+written to `dist/better-trans/mods/BetterTrans/`, with all CSVs at its root and no bundled fonts.
 The release tree includes the root `INSTALL.md` beside `mods/`. Build also creates
 `dist/better-trans.zip` with the same contents, without an enclosing release directory.
 The tree and ZIP are staged before either replaces the previous output.
 Unmodified CSVs are copied byte for byte; modified ones use official metadata and final
-Text. Same-named official fonts with identical bytes are shared; a differing font receives
-a language-prefixed filename so each language preserves its own original font. Original
-sizes, offsets, and line heights are retained. No custom font support is included.
+Text. Every language references `../../ZS_vanilla/languages/english/silver.ttf` from
+the mod directory: `LanguageCreate` prefixes the supplied font path with that directory
+and requires the resulting file to exist. The game loads local mods from
+`<GAME_DIR>/Mods/<mod>/`; its Workshop installer copies subscribed content there too.
+Thus the reference resolves to the game's English font even if the mod folder is renamed.
+Build does not require a local font copy; the installed game supplies it at runtime.
+Each language's original sizes, offsets, and line heights are retained.
 
 Each maintained language registers its official ID and `display_name`, replacing the
 existing language record without adding a menu option. LanguageCreate checks only the

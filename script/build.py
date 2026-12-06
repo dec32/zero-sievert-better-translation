@@ -23,7 +23,7 @@ def mod_id():
     return "BetterTrans"
 
 
-def format_script(language_id, language_name, locale, font_file, official):
+def format_script(language_id, language_name, locale, official):
     offsets = ",\n".join(
         f"\t{{x : {item['x']}, y : {item['y']}, linebreak_height : {item['linebreak_height']}}}"
         for item in official["font_offset"]
@@ -31,7 +31,8 @@ def format_script(language_id, language_name, locale, font_file, official):
     lid = json.dumps(language_id)
     name = json.dumps(language_name, ensure_ascii=False)
     csv_file = json.dumps(f"{locale}.csv")
-    font = json.dumps(font_file)
+    # LanguageCreate prefixes every font argument with the mod directory.
+    font = json.dumps("../../ZS_vanilla/languages/english/silver.ttf")
     return (
         f"LanguageCreate({lid}, {name}, {csv_file}, {font})\n"
         f"LanguageSetFontSizes({lid}, {json.dumps(official['font_sizes'])})\n"
@@ -78,7 +79,6 @@ def build(project):
     if not locales:
         raise ValueError("No maintained language sources found under patch/<lang>/")
     translations = []
-    resources = {}
     for locale in locales:
         if locale not in official_languages:
             raise ValueError(f"{locale}: maintained language is unavailable upstream; cannot include it in the Workshop mod")
@@ -88,11 +88,6 @@ def build(project):
         if report["errors"]:
             raise ValueError(f"{locale}: build stopped before modifying the mod; fix errors listed in work/{locale}/issues.csv")
         translations.append(data)
-        official = official_languages[locale]
-        font = project.root / "vanilla/languages" / locale / Path(official["font"]).name
-        if not font.is_file():
-            raise ValueError(f"Official font missing: {font}")
-        resources[locale] = font
     target = project.root / "dist" / "better-trans"
     archive = target.with_suffix(".zip")
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -109,14 +104,8 @@ def build(project):
                 shutil.copyfile(project.root / "vanilla/languages" / locale / f"{locale}.csv", output / f"{locale}.csv")
             else:
                 write_csv(output / f"{locale}.csv", GAME_FIELDS, data["final"])
-            font = resources[locale]
-            font_name = font.name
-            if (output / font_name).exists() and (output / font_name).read_bytes() != font.read_bytes():
-                font_name = locale + "_" + font.name
-            if not (output / font_name).exists():
-                shutil.copyfile(font, output / font_name)
             language_name = official["display_name"]
-            scripts.append(format_script(locale, language_name, locale, font_name, official))
+            scripts.append(format_script(locale, language_name, locale, official))
             languages.append({"name": language_name, "locale": locale})
         (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
         (output / "meta.ini").write_text(

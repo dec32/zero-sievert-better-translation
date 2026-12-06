@@ -21,13 +21,12 @@ update. For standalone depot downloads without a Steam appmanifest, use
 
 Build and install combine all maintained languages under `patch/` into one Workshop mod
 named **Better Trans**. `TARGET_LANG` selects translation/review work, not build contents.
-No mod configuration file is required. The package uses each language's official
-`silver.ttf` and original size/offset settings, with no custom font downloads.
+No mod configuration file is required. The mod uses the game's English `silver.ttf`
+and each language's original size/offset settings, with no bundled fonts or font downloads.
 
 The release directory and ZIP contain `INSTALL.md` beside `mods/BetterTrans/`.
-The mod files (`meta.ini`, `init.script`, language CSVs, official fonts, and icon) sit
-directly under `mods/BetterTrans/`, without per-language subfolders. Identical
-same-named fonts are shared; different files with the same name are kept separately.
+The mod files (`meta.ini`, `init.script`, language CSVs, and icon) sit
+directly under `mods/BetterTrans/`, without per-language subfolders.
 `just install` installs the package in `<GAME_DIR>/mods/BetterTrans/`. Enable it and
 reselect the official language to reload its text; the mod replaces that entry without
 adding a new language option.

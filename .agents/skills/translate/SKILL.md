@@ -77,7 +77,9 @@ new official text is preferable or identical. Inspect removed entries before del
 saved translations/reviews; do not assume similar Descriptors identify the same content.
 
 Run `just check` and `just build` at completion. Build combines all maintained languages
-into `dist/better-trans/mods/BetterTrans/` using official fonts/layout, independent of TARGET_LANG.
+into `dist/better-trans/mods/BetterTrans/`, independent of TARGET_LANG. The mod references
+the game's `ZS_vanilla/languages/english/silver.ttf` without bundling fonts, preserving
+each language's official sizes, offsets, and line heights.
 The release directory and `dist/better-trans.zip` contain `INSTALL.md` beside `mods/`.
 Build preserves official language IDs and display names, replacing existing menu entries.
 After installation, reselect the official language to reload potentially cached text.
