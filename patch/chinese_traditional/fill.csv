@@ -1,0 +1,21 @@
+Descriptor,Text
+ammo.caliber.9x18,9x18
+ammo.caliber.9x19,9x19
+ammo.caliber.5_7x28,5.7x28
+ammo.caliber.45_nbsp,.45
+ammo.caliber.7_62x25,7.62x25
+ammo.caliber.357_magnum,.357 麥格農
+ammo.caliber.7_62x51,7.62x51
+ammo.caliber.7_62x54r,7.62x54R
+ammo.caliber.5_45x39,5.45x39
+ammo.caliber.7_62x39,7.62x39
+ammo.caliber.5_56x45,5.56x45
+ammo.caliber.12_7x55,12.7x55
+ammo.caliber.12x70,12x70
+ammo.caliber.9x39,9x39
+chest.armor,護甲
+ui.heal_health_for_price_roubles,花費 [PRICE] 盧布治療生命值
+ui.heal_radiation_for_price_roubles,花費 [PRICE] 盧布治療輻射
+ui.heal_wounds_for_price_roubles,花費 [PRICE] 盧布治療傷口
+ui.quench_thirst_for_price_roubles,花費 [PRICE] 盧布解渴
+ui.refill_hunger_for_price_roubles,花費 [PRICE] 盧布填飽肚子
