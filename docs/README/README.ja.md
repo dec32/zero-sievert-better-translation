@@ -16,11 +16,13 @@ ZERO Sievert の公式翻訳を改善するコミュニティ製 MOD です。
 
 ## インストール
 
+以下の**どちらか一方**の方法でインストールしてください。両方行う必要はありません。
+
 ### Steam ワークショップ
 
 Steam ワークショップでサブスクライブして、ダウンロードの完了を待ちます。
 
-[![Steam ワークショップでサブスクライブ](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
+[![Steam ワークショップでサブスクライブ](../../asset/steam-workshop-subscribe.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
 
 1. ゲームを起動し、MOD 設定で **BetterTrans** を有効にします。
 2. 言語設定で **日本語** を選択し直し、テキストを再読み込みします。
@@ -29,7 +31,7 @@ Steam ワークショップでサブスクライブして、ダウンロード�
 
 GitHub Releases から `better-trans.zip` をダウンロードしてください。
 
-[![GitHub からダウンロード](https://img.shields.io/badge/GitHub-Download-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
+[![GitHub からダウンロード](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
 
 次の手順で MOD をインストールしてください。
 

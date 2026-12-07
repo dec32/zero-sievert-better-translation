@@ -16,11 +16,13 @@ BetterTrans 是改善 ZERO Sievert 官方翻譯的社群製作模組。
 
 ## 安裝
 
+以下兩種安裝方式**擇一即可**，無須同時安裝。
+
 ### Steam 工作坊
 
 在 Steam 工作坊訂閱，等待下載完成：
 
-[![在 Steam 工作坊訂閱](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
+[![在 Steam 工作坊訂閱](../../asset/steam-workshop-subscribe.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
 
 1. 啟動遊戲，在模組設定中啟用 **BetterTrans**。
 2. 在語言設定中選取或重新選取 **中文（繁體）**，以重新載入文字。
@@ -29,7 +31,7 @@ BetterTrans 是改善 ZERO Sievert 官方翻譯的社群製作模組。
 
 從 GitHub Releases 下載 `better-trans.zip`：
 
-[![從 GitHub 下載](https://img.shields.io/badge/GitHub-Download-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
+[![從 GitHub 下載](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
 
 請依照以下步驟安裝模組：
 

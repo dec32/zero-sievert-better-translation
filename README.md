@@ -17,11 +17,13 @@ The release package contains all maintained languages in one mod.
 
 ## Installation
 
+Choose **one** of the following installation methods; you do not need both.
+
 ### Steam Workshop
 
 Subscribe on Steam Workshop and wait for the download to finish:
 
-[![Subscribe on Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
+[![Subscribe on Steam Workshop](asset/steam-workshop-subscribe.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
 
 1. Start the game and enable **BetterTrans** in the mod settings.
 2. In the language settings, select or reselect your preferred language to reload the text.
@@ -30,7 +32,7 @@ Subscribe on Steam Workshop and wait for the download to finish:
 
 Download `better-trans.zip` from GitHub Releases:
 
-[![Download from GitHub](https://img.shields.io/badge/GitHub-Download-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
+[![Download from GitHub](asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
 
 Follow these steps to install the MOD:
 

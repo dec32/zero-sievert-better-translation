@@ -16,11 +16,13 @@ BetterTrans 为游戏 ZERO Sievert 的翻译改善 MOD。
 
 ## 安装
 
+以下两种安装方式**任选其一**，无需同时安装。
+
 ### Steam 创意工坊
 
 在 Steam 创意工坊订阅，等待下载完成：
 
-[![在 Steam 创意工坊订阅](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
+[![在 Steam 创意工坊订阅](../../asset/steam-workshop-subscribe.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
 
 1. 启动游戏，在模组设置中启用 **BetterTrans**。
 2. 在语言设置中选择或重新选择 **中文（简体）**，以重新加载文本。
@@ -29,7 +31,7 @@ BetterTrans 为游戏 ZERO Sievert 的翻译改善 MOD。
 
 从 GitHub Releases 下载 `better-trans.zip`：
 
-[![从 GitHub 下载](https://img.shields.io/badge/GitHub-Download-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
+[![从 GitHub 下载](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
 
 按以下步骤安装模组：
 
