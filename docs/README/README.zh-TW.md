@@ -42,7 +42,7 @@ Better Trans 會取代原有語言的文字，不會在語言選單中新增語�
 
 在 `.env` 中設定以下環境變數：
 
-- `TARGET_LANG`：`chinese_simplified`
+- `TARGET_LANG`：`chinese_traditional`
 - `GAME_DIR`：遊戲安裝資料夾
 
 常用指令如下：
