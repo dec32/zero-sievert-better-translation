@@ -6,11 +6,8 @@ tags:
   - language
   - Simplified Chinese
   - Traditional Chinese
-  - Japanese
-  - Korean
-  - 中文
-  - 日本語
-  - 한국어
+  - japanese
+  - korean
 languages:
   english:
     title: BetterTrans
