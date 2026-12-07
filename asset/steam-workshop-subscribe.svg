@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="64" viewBox="0 0 256 64" role="img" aria-labelledby="title desc">
   <title id="title">Subscribe on Steam</title>
   <desc id="desc">A Steam Workshop subscription button with the Steam logo.</desc>
-  <rect width="256" height="64" rx="4" fill="#1B2838"/>
+  <rect width="256" height="64" rx="4" fill="#174B70"/>
   <!-- Steam silhouette: Simple Icons, icons/steam.svg (CC0); Steam trademark belongs to Valve. -->
   <!-- Source: https://github.com/simple-icons/simple-icons/blob/develop/icons/steam.svg -->
   <svg x="16" y="16" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
@@ -9,6 +9,6 @@
   </svg>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="64" y="28" fill="#FFFFFF" font-size="16" font-weight="600">Subscribe on Steam</text>
-    <text x="64" y="46" fill="#B8C6D4" font-size="11" letter-spacing=".8">STEAM WORKSHOP</text>
+    <text x="64" y="46" fill="#D2E8F4" font-size="11" letter-spacing=".8">STEAM WORKSHOP</text>
   </g>
 </svg>
