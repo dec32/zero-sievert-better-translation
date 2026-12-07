@@ -3,7 +3,9 @@ name: translate
 description: Supply missing ZERO Sievert translations and review existing text when requested.
 ---
 
-Use `TARGET_LANG` from `.env` (default: `chinese_simplified`). Start with `just status`.
+**Do not modify this skill unless the user explicitly requests changes to it.**
+
+Use `TARGET_LANG` from `.env`. Start with `just status`.
 By default, supply missing translations; systematically review official text only when
 requested. Use existing `vanilla/`; run `just sync` if inputs are absent or an update is
 requested, with `GAME_DIR` pointing at the game. Standalone depots without a Steam
@@ -76,54 +78,8 @@ entries. Compare changed official translations with our overrides; remove overri
 new official text is preferable or identical. Inspect removed entries before deleting
 saved translations/reviews; do not assume similar Descriptors identify the same content.
 
-Run `just check` and `just build` at completion. Build combines all maintained languages
-into `dist/better-trans/mods/BetterTrans/`, independent of TARGET_LANG. Build bundles
-one shared official `silver.ttf` from `vanilla/languages/english/`, preserving each
-language's official sizes, offsets, and line heights. This works for both manual
-installation and direct loading from Steam's Workshop cache.
-The release directory and `dist/better-trans.zip` contain `mods/BetterTrans/`.
-Build preserves official language IDs; Chinese menu names are `中文（简体）` and
-`中文（繁體）`. Traditional Chinese also registers when the game ships its CSV
-without a catalog entry. Other languages retain official display names.
-After installation, select or reselect the desired language to reload potentially cached text.
-A successful build alone does not finish
+Run `just check` and `just build` at completion. A successful build alone does not finish
 an update: resolve missing translations and stale reviews, or explain specific blockers.
 Report supplied/corrected counts, remaining work, deferred issues, and validation results.
 Keep translation and review changes together; include `upstream.lock` when sync changed it.
 Follow CONTRIBUTING.md for commits. Tool internals are documented in docs/architecture.md.
-
-## Published Workshop updates
-
-Keep Steam page titles, descriptions, and the shared `tags` list in `metadata/steam.yaml`, alongside the
-app and published item IDs. Game metadata comes from `metadata/meta.ini`, copied
-unchanged during build, independently of the Steam YAML. The game's Upload button sends that local metadata and
-can overwrite web edits; use it only for initial creation.
-
-`just release` or `just release github` publishes the rolling GitHub release.
-For Workshop file updates, install optional dependencies with
-`python -m pip install -r requirements.txt`, set `GAME_DIR` in `.env`, and sign in
-to the Steam desktop client with the account that owns the published item.
-Run `just release steam`. File publication and metadata synchronization share the
-installed game's Steamworks DLL and require 64-bit Windows Python. Authentication
-comes from the desktop client; no separate login name or password is configured.
-
-Workshop release builds the package, checks ownership, and uploads its content
-folder through Steamworks. `metadata/steam.yaml` identifies the existing item
-independently of the local installation. Missing, invalid, or zero IDs stop the
-operation. Never create another item to update an existing publication. Success
-requires a successful asynchronous result for that exact ID. Uploads wait up to
-30 minutes; after a timeout, check remote state before retrying because Steam may
-still complete the request. Never add title, description, preview, tags, or
-visibility setters when only publishing translation files.
-
-For page metadata, edit `metadata/steam.yaml` and run `just push-meta` to synchronize
-all titles, descriptions, and tags. There are no action, field, or language
-arguments. The YAML is the source of truth; copy any later web edits back into it
-before pushing. An explicit `tags: []` clears remote tags when pushed. Steam can
-return English fallback text for an untranslated language; do not treat a returned
-fallback as proof that a translation was stored for that language.
-Sync requires the signed-in Steam desktop client and the game's SDK DLL (currently
-64-bit Windows Python). Push backs up remote
-text, skips matches, and verifies changed languages by reading them back. It never
-uploads translation files or changes preview or visibility. `just push-meta` is
-the explicit operation that changes page text and tags; file releases remain separate.
