@@ -1,0 +1,4 @@
+﻿Descriptor,Status,Hash,Note
+npc.networker,fixed,82ab958f8b12,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
+npc.the_networker,fixed,473b493793b2,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
+tips.loading.speak_to_the_networker_in_the_bunker,fixed,beaeedc03985,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
