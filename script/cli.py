@@ -1,4 +1,4 @@
-"""Local translation commands. Python 3.9+, no third-party dependencies."""
+"""Local translation commands. Steam publishing additionally requires PyYAML."""
 from dataclasses import replace
 import argparse
 import os
@@ -28,6 +28,7 @@ def settings(root, allow_uninitialized=False):
         raise ValueError("Invalid TARGET_LANG")
     game_dir = os.environ.get("GAME_DIR", env.get("GAME_DIR"))
     game = Path(game_dir).expanduser() if game_dir else None
+    project = Project(root=root, locale=locale, game=game)
     config = root / "vanilla/languages.json"
     language_dir = root / "vanilla/languages"
     if not config.exists():
@@ -36,14 +37,14 @@ def settings(root, allow_uninitialized=False):
             config = game_config
             language_dir = game / "ZS_vanilla/languages"
         elif allow_uninitialized:
-            return Project(root=root, locale=locale, game=game)
+            return project
         else:
             raise ValueError("Official language files are unavailable; set GAME_DIR in .env and run just sync")
     languages = load_languages(config, language_dir)
     if locale not in languages:
         raise ValueError(f"Unknown TARGET_LANG {locale}; choose an official language ID from {config}")
     name = languages[locale]["display_name"]
-    return Project(root=root, locale=locale, game=game, name=name)
+    return replace(project, name=name)
 
 
 def print_report(project, data):
@@ -63,7 +64,9 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("build", "install", "status", "check"):
         commands.add_parser(name)
-    release_parser = commands.add_parser("release", help="Build and publish the rolling nightly GitHub release")
+    release_parser = commands.add_parser("release", help="Build and publish to GitHub or Steam Workshop")
+    release_parser.add_argument("target", nargs="?", choices=("github", "steam"), default="github")
+    commands.add_parser("push-meta", help="Synchronize all Steam page titles, descriptions and tags from metadata/steam.yaml")
     sync_parser = commands.add_parser("sync", help="Import official data without downgrading the locked Steam build")
     sync_parser.add_argument("--build-id", help="Verified Steam Build ID for standalone depot imports")
     next_parser = commands.add_parser("next", help="Export missing translations with English source")
@@ -94,6 +97,10 @@ def main():
         if args.command == "sync":
             upstream.sync(project, args.build_id)
             return 0
+        if args.command == "push-meta":
+            from steam_metadata import sync as sync_metadata
+            sync_metadata(project, "push")
+            return 0
         folder = project.root / "patch" / project.locale
         official = project.root / "vanilla/languages" / project.locale / f"{project.locale}.csv"
         if official.is_file() and (folder / "fix.csv").exists() and (folder / "fill.csv").exists():
@@ -111,7 +118,7 @@ def main():
             workflow.task_groups(project, args.depth, args.prefix)
         elif args.command == "apply":
             workflow.apply_translations(project, args.input)
-        elif args.command == "build" or args.command == "install":
+        elif args.command in ("build", "install"):
             result = getattr(build, args.command)(project)
             for data in result["translations"]:
                 print_report(replace(project, locale=data["locale"]), data)
@@ -126,7 +133,7 @@ def main():
                     print(f"Installed: {target}")
                 print("Enable BetterTrans, then select or reselect your preferred language in the game's language settings to reload its text.")
         elif args.command == "release":
-            result = release.release(project)
+            result = release.release(project, args.target)
             for data in result["translations"]:
                 print_report(replace(project, locale=data["locale"]), data)
             print(f"Release: {result['target']}")

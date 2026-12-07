@@ -1,0 +1,109 @@
+app_id: 1782120
+workshop_id: '3852382163'
+tags:
+  - Misc
+  - translation
+  - language
+  - Simplified Chinese
+  - Traditional Chinese
+  - Japanese
+  - Korean
+  - 中文
+  - 日本語
+  - 한국어
+languages:
+  english:
+    title: BetterTrans
+    description: |-
+      BetterTrans is a community translation improvement mod for ZERO Sievert. It corrects existing translations and fills missing text for Simplified Chinese, Traditional Chinese, Japanese and Korean, bundled in one mod.
+
+      [h2]What it does[/h2]
+      Improves mistranslations, awkward wording and terminology in the game's text, and translates entries left untranslated in the official localization. Translation improvements are ongoing; feedback and corrections are welcome.
+
+      [h2]How to use[/h2]
+      [olist]
+      [*]Subscribe and wait for Steam to finish downloading the mod.
+      [*]Start the game and enable [b]BetterTrans[/b] in the mod settings.
+      [*]Select or reselect your language in the language settings to reload the text.
+      [/olist]
+
+      [h2]Feedback and source code[/h2]
+      Found missing text, a mistranslation or an awkward sentence? Please include the affected text or a screenshot, your selected language and game version when reporting it. Suggested wording is welcome too.
+      [url=https://github.com/dec32/zero-sievert-better-translation]GitHub: source code and translation contributions[/url]
+      [url=https://github.com/dec32/zero-sievert-better-translation/issues]Report a translation issue[/url]
+  schinese:
+    title: BetterTrans・更好的翻译
+    description: |-
+      BetterTrans 是 ZERO Sievert 的社区翻译改善模组，修正现有简体中文译文，并补全官方尚未翻译的文本。
+
+      [h2]功能介绍[/h2]
+      改善游戏文本中的误译、生硬表达与术语用词，让内容更容易理解。翻译仍在持续完善，欢迎反馈问题或提供更合适的译法。
+
+      [h2]使用方法[/h2]
+      [olist]
+      [*]订阅模组，等待 Steam 下载完成。
+      [*]启动游戏，在模组设置中启用 [b]BetterTrans[/b]。
+      [*]在语言设置中选择或重新选择 [b]中文（简体）[/b]，以重新加载文本。
+      [/olist]
+
+      [h2]问题反馈与源码[/h2]
+      如果发现漏译、误译或不自然的表达，请在反馈时附上相关文本或截图、所选语言及游戏版本，也欢迎直接提出修改建议。
+      [url=https://github.com/dec32/zero-sievert-better-translation]GitHub：查看源码与参与翻译[/url]
+      [url=https://github.com/dec32/zero-sievert-better-translation/issues]反馈翻译问题[/url]
+  tchinese:
+    title: BetterTrans・更好的翻譯
+    description: |-
+      BetterTrans 是 ZERO Sievert 的社群翻譯改善模組，提供繁體中文譯文，修正翻譯問題並補齊未翻譯的文字。
+
+      [h2]功能介紹[/h2]
+      改善遊戲文字中的誤譯、生硬表達與術語用詞，讓內容更容易理解。翻譯仍在持續完善，歡迎回報問題或提供更合適的譯法。
+
+      [h2]使用方式[/h2]
+      [olist]
+      [*]訂閱模組，等待 Steam 下載完成。
+      [*]啟動遊戲，在模組設定中啟用 [b]BetterTrans[/b]。
+      [*]在語言設定中選擇或重新選擇 [b]中文（繁體）[/b]，以重新載入文字。
+      [/olist]
+
+      [h2]問題回報與原始碼[/h2]
+      如果發現漏譯、誤譯或不自然的表達，請在回報時附上相關文字或截圖、所選語言及遊戲版本，也歡迎直接提出修改建議。
+      [url=https://github.com/dec32/zero-sievert-better-translation]GitHub：查看原始碼與參與翻譯[/url]
+      [url=https://github.com/dec32/zero-sievert-better-translation/issues]回報翻譯問題[/url]
+  japanese:
+    title: BetterTrans・より良い翻訳
+    description: |-
+      BetterTrans は、ZERO Sievert の日本語訳を改善するコミュニティ製 MOD です。既存の訳文を修正し、公式の日本語訳で未翻訳のまま残っているテキストを補完します。
+
+      [h2]主な内容[/h2]
+      ゲーム内テキストの誤訳や不自然な表現、用語の訳し方を見直し、内容をわかりやすくします。翻訳は引き続き改善中です。問題の報告や訳文の提案をお待ちしています。
+
+      [h2]使い方[/h2]
+      [olist]
+      [*]サブスクライブして、Steam のダウンロード完了を待ちます。
+      [*]ゲームを起動し、MOD 設定で [b]BetterTrans[/b] を有効にします。
+      [*]言語設定で [b]日本語[/b] を選択し直し、テキストを再読み込みします。
+      [/olist]
+
+      [h2]不具合の報告・ソースコード[/h2]
+      未翻訳の箇所や誤訳、不自然な表現を見つけた場合は、該当するテキストまたはスクリーンショット、選択中の言語、ゲームのバージョンを添えてご報告ください。修正案も歓迎します。
+      [url=https://github.com/dec32/zero-sievert-better-translation]GitHub：ソースコード・翻訳への参加[/url]
+      [url=https://github.com/dec32/zero-sievert-better-translation/issues]翻訳の問題を報告[/url]
+  koreana:
+    title: BetterTrans・더 나은 번역
+    description: |-
+      BetterTrans는 ZERO Sievert의 한국어 번역을 개선하는 커뮤니티 모드입니다. 기존 번역을 수정하고 공식 한국어 번역에서 빠진 텍스트를 번역합니다.
+
+      [h2]주요 기능[/h2]
+      게임 내 텍스트의 오역, 어색한 표현과 용어를 다듬어 내용을 더 쉽게 이해할 수 있도록 합니다. 번역은 계속 개선하고 있으며, 문제 제보와 더 나은 번역 제안을 환영합니다.
+
+      [h2]사용 방법[/h2]
+      [olist]
+      [*]모드를 구독하고 Steam 다운로드가 완료될 때까지 기다립니다.
+      [*]게임을 실행하고 모드 설정에서 [b]BetterTrans[/b]를 활성화합니다.
+      [*]언어 설정에서 [b]한국어[/b]를 선택하거나 다시 선택하여 텍스트를 새로 불러옵니다.
+      [/olist]
+
+      [h2]문제 제보 및 소스 코드[/h2]
+      번역되지 않은 텍스트, 오역이나 어색한 표현을 발견하면 해당 텍스트 또는 스크린샷, 선택한 언어와 게임 버전을 함께 알려 주세요. 수정 제안도 환영합니다.
+      [url=https://github.com/dec32/zero-sievert-better-translation]GitHub: 소스 코드 및 번역 참여[/url]
+      [url=https://github.com/dec32/zero-sievert-better-translation/issues]번역 문제 제보[/url]

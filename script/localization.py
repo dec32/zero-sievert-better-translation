@@ -38,7 +38,7 @@ def load_languages(config_path, language_dir):
             "font": f"ZS_vanilla/languages/{locale}/silver.ttf",
         }
     for locale, name in (("chinese_simplified", "中文（简体）"),
-                         ("chinese_traditional", "中文（繁体）")):
+                         ("chinese_traditional", "中文（繁體）")):
         if locale in languages:
             languages[locale] = {**languages[locale], "display_name": name}
     return languages

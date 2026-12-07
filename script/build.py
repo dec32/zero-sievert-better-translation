@@ -1,23 +1,15 @@
 """Build and install translation mods using the original game font and layout."""
+import configparser
 from dataclasses import replace
 import json
 import os
 from pathlib import Path
 import re
 import shutil
-import struct
 import tempfile
-import zlib
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from localization import GAME_FIELDS, inspect_translation, load_languages, save_report, write_csv
-
-
-def icon():
-    def chunk(kind, data):
-        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
-    pixels = b"".join(b"\0" + b"".join(bytes((50, 180, 140)) if 12 <= x < 52 and 12 <= y < 52 else bytes((22, 30, 38)) for x in range(64)) for y in range(64))
-    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 64, 64, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
 
 
 def mod_id():
@@ -32,8 +24,8 @@ def format_script(language_id, language_name, locale, official):
     lid = json.dumps(language_id)
     name = json.dumps(language_name, ensure_ascii=False)
     csv_file = json.dumps(f"{locale}.csv")
-    # LanguageCreate prefixes every font argument with the mod directory.
-    font = json.dumps("../../ZS_vanilla/languages/english/silver.ttf")
+    # A package-local font works in both Mods/ and Steam's Workshop cache.
+    font = json.dumps("silver.ttf")
     return (
         f"LanguageCreate({lid}, {name}, {csv_file}, {font})\n"
         f"LanguageSetFontSizes({lid}, {json.dumps(official['font_sizes'])})\n"
@@ -89,6 +81,17 @@ def publish(replacements, stage):
 
 
 def build(project):
+    metadata_path = project.root / "metadata/meta.ini"
+    metadata_bytes = metadata_path.read_bytes()
+    metadata = configparser.ConfigParser(interpolation=None)
+    try:
+        metadata.read_string(metadata_bytes.decode("utf-8-sig"))
+    except configparser.Error as error:
+        raise ValueError(f"{metadata_path}: invalid game metadata: {error}") from error
+    for key in ("name", "description", "version", "author"):
+        if not metadata.get("mod", key, fallback="").strip().strip('"'):
+            raise ValueError(f"{metadata_path}: missing or empty [mod] {key}")
+    metadata_name = metadata["mod"]["name"].strip().strip('"')
     official_languages = load_languages(project.root / "vanilla/languages.json", project.root / "vanilla/languages")
     locales = sorted(folder.name for folder in (project.root / "patch").iterdir()
                      if folder.is_dir() and ((folder / "fix.csv").exists() or (folder / "fill.csv").exists()))
@@ -125,15 +128,9 @@ def build(project):
             scripts.append(format_script(locale, language_name, locale, official))
             languages.append({"name": language_name, "locale": locale})
         (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
-        (output / "meta.ini").write_text(
-            '[mod]\nname=BetterTrans\n'
-            'description=Corrects translations and fills missing text for Simplified Chinese, Traditional Chinese, Japanese and Korean. '
-            '| 修正并补全简体中文、繁体中文、日语和韩语翻译。 '
-            '| 修正並補全簡體中文、繁體中文、日語和韓語翻譯。 '
-            '| 簡体字中国語・繁体字中国語・日本語・韓国語の誤訳を修正し、未翻訳のテキストを補完します。 '
-            '| 중국어 간체·번체, 일본어, 한국어의 오역을 수정하고 누락된 번역을 보완합니다.\n'
-            'version=nightly\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
-        (output / "icon.png").write_bytes(icon())
+        (output / "meta.ini").write_bytes(metadata_bytes)
+        shutil.copyfile(project.root / "asset/icon.png", output / "icon.png")
+        shutil.copyfile(project.root / "vanilla/languages/english/silver.ttf", output / "silver.ttf")
         staged_archive = stage / archive.name
         with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as package:
             for source in sorted(release.rglob("*")):
@@ -145,7 +142,25 @@ def build(project):
     publish([(release, target), (staged_archive, archive)], stage)
     return {"data": translations[0], "translations": translations, "target": target,
             "archive": archive,
-            "packages": [{"target": target / "mods" / mod_id(), "name": "BetterTrans", "languages": languages}]}
+            "packages": [{"target": target / "mods" / mod_id(), "name": metadata_name, "languages": languages}]}
+
+
+def preserve_workshop_metadata(previous, replacement):
+    """Carry game-written Workshop identity into an installation, never the release."""
+    if not previous.exists():
+        return
+    old = configparser.ConfigParser(interpolation=None)
+    new = configparser.ConfigParser(interpolation=None)
+    try:
+        old.read(previous, encoding="utf-8-sig")
+        if not old.has_section("leave blank") or not old.items("leave blank"):
+            return
+        new.read(replacement, encoding="utf-8-sig")
+    except configparser.Error as error:
+        raise ValueError(f"Cannot preserve Workshop metadata from {previous}: {error}") from error
+    new["leave blank"] = dict(old.items("leave blank"))
+    with replacement.open("w", encoding="utf-8") as handle:
+        new.write(handle)
 
 
 def install(project):
@@ -160,6 +175,7 @@ def install(project):
     try:
         source = stage / target.name
         shutil.copytree(result["packages"][0]["target"], source)
+        preserve_workshop_metadata(target / "meta.ini", source / "meta.ini")
     except Exception:
         shutil.rmtree(stage)
         raise

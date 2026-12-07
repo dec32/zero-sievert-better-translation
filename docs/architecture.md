@@ -1,7 +1,9 @@
 # Translation tooling architecture
 
 The tools keep original game data, editable mod sources under `patch/<lang>/`, and generated
-artifacts separate. All commands use only the Python standard library.
+artifacts separate. Translation and build use only the Python standard library.
+Steam publishing and metadata synchronization additionally use PyYAML, declared
+in `requirements.txt`; the native metadata API uses the installed game's SDK.
 
 ## Responsibilities
 
@@ -13,6 +15,8 @@ artifacts separate. All commands use only the Python standard library.
 | `script/review.py` | Export temporary review batches and validate/save persistent content-bound decisions. |
 | `script/build.py` | Package all maintained translations in one BetterTrans Workshop mod and install it with official font settings. |
 | `script/localization.py` | Read and validate translation inputs, merge fix/fill entries, validate text, and save reports. |
+| `script/release.py` | Publish files to GitHub or Steamworks without changing Workshop page text. |
+| `script/steam_metadata.py` | Validate the shared Steam YAML configuration and synchronize localized page text through Steamworks. |
 
 Workflow and build both depend on localization; neither depends on the other.
 A `Project` value carries the repository root, target language, optional game path,
@@ -139,39 +143,44 @@ build is not a declaration that stale reviews or missing translations have been 
 
 Build and install aggregate all language folders under `patch/` containing fix.csv or
 fill.csv, independent of TARGET_LANG. No config.json or language-specific mod metadata is
-required: the shared mod name and directory ID are `BetterTrans`, and the author is
-`dec32`. The shared language loader also recognizes the shipped
+required: the directory ID is `BetterTrans`. Game metadata (name, description,
+version, author, and tags) comes from `metadata/meta.ini`, validated and copied
+byte for byte into the package. The shared language loader also recognizes the shipped
 `chinese_traditional/chinese_traditional.csv` when omitted from the official catalog,
 using Simplified Chinese font layout settings.
 An official Traditional Chinese catalog entry takes precedence when present. This
-resolved catalog labels Chinese as `中文（简体）` and `中文（繁体）` and is shared
+resolved catalog labels Chinese as `中文（简体）` and `中文（繁體）` and is shared
 by CLI configuration, sync validation, and build; the
 upstream files remain unchanged. Other unavailable maintained languages fail the build
 with their language ID rather than silently disappearing from the package.
 
 Every language is inspected and its report saved before output is staged. Any blocking
 translation error preserves the previous package. One package is
-written to `dist/better-trans/mods/BetterTrans/`, with all CSVs at its root and no bundled fonts.
+written to `dist/better-trans/mods/BetterTrans/`, with all CSVs and one shared official font at its root.
 Build creates `dist/better-trans.zip` with the same contents, without an enclosing release directory.
 The tree and ZIP are staged before either replaces the previous output.
+The `asset/icon.png` source artwork is copied unchanged into the mod;
+all contents of `dist/` are ignored build artifacts.
 Unmodified CSVs are copied byte for byte; modified ones use official metadata and final
-Text. Every language references `../../ZS_vanilla/languages/english/silver.ttf` from
-the mod directory: `LanguageCreate` prefixes the supplied font path with that directory
-and requires the resulting file to exist. The game loads local mods from
-`<GAME_DIR>/Mods/<mod>/`; its Workshop installer copies subscribed content there too.
-Thus the reference resolves to the game's English font even if the mod folder is renamed.
-Build does not require a local font copy; the installed game supplies it at runtime.
+Text. Every language references the package-local `silver.ttf`, copied unchanged
+from `vanilla/languages/english/silver.ttf`. `LanguageCreate` prefixes the font path
+with the mod directory and requires the resulting file to exist. Local mods load
+from `<GAME_DIR>/Mods/<mod>/`, while subscribed mods load directly from Steam's
+Workshop content directory recorded in `installed_mods.json`. A path relative to
+the game directory therefore cannot serve both installation modes. Bundling one
+shared official font keeps the package portable without machine-specific paths.
 Each language's original sizes, offsets, and line heights are retained.
 
-All build, install, and release artifacts use `version=nightly` in `meta.ini`.
-The multilingual description remains on one physical line: this game's INI reader
+The tracked `metadata/meta.ini` is authoritative for generated game metadata and
+currently specifies `version=nightly`. Build does not rewrite its values or formatting.
+The game description is English and remains on one physical line: this game's INI reader
 preserves literal `\n` rather than decoding it, and truncates quoted and unquoted
 values at physical line breaks. Unicode line separators survive reading but do not
 create line breaks in the game's text renderer. Metadata must remain readable by
 the game; multiline release notes are maintained separately on GitHub.
 
 Each maintained language registers its language ID and `display_name`, replacing an
-existing language record or adding `中文（繁体）` when absent upstream. LanguageCreate checks only the
+existing language record or adding `中文（繁體）` when absent upstream. LanguageCreate checks only the
 mod language registry for duplicates before writing to the shared language table, so
 two mods registering the same ID conflict. The current language text can remain cached;
 reselect the official language after enabling or disabling the mod. init.script contains all
@@ -179,10 +188,67 @@ registrations, with spaced arguments, one offset per line, and JSON-escaped stri
 
 Installation copies only the mod folder to `<GAME_DIR>/mods/BetterTrans/` and stages a
 complete replacement of that directory without creating or requiring an ownership marker.
+When an installation already has game-written values in the `meta.ini` section
+`[leave blank]`, installation preserves that section, including `workshop_id` and
+`author_id`. This keeps later uploads attached to the existing Workshop item.
+Build output and the release ZIP retain an empty section; a publisher's local
+Workshop identity is never copied into distributed metadata.
+The game metadata is independent of localized Workshop page text.
+Content updates use the same Steamworks client as page metadata synchronization.
+The release target selects GitHub by default or Steam Workshop explicitly.
+Workshop publishing builds the package, queries the existing item to check ownership,
+and calls `StartItemUpdate`, `SetItemContent`, and `SubmitItemUpdate` with the
+content directory and nightly change note. No title, description, tags, preview,
+or visibility setters are called. The game uploader sends local metadata and can
+therefore overwrite web edits; use it only for initial creation.
+
+The signed-in Steam desktop client supplies authentication through the installed
+game's `steam_api64.dll`; publishing requires 64-bit Windows Python and `GAME_DIR`.
+No separate command-line client, credentials, or VDF is needed. The asynchronous
+result must report success for the expected item ID without requiring a Workshop
+agreement. File submissions wait up to 30 minutes; a timeout does not prove failure,
+so remote state must be checked before retrying. App ID, existing item ID, tags,
+and localized title/description pairs are centralized in `metadata/steam.yaml`.
+Missing, invalid, or zero IDs stop publication; a local mod installation is not
+required. See the [Steamworks item update API](https://partner.steamgames.com/doc/api/ISteamUGC#SetItemContent).
 Old per-language ZSBT folders are left alone;
 users should disable them when adopting the combined mod. Recoverable I/O failures roll
 back and failed recovery preserves backups. Operations are single-writer, not
 crash-transactional.
+
+## Steam page metadata
+
+`metadata/steam.yaml` contains `app_id`, `workshop_id`, a shared `tags` list, and a `languages` mapping.
+Language keys use Steam API codes (`english`, `schinese`, `tchinese`, `japanese`,
+`koreana`), independent of game translation IDs. Each entry has exactly `title`
+and `description`; multiline descriptions use YAML literal blocks and retain
+Steam BBCode rather than being converted from Markdown. Duplicate keys, unknown
+fields, empty text, invalid IDs, and oversized UTF-8 values are rejected before
+any remote write. Tags are global to the item, not localized. They must be unique,
+nonempty printable strings without commas or surrounding whitespace, each limited
+to 255 UTF-8 bytes. An explicit empty list clears tags. Tag order is ignored when
+comparing remote and local values. YAML is loaded with a safe loader.
+
+Page metadata synchronization uses the installed game's `steam_api64.dll` and
+the signed-in Steam desktop client, currently requiring 64-bit Windows Python.
+Language updates set `SetItemUpdateLanguage`, title, and description. Shared tag
+updates use a separate `SetItemTags` request and do not touch localized text.
+Neither updates content, preview, or visibility. File releases never send page text or tags.
+These separate operations prevent routine releases from replacing web edits.
+
+Checking compares local text with uncached language-specific queries. Pulling
+backs up the complete YAML configuration before replacing selected language
+entries in one atomic write. A returned language may contain Steam's default
+English fallback; a successful pull does not prove a translation exists remotely.
+Pushing validates all selected entries and checks item ownership before writing,
+backs up remote text under `work/steam-metadata/`, skips matching entries, checks
+the asynchronous result and item ID, and reads each changed language back. Updates
+across languages are sequential rather than transactional; if one fails, earlier
+successful updates remain and the error must be resolved before resuming. The
+public command is `push-meta`, which treats the YAML as a single document and
+synchronizes all configured language text and shared tags. No action, language,
+or field selector is exposed at the command line. Read-only comparison and import
+helpers are internal rather than additional user-facing commands.
 
 Agent procedures and command examples are maintained in the
 [translation skill](../.agents/skills/translate/SKILL.md).

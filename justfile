@@ -7,21 +7,29 @@ python := if os() == "windows" { "python" } else { "python3" }
 default:
     @just --list
 
-# Sync official data and translation inputs; rejects older Steam builds.
-sync build_id="":
-    {{python}} script/cli.py sync {{if build_id != "" { "--build-id " + build_id } else { "" }}}
+################################################################################
 
 # Validate all maintained translations and build the release tree and ZIP.
 build:
     {{python}} script/cli.py build
 
-# Build the current tree and replace the rolling nightly GitHub release.
-release:
-    {{python}} script/cli.py release
-
 # Rebuild and install the combined Better Trans mod.
 install:
     {{python}} script/cli.py install
+
+# Publish to github (default) or steam (content-only via Steamworks).
+release target="github":
+    {{python}} script/cli.py release "{{target}}"
+
+# Synchronize all Steam page titles, descriptions and tags from the YAML source.
+push-meta:
+    {{python}} script/cli.py push-meta
+
+
+################################################################################
+# Sync official data and translation inputs; rejects older Steam builds.
+sync build_id="":
+    {{python}} script/cli.py sync {{if build_id != "" { "--build-id " + build_id } else { "" }}}
 
 # Show counts without running checks or writing reports.
 status:
