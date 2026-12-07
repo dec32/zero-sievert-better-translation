@@ -10,7 +10,7 @@ import tempfile
 import zlib
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from localization import GAME_FIELDS, inspect_translation, read_json, save_report, write_csv
+from localization import GAME_FIELDS, inspect_translation, load_languages, save_report, write_csv
 
 
 def icon():
@@ -89,7 +89,7 @@ def publish(replacements, stage):
 
 
 def build(project, version="v0.1.0"):
-    official_languages = read_json(project.root / "vanilla/languages.json")["data"]["languages"]
+    official_languages = load_languages(project.root / "vanilla/languages.json", project.root / "vanilla/languages")
     locales = sorted(folder.name for folder in (project.root / "patch").iterdir()
                      if folder.is_dir() and ((folder / "fix.csv").exists() or (folder / "fill.csv").exists()))
     if not locales:

@@ -8,7 +8,7 @@ import shutil
 import tempfile
 
 from localization import (
-    GAME_FIELDS, TRANSLATION_FIELDS, load_translation, read_csv, read_json,
+    GAME_FIELDS, TRANSLATION_FIELDS, load_languages, load_translation, read_csv, read_json,
     reject_legacy_patch, translation_inputs, write_csv,
 )
 
@@ -52,7 +52,7 @@ def source_build(game, supplied=None):
 
 
 def validate_vanilla(folder, locale):
-    config = read_json(folder / "languages.json")["data"]["languages"]
+    config = load_languages(folder / "languages.json", folder / "languages")
     if "english" not in config or locale not in config:
         raise ValueError(f"Official language configuration must include english and {locale}")
     for language, settings in config.items():

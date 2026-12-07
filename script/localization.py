@@ -27,6 +27,23 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def load_languages(config_path, language_dir):
+    """Resolve shipped languages and the mod's Chinese menu display names."""
+    languages = read_json(config_path)["data"]["languages"]
+    locale = "chinese_traditional"
+    if locale not in languages and (language_dir / locale / f"{locale}.csv").is_file():
+        languages[locale] = {
+            **languages["chinese_simplified"],
+            "csv": f"ZS_vanilla/languages/{locale}/{locale}.csv",
+            "font": f"ZS_vanilla/languages/{locale}/silver.ttf",
+        }
+    for locale, name in (("chinese_simplified", "中文（简体）"),
+                         ("chinese_traditional", "中文（繁体）")):
+        if locale in languages:
+            languages[locale] = {**languages[locale], "display_name": name}
+    return languages
+
+
 def read_csv(path, fields, key_field="Descriptor"):
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)

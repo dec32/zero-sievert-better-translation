@@ -140,8 +140,14 @@ build is not a declaration that stale reviews or missing translations have been 
 Build and install aggregate all language folders under `patch/` containing fix.csv or
 fill.csv, independent of TARGET_LANG. No config.json or language-specific mod metadata is
 required: the shared mod name is `Better Trans`, directory ID `BetterTrans`, and author
-`dec32`. A maintained language absent from the official language catalog fails the build
-with its language ID rather than silently disappearing from the package.
+`dec32`. The shared language loader also recognizes the shipped
+`chinese_traditional/chinese_traditional.csv` when omitted from the official catalog,
+using Simplified Chinese font layout settings.
+An official Traditional Chinese catalog entry takes precedence when present. This
+resolved catalog labels Chinese as `中文（简体）` and `中文（繁体）` and is shared
+by CLI configuration, sync validation, and build; the
+upstream files remain unchanged. Other unavailable maintained languages fail the build
+with their language ID rather than silently disappearing from the package.
 
 Every language is inspected and its report saved before output is staged. Any blocking
 translation error preserves the previous package. One package is
@@ -157,8 +163,8 @@ Thus the reference resolves to the game's English font even if the mod folder is
 Build does not require a local font copy; the installed game supplies it at runtime.
 Each language's original sizes, offsets, and line heights are retained.
 
-Each maintained language registers its official ID and `display_name`, replacing the
-existing language record without adding a menu option. LanguageCreate checks only the
+Each maintained language registers its language ID and `display_name`, replacing an
+existing language record or adding `中文（繁体）` when absent upstream. LanguageCreate checks only the
 mod language registry for duplicates before writing to the shared language table, so
 two mods registering the same ID conflict. The current language text can remain cached;
 reselect the official language after enabling or disabling the mod. init.script contains all

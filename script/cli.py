@@ -11,7 +11,7 @@ import review
 import workflow
 import upstream
 import release
-from localization import Project, read_json
+from localization import Project, load_languages
 
 
 def settings(root, allow_uninitialized=False):
@@ -29,15 +29,17 @@ def settings(root, allow_uninitialized=False):
     game_dir = os.environ.get("GAME_DIR", env.get("GAME_DIR"))
     game = Path(game_dir).expanduser() if game_dir else None
     config = root / "vanilla/languages.json"
+    language_dir = root / "vanilla/languages"
     if not config.exists():
         game_config = game / "ZS_vanilla/gamedata/languages.json" if game is not None else None
         if game_config is not None and game_config.is_file():
             config = game_config
+            language_dir = game / "ZS_vanilla/languages"
         elif allow_uninitialized:
             return Project(root=root, locale=locale, game=game)
         else:
             raise ValueError("Official language files are unavailable; set GAME_DIR in .env and run just sync")
-    languages = read_json(config)["data"]["languages"]
+    languages = load_languages(config, language_dir)
     if locale not in languages:
         raise ValueError(f"Unknown TARGET_LANG {locale}; choose an official language ID from {config}")
     name = languages[locale]["display_name"]
@@ -122,7 +124,7 @@ def main():
             if "installed" in result:
                 for target in result["installed"]:
                     print(f"Installed: {target}")
-                print("Enable Better Trans, then reselect the official language in the game's language settings to reload its text.")
+                print("Enable Better Trans, then select or reselect your preferred language in the game's language settings to reload its text.")
         elif args.command == "release":
             result = release.release(project)
             for data in result["translations"]:
