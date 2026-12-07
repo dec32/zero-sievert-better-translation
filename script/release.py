@@ -1,4 +1,4 @@
-"""Build and publish the rolling nightly Better Trans release."""
+"""Build and publish the rolling nightly BetterTrans release."""
 import subprocess
 
 import build

@@ -126,7 +126,7 @@ def build(project):
             languages.append({"name": language_name, "locale": locale})
         (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
         (output / "meta.ini").write_text(
-            '[mod]\nname=Better Trans | 更好的翻译 | 更好的翻譯 | より良い翻訳 | 더 나은 번역\n'
+            '[mod]\nname=BetterTrans\n'
             'description=Corrects translations and fills missing text for Simplified Chinese, Traditional Chinese, Japanese and Korean. '
             '| 修正并补全简体中文、繁体中文、日语和韩语翻译。 '
             '| 修正並補全簡體中文、繁體中文、日語和韓語翻譯。 '
@@ -145,7 +145,7 @@ def build(project):
     publish([(release, target), (staged_archive, archive)], stage)
     return {"data": translations[0], "translations": translations, "target": target,
             "archive": archive,
-            "packages": [{"target": target / "mods" / mod_id(), "name": "Better Trans", "languages": languages}]}
+            "packages": [{"target": target / "mods" / mod_id(), "name": "BetterTrans", "languages": languages}]}
 
 
 def install(project):

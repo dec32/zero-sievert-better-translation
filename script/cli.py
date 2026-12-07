@@ -124,7 +124,7 @@ def main():
             if "installed" in result:
                 for target in result["installed"]:
                     print(f"Installed: {target}")
-                print("Enable Better Trans, then select or reselect your preferred language in the game's language settings to reload its text.")
+                print("Enable BetterTrans, then select or reselect your preferred language in the game's language settings to reload its text.")
         elif args.command == "release":
             result = release.release(project)
             for data in result["translations"]:

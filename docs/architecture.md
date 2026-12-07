@@ -11,7 +11,7 @@ artifacts separate. All commands use only the Python standard library.
 | `script/workflow.py` | Select and group tasks, present update progress, and apply fix/fill batches. |
 | `script/upstream.py` | Import official data, enforce forward Steam build versions, and reconcile existing language inputs. |
 | `script/review.py` | Export temporary review batches and validate/save persistent content-bound decisions. |
-| `script/build.py` | Package all maintained translations in one Better Trans Workshop mod and install it with official font settings. |
+| `script/build.py` | Package all maintained translations in one BetterTrans Workshop mod and install it with official font settings. |
 | `script/localization.py` | Read and validate translation inputs, merge fix/fill entries, validate text, and save reports. |
 
 Workflow and build both depend on localization; neither depends on the other.
@@ -139,7 +139,7 @@ build is not a declaration that stale reviews or missing translations have been 
 
 Build and install aggregate all language folders under `patch/` containing fix.csv or
 fill.csv, independent of TARGET_LANG. No config.json or language-specific mod metadata is
-required: the shared mod name is `Better Trans`, directory ID `BetterTrans`, and author
+required: the shared mod name and directory ID are `BetterTrans`, and the author is
 `dec32`. The shared language loader also recognizes the shipped
 `chinese_traditional/chinese_traditional.csv` when omitted from the official catalog,
 using Simplified Chinese font layout settings.
