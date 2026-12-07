@@ -129,7 +129,6 @@ def build(project, version="v0.1.0"):
             '[mod]\nname=Better Trans\ndescription=Translation corrections and missing translations\n'
             'version=' + version + '\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
         (output / "icon.png").write_bytes(icon())
-        shutil.copyfile(project.root / "INSTALL.md", release / "INSTALL.md")
         staged_archive = stage / archive.name
         with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as package:
             for source in sorted(release.rglob("*")):

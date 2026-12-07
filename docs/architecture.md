@@ -146,8 +146,7 @@ with its language ID rather than silently disappearing from the package.
 Every language is inspected and its report saved before output is staged. Any blocking
 translation error preserves the previous package. One package is
 written to `dist/better-trans/mods/BetterTrans/`, with all CSVs at its root and no bundled fonts.
-The release tree includes the root `INSTALL.md` beside `mods/`. Build also creates
-`dist/better-trans.zip` with the same contents, without an enclosing release directory.
+Build creates `dist/better-trans.zip` with the same contents, without an enclosing release directory.
 The tree and ZIP are staged before either replaces the previous output.
 Unmodified CSVs are copied byte for byte; modified ones use official metadata and final
 Text. Every language references `../../ZS_vanilla/languages/english/silver.ttf` from
