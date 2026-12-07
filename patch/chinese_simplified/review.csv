@@ -20,6 +20,8 @@ loadout.they_ll_never_see_it_coming_scout_out,fixed,0e18951a7d68,补回原文侦
 loadout.precision_on_the_move_great_at_mid_to,fixed,2efa863eb150,补明中远距离、移动精度及副武器用途，避免把sidearm泛译为短兵。
 loadout.who_needs_big_guns_reposition_quickly,fixed,00b9d6a4fe13,补回快速转移和开局配备闪光弹的信息。
 loadout.someone_packed_light_this_is_going_to,fixed,5bb435265d3c,原文表示装备轻导致艰难，官方没什么可怕的反转语义。
+npc.networker,fixed,f8346bae9bed,依据角色自述的人脉、情报与委托撮合职责，将联络员统一改称中间人；相关提示同步称呼。
+npc.the_networker,fixed,556fa9f2c94d,依据角色自述的人脉、情报与委托撮合职责，将联络员统一改称中间人；相关提示同步称呼。
 npc.engineer_volkov,fixed,ce3ea36e2929,工程师是称谓而非姓名组成部分，去除误用的姓名间隔号。
 item.desc.to_use_this_repair_kit_put_the_weapon,fixed,f77732494ca6,补明右键点击维修工具，而不是武器；保留主武器栏位的操作条件。
 trade.trader.sniper_rifle_and_dmr,fixed,c396c4cf7577,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
@@ -78,6 +80,7 @@ item.injector.rad_defence,fixed,17dc8ec2fd25,Defence是防护能力，不等于�
 tips.loading.hold_ctrl_and_click_an_item_to_move_it,fixed,e5eb8b778344,原译误复制成鼠标滚轮切换交互选项，与Ctrl快捷移动完全无关。
 tips.loading.shooting_with_a_scope_grants_100,fixed,0e8f830b589d,补回100%精准度，保留瞬时命中机制。
 tips.loading.reticle_placement_matters_reduce,fixed,63e2bf9bc564,glancing shot是擦边命中，不是弹丸反弹的跳弹。
+tips.loading.speak_to_the_networker_in_the_bunker,fixed,c1d49783e2e4,依据角色自述的人脉、情报与委托撮合职责，将联络员统一改称中间人；相关提示同步称呼。
 tips.loading.grenades_are_a_great_way_to_make_an,fixed,413982b3fd97,原文重点是迫使敌人离开阵位，不只是压制。
 tips.loading.attaching_a_reflex_sight_to_your,fixed,c92a5140207d,reflex sight是反射式瞄具，不是高倍率瞄准镜；glancing不是跳弹。
 tips.loading.snipers_dmr_s_have_the_longest,fixed,6d4970fc8872,补回用短程武器弥补近战弱点的建议；将“狙击步枪”统一为“狙击枪”。
@@ -419,7 +422,6 @@ npc.lazar,accepted,34f62849a4c3,
 npc.lazar_s_guard,accepted,500c4fbc1095,
 npc.orel,accepted,e79f0697dfd1,
 npc.doctor,accepted,eef6a65ec543,
-npc.networker,accepted,e375976b4eb8,
 npc.barman,accepted,975ade825516,
 npc.big,accepted,fd5a750eac54,
 npc.blink,accepted,06e44e2bdf4b,
@@ -432,7 +434,6 @@ npc.joel_emerson,accepted,cd3705ab4c13,
 npc.max_parker,accepted,63a6e10512e0,
 npc.daniel_baker,accepted,f230ff85f937,
 npc.crow,accepted,2085cbdd8f22,
-npc.the_networker,accepted,63d5c4bfb15a,
 npc.igor_kuzmin,accepted,1e52e40f0deb,
 npc.ghoul,accepted,e50859556079,
 npc.soldier_yakim_borisov,accepted,2cc3df9e0d6d,
@@ -1637,7 +1638,6 @@ tips.loading.you_can_mitigate_your_weapons_recoil,accepted,2d6cad154989,
 tips.loading.swapping_to_a_pistol_is_faster_than,accepted,3faa533de54f,
 tips.loading.be_vigilant_some_enemies_are_tougher,accepted,d4dbf31e40d0,
 tips.loading.grenades_are_high_value_items,accepted,b5eb82a2330f,
-tips.loading.speak_to_the_networker_in_the_bunker,accepted,a7d5ffb585a5,
 tips.loading.knowing_your_effective_range_is,accepted,5c63a8276b31,
 tips.loading.holding_rmb_to_aim_your_weapon_will,accepted,3bced3aaa86f,
 tips.loading.don_t_peek_the_same_corner_enemies,accepted,772c1e549d48,

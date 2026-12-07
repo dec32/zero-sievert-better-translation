@@ -5,6 +5,8 @@ loadout.they_ll_never_see_it_coming_scout_out,敌人根本不会察觉危险。�
 loadout.precision_on_the_move_great_at_mid_to,移动中也能精准射击。擅长中远距离交战，射程超过大多数枪械。随身备好副武器，应对靠得太近的敌人。
 loadout.who_needs_big_guns_reposition_quickly,谁还需要大枪？快速转移位置，靠可靠的手枪和开局配备的闪光弹取得优势。
 loadout.someone_packed_light_this_is_going_to,有人轻装上阵了。这趟可不好过。
+npc.networker,中间人
+npc.the_networker,中间人
 npc.engineer_volkov,工程师 沃尔科夫
 item.desc.to_use_this_repair_kit_put_the_weapon,将武器装备到主武器栏位，然后右键点击维修工具并选择使用，即可修理武器。
 trade.trader.sniper_rifle_and_dmr,狙击枪和精准步枪
@@ -103,6 +105,7 @@ item.injector.rad_defence,辐射防护
 tips.loading.hold_ctrl_and_click_an_item_to_move_it,按住Ctrl并单击物品，可快速移动该物品
 tips.loading.shooting_with_a_scope_grants_100,使用瞄准镜射击可获得100%精准度，且子弹无需飞行时间
 tips.loading.reticle_placement_matters_reduce,准星位置很重要。射击时将准星直接放在目标身上，可减少擦边命中。
+tips.loading.speak_to_the_networker_in_the_bunker,每天与地堡中的中间人交谈，领取任务和报酬
 tips.loading.grenades_are_a_great_way_to_make_an,手雷能迫使敌人移动，否则就会被炸死。用它们突破敌人的阵位。
 tips.loading.attaching_a_reflex_sight_to_your,给武器安装反射式瞄具，可提高准星定位的容错，减少擦边命中。
 tips.loading.snipers_dmr_s_have_the_longest,狙击枪和精准步枪的有效射程最远，但近距离难以正中目标，最好搭配近战用的短程武器。
