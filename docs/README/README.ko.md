@@ -18,9 +18,12 @@ ZERO Sievert의 공식 번역을 개선하는 커뮤니티 제작 모드입니�
 
 ### Steam 창작마당
 
-Steam 창작마당 지원이 곧 제공될 예정입니다.
+Steam 창작마당에서 구독하고 다운로드가 완료될 때까지 기다리세요.
 
-![Steam 창작마당 — 지원 예정](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)
+[![Steam 창작마당에서 구독](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
+
+1. 게임을 실행하고 모드 설정에서 **BetterTrans**를 활성화합니다.
+2. 언어 설정에서 **한국어**를 선택하거나 다시 선택하여 텍스트를 새로 불러옵니다.
 
 ### 수동 설치
 

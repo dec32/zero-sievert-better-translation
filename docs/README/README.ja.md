@@ -18,9 +18,12 @@ ZERO Sievert の公式翻訳を改善するコミュニティ製 MOD です。
 
 ### Steam ワークショップ
 
-Steam ワークショップへの対応は近日予定です。
+Steam ワークショップでサブスクライブして、ダウンロードの完了を待ちます。
 
-![Steam ワークショップ — 近日対応予定](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)
+[![Steam ワークショップでサブスクライブ](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
+
+1. ゲームを起動し、MOD 設定で **BetterTrans** を有効にします。
+2. 言語設定で **日本語** を選択し直し、テキストを再読み込みします。
 
 ### 手動インストール
 

@@ -19,9 +19,12 @@ The release package contains all maintained languages in one mod.
 
 ### Steam Workshop
 
-Steam Workshop support is coming soon.
+Subscribe on Steam Workshop and wait for the download to finish:
 
-![Steam Workshop — coming soon](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)
+[![Subscribe on Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852382163)
+
+1. Start the game and enable **BetterTrans** in the mod settings.
+2. In the language settings, select or reselect your preferred language to reload the text.
 
 ### Manual Installation
 
@@ -36,7 +39,7 @@ Follow these steps to install the MOD:
 3. Copy the extracted `mods` folder into the game folder, alongside `ZERO Sievert.exe`.
    If a `mods` folder already exists, merge the folders.
 4. Start the game and enable **BetterTrans** in the mod settings.
-5. In the language settings, select or reselect **中文（简体）**, **中文（繁体）**,
+5. In the language settings, select or reselect **中文（简体）**, **中文（繁體）**,
    **日本語** or **한국어**.
 
 ## Contributing
