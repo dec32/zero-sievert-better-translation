@@ -1,31 +1,43 @@
-"""Build and publish a versioned Better Trans release."""
-import re
+"""Build and publish the rolling nightly Better Trans release."""
 import subprocess
 
 import build
-from localization import read_json
 
 
-VERSION = re.compile(r"v[0-9]+(?:\.[0-9]+)+")
+NIGHTLY = "nightly"
 
 
-def release(project, version):
-    if not VERSION.fullmatch(version):
-        raise ValueError("Release version must look like v<steam-build>.<translation-revision>, for example v26925037.1")
-    expected_build = read_json(project.root / "upstream.lock").get("steam_build_id")
-    if expected_build is None or not version.startswith(f"v{expected_build}."):
-        raise ValueError(f"Release version must use the locked Steam build {expected_build}: v{expected_build}.<translation-revision>")
-    result = build.build(project, version=version)
-    archive = result["archive"]
+def remove_existing_nightly(project):
+    """Remove the local and remote objects used by the rolling nightly release."""
+    subprocess.run(
+        ["gh", "release", "delete", NIGHTLY, "--yes"],
+        cwd=project.root,
+        check=False,
+    )
+    subprocess.run(
+        ["git", "tag", "-d", NIGHTLY],
+        cwd=project.root,
+        check=False,
+    )
+    subprocess.run(
+        ["git", "push", "--delete", "origin", NIGHTLY],
+        cwd=project.root,
+        check=False,
+    )
+
+
+def release(project):
+    result = build.build(project, version=NIGHTLY)
+    remove_existing_nightly(project)
     subprocess.run(
         [
-            "gh", "release", "create", version, str(archive),
-            "--title", f"Better Trans {version}",
-            "--generate-notes",
+            "gh", "release", "create", NIGHTLY, str(result["archive"]),
+            "--title", "Nightly Build",
+            "--notes", "Nightly build from the current repository state.",
         ],
         cwd=project.root,
         check=True,
     )
-    print(f"GitHub release: {version}")
+    print(f"GitHub release: {NIGHTLY}")
     print(f"Workshop package: {result['packages'][0]['target']}")
     return result

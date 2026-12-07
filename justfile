@@ -15,9 +15,9 @@ sync build_id="":
 build:
     {{python}} script/cli.py build
 
-# Build the release tree and ZIP, then create the matching GitHub release.
-release version:
-    {{python}} script/cli.py release "{{version}}"
+# Build the current tree and replace the rolling nightly GitHub release.
+release:
+    {{python}} script/cli.py release
 
 # Rebuild and install the combined Better Trans mod.
 install:

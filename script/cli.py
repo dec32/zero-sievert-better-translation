@@ -61,8 +61,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("build", "install", "status", "check"):
         commands.add_parser(name)
-    release_parser = commands.add_parser("release", help="Build and publish a versioned GitHub release")
-    release_parser.add_argument("version")
+    release_parser = commands.add_parser("release", help="Build and publish the rolling nightly GitHub release")
     sync_parser = commands.add_parser("sync", help="Import official data without downgrading the locked Steam build")
     sync_parser.add_argument("--build-id", help="Verified Steam Build ID for standalone depot imports")
     next_parser = commands.add_parser("next", help="Export missing translations with English source")
@@ -125,7 +124,7 @@ def main():
                     print(f"Installed: {target}")
                 print("Enable Better Trans, then reselect the official language in the game's language settings to reload its text.")
         elif args.command == "release":
-            result = release.release(project, args.version)
+            result = release.release(project)
             for data in result["translations"]:
                 print_report(replace(project, locale=data["locale"]), data)
             print(f"Release: {result['target']}")
