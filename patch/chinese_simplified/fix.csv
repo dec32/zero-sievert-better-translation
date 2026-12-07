@@ -12,6 +12,45 @@ weapon.mod.tr_15_b_mag_magazine_gen_t3_green,TR-15 B 绿色弹匣 GEN T3
 weapon.mod.grusa_30_round_magazine,Grusa 30发弹匣
 weapon.mod.fanaz_attachment_rail,Fanaz 配件导轨
 weapon.mod.snake_sight,Snake 瞄准镜
+ammo.type.12_7x55mm_bp_round,12.7x55mm穿甲弹
+ammo.type.12_7x55mm_hp_round,12.7x55mm空尖弹
+ammo.type.12_7x55mm_ps_round,12.7x55mm钢芯弹
+ammo.type.12x70mm_buckshot,12/70鹿弹
+ammo.type.12x70mm_slug,12/70独头弹
+ammo.type.12x70mm_ap_slug,12/70穿甲独头弹
+ammo.type.357_magnum,.357马格南弹
+ammo.type.45_acp,.45 ACP
+ammo.type.45_acp_ap,.45 ACP穿甲弹
+ammo.type.45_acp_subsonic,.45 ACP亚音速弹
+ammo.type.5_45x39mm_ps,5.45x39mm钢芯弹
+ammo.type.5_45x39mm_bt,5.45x39mm曳光弹
+ammo.type.5_45x39mm_hp,5.45x39mm空尖弹
+ammo.type.5_45x39mm_subsonic,5.45x39mm亚音速弹
+ammo.type.5_56x45mm_m855,5.56x45mm M855弹
+ammo.type.5_56x45mm_hp,5.56x45mm空尖弹
+ammo.type.5_56x45mm_m995,5.56x45mm M995穿甲弹
+ammo.type.5_56x45mm_subsonic,5.56x45mm亚音速弹
+ammo.type.5_7x28mm_r37,5.7x28mm R37弹
+ammo.type.5_7x28mm_ss190,5.7x28mm SS190穿甲弹
+ammo.type.5_7x28mm_subsonic,5.7x28mm亚音速弹
+ammo.type.7_62x25mm_fmj,7.62x25mm全金属被甲弹
+ammo.type.7_62x25mm_pst,7.62x25mm钢芯弹
+ammo.type.7_62x39mm_ps,7.62x39mm钢芯弹
+ammo.type.7_62x39mm_bp,7.62x39mm穿甲弹
+ammo.type.7_62x39mm_hp,7.62x39mm空尖弹
+ammo.type.7_62x39mm_subsonic,7.62x39mm亚音速弹
+ammo.type.7_62x51mm_m80,7.62x51mm M80弹
+ammo.type.7_62x51mm_fmj,7.62x51mm全金属被甲弹
+ammo.type.7_62x51mm_m61,7.62x51mm M61穿甲弹
+ammo.type.7_62x54r_mm_ps,7.62x54Rmm钢芯弹
+ammo.type.7_62x54rmm_snb,7.62x54Rmm SNB穿甲弹
+ammo.type.9x18mm_ps,9x18mm钢芯弹
+ammo.type.9x18mm_pbm,9x18mm PBM穿甲弹
+ammo.type.9x19mm_pso,9x19mm PSO运动弹
+ammo.type.9x19mm_ap,9x19mm穿甲弹
+ammo.type.9x19mm_subsonic,9x19mm亚音速弹
+ammo.type.9x39mm_sp_5,9x39mm SP-5亚音速弹
+ammo.type.9x39mm_bp,9x39mm穿甲弹
 item.book.read_this_to_gain_1_point_in_cardio,阅读可使健身运动技能提高1点
 item.book.read_this_book_to_learn_new_barter_and,阅读可解锁新的交易和制作选项
 item.book.respec_book_gunsmith,枪械工艺专精重置
@@ -244,13 +283,59 @@ tutorial.trade_with_viktor,与维克托交易
 base.module.desc.craft_the_corresponding_kit_to_built,制作对应的建造套件以建造模块
 settings.sound.opening_sound_of_the_pda,个人终端开启音效
 settings.sound.general_pda_sounds,个人终端通用音效
+ammo.name.12x70mm_ap_buckshot,12/70穿甲鹿弹
 skill.hunter.desc.grenade_range_flashbang_immunity,手雷爆炸范围增加30%，免疫闪光弹效果，且不会受到自身手雷的伤害。
 quest.desc.you_can_upgrade_your_base_by,你可以通过安装新模块来升级基地。\n打开个人终端，进入基地建设页面，点击空栏位，\n选择模块并点击“安装”，\n然后在工作台制作对应的建造套件，\n右键点击库存中的套件并使用，将模块放入基地。
+item.name.7_62x25mm_chemical,7.62x25mm化学弹
+item.name.5_45x39mm_bp,5.45x39mm穿甲弹
+item.name.5_45x39mm_horizon,5.45x39mm地平线弹
 quest.desc.coffee_located_in_zakov_inside,咖啡粉：位于扎科夫，Roundbucks商店内。
 quest.desc.pasta_located_in_zakov_inside_the,干意面：位于扎科夫，市场内的货架附近。
 quest.desc.cctv_camera_located_in_zakov_in_the,监控摄像头：位于扎科夫，金融办公楼的休息区。
 quest.desc.usb_data_located_in_zakov_in_the,U盘：位于扎科夫，金融办公楼的蓝色办公室内。
 quest.desc.briefcase_located_in_zakov_in_the.financial_offices_largest,公文包：位于扎科夫，金融办公楼最大的办公室内。
+item.name.container_12x70mm_buckshot,容器：12/70鹿弹
+item.name.container_12x70mm_ap_buckshot,容器：12/70穿甲鹿弹
+item.name.container_12x70mm_slug,容器：12/70独头弹
+item.name.container_12x70mm_ap_slug,容器：12/70穿甲独头弹
+item.name.container_12_7x55mm_bp_round,容器：12.7x55mm穿甲弹
+item.name.container_12_7x55mm_hp_round,容器：12.7x55mm空尖弹
+item.name.container_12_7x55mm_ps_round,容器：12.7x55mm钢芯弹
+item.name.container_45_acp,容器：.45 ACP
+item.name.container_45_acp_ap,容器：.45 ACP穿甲弹
+item.name.container_45_acp_subsonic,容器：.45 ACP亚音速弹
+item.name.container_5_45x39mm_ps,容器：5.45x39mm钢芯弹
+item.name.container_5_45x39mm_bt,容器：5.45x39mm曳光弹
+item.name.container_5_45x39mm_bp,容器：5.45x39mm穿甲弹
+item.name.container_5_45x39mm_horizon,容器：5.45x39mm地平线弹
+item.name.container_5_45x39mm_hp,容器：5.45x39mm空尖弹
+item.name.container_5_45x39mm_subsonic,容器：5.45x39mm亚音速弹
+item.name.container_5_56x45mm_m855,容器：5.56x45mm M855弹
+item.name.container_5_56x45mm_hp,容器：5.56x45mm空尖弹
+item.name.container_5_56x45mm_m995,容器：5.56x45mm M995穿甲弹
+item.name.container_5_56x45mm_subsonic,容器：5.56x45mm亚音速弹
+item.name.container_5_7x28mm_r37,容器：5.7x28mm R37弹
+item.name.container_5_7x28mm_ss190,容器：5.7x28mm SS190穿甲弹
+item.name.container_5_7x28mm_subsonic,容器：5.7x28mm亚音速弹
+item.name.container_7_62x25mm_fmj,容器：7.62x25mm全金属被甲弹
+item.name.container_7_62x25mm_pst,容器：7.62x25mm钢芯弹
+item.name.container_7_62x25mm_chemical,容器：7.62x25mm化学弹
+item.name.container_7_62x39mm_ps,容器：7.62x39mm钢芯弹
+item.name.container_7_62x39mm_bp,容器：7.62x39mm穿甲弹
+item.name.container_7_62x39mm_hp,容器：7.62x39mm空尖弹
+item.name.container_7_62x39mm_subsonic,容器：7.62x39mm亚音速弹
+item.name.container_7_62x51mm_m80,容器：7.62x51mm M80弹
+item.name.container_7_62x51mm_fmj,容器：7.62x51mm全金属被甲弹
+item.name.container_7_62x51mm_m61,容器：7.62x51mm M61穿甲弹
+item.name.container_7_62x54r_mm_ps,容器：7.62x54Rmm钢芯弹
+item.name.container_7_62x54rmm_snb,容器：7.62x54Rmm SNB穿甲弹
+item.name.container_9x18mm_ps,容器：9x18mm钢芯弹
+item.name.container_9x18mm_pbm,容器：9x18mm PBM穿甲弹
+item.name.container_9x19mm_pso,容器：9x19mm PSO运动弹
+item.name.container_9x19mm_ap,容器：9x19mm穿甲弹
+item.name.container_9x19mm_subsonic,容器：9x19mm亚音速弹
+item.name.container_9x39mm_sp_5,容器：9x39mm SP-5亚音速弹
+item.name.container_9x39mm_bp,容器：9x39mm穿甲弹
 item.name.container_scrap_ammo,容器：弹药废料
 item.name.container_scrap_armor,容器：护甲废料
 item.name.container_scrap_food,容器：食物废料
@@ -275,4 +360,6 @@ trade.barter.pasta_zakov,干意面[扎科夫]
 ui.death_survival_time,存活时长
 tutorial.clear_weapon_jam,武器卡壳了，快排除故障！
 settings.gameplay.auto_switch_ammo_description,当前弹药不可用时，若物品栏中某种兼容弹药的数量多于当前弹药在武器和物品栏中的总数，则自动装填储备最充足的兼容弹药。
+ammo.type.5_56x45mm_m856a1,5.56x45mm M856A1曳光弹
+item.name.container_5_56x45mm_m856a1,容器：5.56x45mm M856A1曳光弹
 quest.desc.well_done_hunter_machinery_offline,干得好，猎人。\n机器一停，观察者总部的入口应该就开了。\n以前深红公司掌控这地方时，大楼底下建了条直通核电站的旧铁路。\n估计这就是观察者死守在那里的原因。\n你进去顺着铁路一直走到核电站，确认轨道没问题就撤退。\n祝你好运。
