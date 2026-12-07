@@ -88,7 +88,7 @@ def publish(replacements, stage):
     shutil.rmtree(stage)
 
 
-def build(project, version="v0.1.0"):
+def build(project):
     official_languages = load_languages(project.root / "vanilla/languages.json", project.root / "vanilla/languages")
     locales = sorted(folder.name for folder in (project.root / "patch").iterdir()
                      if folder.is_dir() and ((folder / "fix.csv").exists() or (folder / "fill.csv").exists()))
@@ -132,7 +132,7 @@ def build(project, version="v0.1.0"):
             '| 修正並補全簡體中文、繁體中文、日語和韓語翻譯。 '
             '| 簡体字中国語・繁体字中国語・日本語・韓国語の誤訳を修正し、未翻訳のテキストを補完します。 '
             '| 중국어 간체·번체, 일본어, 한국어의 오역을 수정하고 누락된 번역을 보완합니다.\n'
-            'version=' + version + '\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
+            'version=nightly\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
         (output / "icon.png").write_bytes(icon())
         staged_archive = stage / archive.name
         with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as package:

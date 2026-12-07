@@ -27,7 +27,7 @@ def remove_existing_nightly(project):
 
 
 def release(project):
-    result = build.build(project, version=NIGHTLY)
+    result = build.build(project)
     remove_existing_nightly(project)
     subprocess.run(
         [

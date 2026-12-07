@@ -163,6 +163,13 @@ Thus the reference resolves to the game's English font even if the mod folder is
 Build does not require a local font copy; the installed game supplies it at runtime.
 Each language's original sizes, offsets, and line heights are retained.
 
+All build, install, and release artifacts use `version=nightly` in `meta.ini`.
+The multilingual description remains on one physical line: this game's INI reader
+preserves literal `\n` rather than decoding it, and truncates quoted and unquoted
+values at physical line breaks. Unicode line separators survive reading but do not
+create line breaks in the game's text renderer. Metadata must remain readable by
+the game; multiline release notes are maintained separately on GitHub.
+
 Each maintained language registers its language ID and `display_name`, replacing an
 existing language record or adding `中文（繁体）` when absent upstream. LanguageCreate checks only the
 mod language registry for duplicates before writing to the shared language table, so
