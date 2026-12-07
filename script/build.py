@@ -126,7 +126,8 @@ def build(project, version="v0.1.0"):
             languages.append({"name": language_name, "locale": locale})
         (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
         (output / "meta.ini").write_text(
-            '[mod]\nname=Better Trans\ndescription=Translation corrections and missing translations\n'
+            '[mod]\nname=Better Trans|更好的翻譯|||\n'
+            'description=Better translation for 中文(简体), 中文(繁體), 日本語 and (韓語)\n'
             'version=' + version + '\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
         (output / "icon.png").write_bytes(icon())
         staged_archive = stage / archive.name
