@@ -88,7 +88,7 @@ def publish(replacements, stage):
     shutil.rmtree(stage)
 
 
-def build(project):
+def build(project, version="v0.1.0"):
     official_languages = read_json(project.root / "vanilla/languages.json")["data"]["languages"]
     locales = sorted(folder.name for folder in (project.root / "patch").iterdir()
                      if folder.is_dir() and ((folder / "fix.csv").exists() or (folder / "fill.csv").exists()))
@@ -127,7 +127,7 @@ def build(project):
         (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
         (output / "meta.ini").write_text(
             '[mod]\nname=Better Trans\ndescription=Translation corrections and missing translations\n'
-            'version=v0.1.0\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
+            'version=' + version + '\nauthor=dec32\ntags=language,translation\n[leave blank]\n', encoding="utf-8")
         (output / "icon.png").write_bytes(icon())
         shutil.copyfile(project.root / "INSTALL.md", release / "INSTALL.md")
         staged_archive = stage / archive.name

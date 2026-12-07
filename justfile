@@ -15,6 +15,10 @@ sync build_id="":
 build:
     {{python}} script/cli.py build
 
+# Build the release tree and ZIP, then create the matching GitHub release.
+release version:
+    {{python}} script/cli.py release "{{version}}"
+
 # Rebuild and install the combined Better Trans mod.
 install:
     {{python}} script/cli.py install
