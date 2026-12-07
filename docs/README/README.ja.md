@@ -4,28 +4,38 @@
   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
 </p>
 
+[English](../../README.md) ·
+[日本語](README.ja.md) ·
+[한국어](README.ko.md) ·
+[简体中文](README.zh-CN.md) ·
+[繁體中文](README.zh-TW.md)
+
 ZERO Sievert の公式翻訳を改善するコミュニティ製 MOD です。
 
 ゲーム内で不足しているテキストを補完し、誤訳や不自然な表現を修正します。
 
 ## インストール
 
-[nightly リリース](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)から
-`better-trans.zip` をダウンロードしてください。
-1 つのパッケージに簡体字中国語、繁体字中国語、日本語、韓国語が含まれています。
-リリースパッケージのインストールに Python や just は必要ありません。
+### Steam ワークショップ
+
+Steam ワークショップへの対応は近日予定です。
+
+![Steam ワークショップ — 近日対応予定](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)
+
+### 手動インストール
+
+GitHub Releases から `better-trans.zip` をダウンロードしてください。
+
+[![GitHub からダウンロード](https://img.shields.io/badge/GitHub-Download-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
+
+次の手順で MOD をインストールしてください。
 
 1. ZERO Sievert を終了し、`better-trans.zip` を展開します。
 2. ゲームのインストールフォルダーを開きます。Steam では **管理 → ローカルファイルを閲覧** から開けます。
 3. 展開した `mods` フォルダーを、`ZERO Sievert.exe` と同じフォルダーにコピーします。
    `mods` フォルダーが既にある場合は、フォルダーの内容を統合してください。
-4. ゲームを起動し、MOD 設定で名前が **Better Trans** で始まる MOD を有効にします。
-5. 言語設定で **中文（简体）**、**中文（繁体）**、**日本語**、**한국어** のいずれかを
-   選択するか、もう一度選択してテキストを再読み込みします。
-
-更新する場合はゲームを終了し、新しいパッケージの `mods/BetterTrans/` で古いフォルダーを置き換えてください。
-MOD の有効化、無効化、更新後は、言語をもう一度選択してください。
-アンインストールする場合は、先に英語などの公式言語に切り替え、ゲームを終了してから `mods/BetterTrans/` を削除してください。
+4. ゲームを起動し、MOD 設定で **BetterTrans** を有効にします。
+5. 言語設定で **日本語** を選択するか、もう一度選択します。
 
 ## 翻訳への参加
 

@@ -4,26 +4,38 @@
   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
 </p>
 
-Better Translation 为游戏 ZERO Sievert 的翻译改善 MOD。
+[English](../../README.md) ·
+[日本語](README.ja.md) ·
+[한국어](README.ko.md) ·
+[简体中文](README.zh-CN.md) ·
+[繁體中文](README.zh-TW.md)
+
+BetterTrans 为游戏 ZERO Sievert 的翻译改善 MOD。
 
 此 MOD 补全了游戏内缺漏的翻译，改正了若干错误与生硬之处。
 
 ## 安装
 
-从 [nightly 发布页](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
-下载 `better-trans.zip`。一个安装包包含简体中文、繁体中文、日语和韩语，安装发布包无需 Python 或 just。
+### Steam 创意工坊
+
+即将支持 Steam 创意工坊。
+
+![Steam 创意工坊 — 即将推出](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)
+
+### 手动安装
+
+从 GitHub Releases 下载 `better-trans.zip`：
+
+[![从 GitHub 下载](https://img.shields.io/badge/GitHub-Download-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
+
+按以下步骤安装模组：
 
 1. 关闭 ZERO Sievert，解压 `better-trans.zip`。
 2. 打开游戏安装目录。在 Steam 中可通过 **管理 → 浏览本地文件** 找到。
 3. 将解压后的 `mods` 文件夹复制到游戏目录，与 `ZERO Sievert.exe` 放在同一层。
    如果已有 `mods` 文件夹，合并文件夹内容即可。
-4. 启动游戏，在模组设置中启用名称以 **Better Trans** 开头的模组。
-5. 在语言设置中选择或重新选择 **中文（简体）**、**中文（繁体）**、
-   **日本語** 或 **한국어**，重新加载文本。
-
-更新时，关闭游戏，用新安装包中的 `mods/BetterTrans/` 替换旧文件夹。
-启用、停用或更新模组后，请重新选择语言。
-卸载时，先切换到英语等官方语言，再关闭游戏并删除 `mods/BetterTrans/`。
+4. 启动游戏，在模组设置中启用名称为 **BetterTrans** 的模组。
+5. 在语言设置中选择或重新选择 **中文（简体）**。
 
 ## 参与翻译
  

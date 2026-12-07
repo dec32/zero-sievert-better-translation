@@ -12,28 +12,32 @@
 
 Community translation mods for ZERO Sievert.
 
-Better Trans fills missing translations and improves existing translations.
+BetterTrans fills missing translations and improves existing translations.
 The release package contains all maintained languages in one mod.
 
-## Install
+## Installation
 
-Download `better-trans.zip` from the
-[nightly release](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly).
-One package includes Simplified Chinese, Traditional Chinese, Japanese and Korean.
-Python and just are not needed to install the release package.
+### Steam Workshop
+
+Steam Workshop support is coming soon.
+
+![Steam Workshop — coming soon](https://img.shields.io/badge/Steam-Workshop-1B2838?style=for-the-badge&logo=steam&logoColor=white)
+
+### Manual Installation
+
+Download `better-trans.zip` from GitHub Releases:
+
+[![Download from GitHub](https://img.shields.io/badge/GitHub-Download-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
+
+Follow these steps to install the MOD:
 
 1. Close ZERO Sievert and extract `better-trans.zip`.
 2. Open the game installation folder. In Steam, use **Manage → Browse local files**.
 3. Copy the extracted `mods` folder into the game folder, alongside `ZERO Sievert.exe`.
    If a `mods` folder already exists, merge the folders.
-4. Start the game and enable the mod whose name begins with **Better Trans** in the mod settings.
+4. Start the game and enable **BetterTrans** in the mod settings.
 5. In the language settings, select or reselect **中文（简体）**, **中文（繁体）**,
-   **日本語** or **한국어** to reload the text.
-
-To update, close the game and replace `mods/BetterTrans/` with the folder from the
-new package. Reselect your language after enabling, disabling or updating the mod.
-To uninstall, switch to an official language such as English, close the game,
-and delete `mods/BetterTrans/`.
+   **日本語** or **한국어**.
 
 ## Contributing
 
