@@ -4,11 +4,11 @@
   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
 </p>
 
-[English](../../README.md) ·
-[日本語](README.ja.md) ·
-[한국어](README.ko.md) ·
-[简体中文](README.zh-CN.md) ·
-[繁體中文](README.zh-TW.md)
+[English](../../README.md) | 
+[日本語](README.ja.md) | 
+[한국어](README.ko.md) | 
+[简体中文](README.zh-CN.md) | 
+繁體中文
 
 BetterTrans 是改善 ZERO Sievert 官方翻譯的社群製作模組。
 

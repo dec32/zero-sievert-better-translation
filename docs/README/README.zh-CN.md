@@ -4,10 +4,10 @@
   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
 </p>
 
-[English](../../README.md) ·
-[日本語](README.ja.md) ·
-[한국어](README.ko.md) ·
-[简体中文](README.zh-CN.md) ·
+[English](../../README.md) | 
+[日本語](README.ja.md) | 
+[한국어](README.ko.md) | 
+简体中文 | 
 [繁體中文](README.zh-TW.md)
 
 BetterTrans 为游戏 ZERO Sievert 的翻译改善 MOD。
