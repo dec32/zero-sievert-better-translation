@@ -3,6 +3,7 @@ from dataclasses import replace
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import struct
 import tempfile
@@ -38,6 +39,21 @@ def format_script(language_id, language_name, locale, official):
         f"LanguageSetFontSizes({lid}, {json.dumps(official['font_sizes'])})\n"
         f"LanguageSetFontOffsets({lid}, [\n{offsets}\n])\n"
     )
+
+
+# Han, Kana, and Hangul letters; punctuation is intentionally excluded.
+_CJK = r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\U00020000-\U000323af]"
+_WESTERN_WORD = r"[A-Za-z0-9]"
+
+
+def format_chinese_text(text):
+    """Add half-width spaces at CJK/Western word boundaries in generated output."""
+    text = re.sub(f"({_CJK})(?={_WESTERN_WORD})", r"\1 ", text)
+    return re.sub(f"(?<={_WESTERN_WORD})({_CJK})", r" \1", text)
+
+
+def format_chinese_rows(rows):
+    return [{**row, "Text": format_chinese_text(row["Text"])} for row in rows]
 
 
 def publish(replacements, stage):
@@ -100,10 +116,11 @@ def build(project):
         for data in translations:
             locale = data["locale"]
             official = official_languages[locale]
-            if data["final"] == data["official"]:
+            final_rows = format_chinese_rows(data["final"]) if locale == "chinese_simplified" else data["final"]
+            if final_rows == data["official"]:
                 shutil.copyfile(project.root / "vanilla/languages" / locale / f"{locale}.csv", output / f"{locale}.csv")
             else:
-                write_csv(output / f"{locale}.csv", GAME_FIELDS, data["final"])
+                write_csv(output / f"{locale}.csv", GAME_FIELDS, final_rows)
             language_name = official["display_name"]
             scripts.append(format_script(locale, language_name, locale, official))
             languages.append({"name": language_name, "locale": locale})
