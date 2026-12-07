@@ -10,11 +10,20 @@ Better Translation 为游戏 ZERO Sievert 的翻译改善 MOD。
 
 ## 安装
 
-[!TODO]
+从 [nightly 发布页](https://github.com/dec32/zero-sievert-better-translation/releases/tag/nightly)
+下载 `better-trans.zip`。一个安装包包含简体中文、繁体中文、日语和韩语，安装发布包无需 Python 或 just。
 
-解压 `better-trans.zip`，将 `mods` 目录移动入游戏目录即完成安装。
+1. 关闭 ZERO Sievert，解压 `better-trans.zip`。
+2. 打开游戏安装目录。在 Steam 中可通过 **管理 → 浏览本地文件** 找到。
+3. 将解压后的 `mods` 文件夹复制到游戏目录，与 `ZERO Sievert.exe` 放在同一层。
+   如果已有 `mods` 文件夹，合并文件夹内容即可。
+4. 启动游戏，在模组设置中启用名称以 **Better Trans** 开头的模组。
+5. 在语言设置中选择或重新选择 **中文（简体）**、**中文（繁体）**、
+   **日本語** 或 **한국어**，重新加载文本。
 
-若游戏已有 `mods` 目录，合并内容即可，通常不会有冲突的文件。
+更新时，关闭游戏，用新安装包中的 `mods/BetterTrans/` 替换旧文件夹。
+启用、停用或更新模组后，请重新选择语言。
+卸载时，先切换到英语等官方语言，再关闭游戏并删除 `mods/BetterTrans/`。
 
 ## 参与翻译
  
