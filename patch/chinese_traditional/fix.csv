@@ -2,3 +2,9 @@
 npc.networker,中間人
 npc.the_networker,中間人
 tips.loading.speak_to_the_networker_in_the_bunker,每天去找掩體內的中間人可獲得額外任務與獎勵
+skill.desc.greatly_increase_ergonomic_while,"瞄準時大幅提升手感。瞄準時大幅提升傷害"
+skill.value.desc.100_10_ergonomic_while_aiming_per,"瞄準時手感每級+100%，每級額外+10%。瞄準時傷害每級+50%，每級額外+8%"
+inventory.info.accuracy,精度
+inventory.info.recoil,後座
+inventory.info.ergonomics,手感
+skill.gun.desc.after_hitting_an_enemy_while_scoped,使用瞄準鏡命中敵人後，準星拖動的手感在2秒內加倍。

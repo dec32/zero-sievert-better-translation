@@ -2,3 +2,9 @@
 npc.networker,fixed,82ab958f8b12,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
 npc.the_networker,fixed,473b493793b2,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
 tips.loading.speak_to_the_networker_in_the_bunker,fixed,beaeedc03985,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
+skill.desc.greatly_increase_ergonomic_while,fixed,33225eff0c5a,將 Ergonomics 統一譯為二字屬性名「手感」，並保留瞄準時的手感與傷害效果。
+skill.value.desc.100_10_ergonomic_while_aiming_per,fixed,bbf328752057,將 Ergonomics 統一譯為「手感」，並保留原文的每級加成數值。
+inventory.info.accuracy,fixed,0ceac152c98b,依簡體中文的二字屬性設計，將「準確度」簡化為「精度」。
+inventory.info.recoil,fixed,9581e6ee973d,依簡體中文的二字屬性設計，將「後座力」簡化為「後座」。
+inventory.info.ergonomics,fixed,85a3edd54adc,將 Ergonomics 統一譯為二字屬性名「手感」，避免使用生硬的「人體工學」。
+skill.gun.desc.after_hitting_an_enemy_while_scoped,fixed,c116a9f2596b,將 Ergonomics 統一譯為「手感」，並保留開鏡命中後2秒內提高100%的效果。
