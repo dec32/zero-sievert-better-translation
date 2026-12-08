@@ -21,7 +21,7 @@ install:
 release target="github":
     {{python}} script/cli.py release "{{target}}"
 
-# Synchronize all Steam page titles, descriptions and tags from the YAML source.
+# Synchronize all Steam page titles, descriptions and tags from the TOML source.
 push-meta:
     {{python}} script/cli.py push-meta
 

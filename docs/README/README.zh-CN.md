@@ -57,7 +57,7 @@ BetterTrans 为游戏 ZERO Sievert 的翻译改善 MOD。
 开始工作前请先准备：
 
 - ZERO Sievert 游戏本体
-- Python 3.9+
+- Python 3.11 以上
 - [just](https://github.com/casey/just)
 
 并在 `.env` 中填写：

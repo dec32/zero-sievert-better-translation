@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import tempfile
 import time
+import tomllib
 
 APP_ID = 1782120
 LANGUAGES = ("english", "schinese", "tchinese", "japanese", "koreana")
@@ -55,14 +56,6 @@ def validate_text(data, label):
     return {key: value.replace("\r\n", "\n") for key, value in data.items()}
 
 
-def yaml_module():
-    try:
-        import yaml
-    except ImportError as error:
-        raise ValueError("Install the Steam metadata dependency: python -m pip install -r requirements.txt") from error
-    return yaml
-
-
 def validate_tags(tags):
     if not isinstance(tags, list):
         raise ValueError("tags must be a list of strings; use [] to remove all tags")
@@ -78,26 +71,11 @@ def validate_tags(tags):
 
 
 def load_config(root):
-    yaml = yaml_module()
-    path = root / "metadata/steam.yaml"
-
-    class Loader(yaml.SafeLoader):
-        pass
-
-    def mapping(loader, node):
-        data = {}
-        for key_node, value_node in node.value:
-            key = loader.construct_object(key_node, deep=True)
-            if not isinstance(key, str) or key in data:
-                raise ValueError(f"{path}: mapping keys must be unique strings: {key!r}")
-            data[key] = loader.construct_object(value_node, deep=True)
-        return data
-
-    Loader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
+    path = root / "metadata/steam.toml"
     try:
-        data = yaml.load(path.read_text(encoding="utf-8-sig"), Loader=Loader)
-    except yaml.YAMLError as error:
-        raise ValueError(f"{path}: invalid YAML: {error}") from error
+        data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
+    except tomllib.TOMLDecodeError as error:
+        raise ValueError(f"{path}: invalid TOML: {error}") from error
     if not isinstance(data, dict) or set(data) != {"app_id", "workshop_id", "tags", "languages"}:
         raise ValueError(f"{path}: expected app_id, workshop_id, tags, and languages")
     if type(data["app_id"]) is not int or data["app_id"] != APP_ID:
@@ -112,32 +90,6 @@ def load_config(root):
     data["languages"] = {key: validate_text(value, key) for key, value in data["languages"].items()}
     return data
 
-
-def write_config(root, config):
-    yaml = yaml_module()
-
-    class Dumper(yaml.SafeDumper):
-        def increase_indent(self, flow=False, indentless=False):
-            return super().increase_indent(flow, False)
-
-        def choose_scalar_style(self):
-            # Literal blocks preserve trailing spaces in text pulled from Steam.
-            if self.event.style == "|":
-                return "|"
-            return super().choose_scalar_style()
-
-    def string(dumper, value):
-        return dumper.represent_scalar("tag:yaml.org,2002:str", value, style="|" if "\n" in value else None)
-
-    class Description(str):
-        pass
-
-    Dumper.add_representer(str, string)
-    Dumper.add_representer(Description, lambda dumper, value: dumper.represent_scalar("tag:yaml.org,2002:str", value, style="|"))
-    serialized = {**config, "languages": {key: {**value, "description": Description(value["description"])}
-                                          for key, value in config["languages"].items()}}
-    text = yaml.dump(serialized, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=1000)
-    atomic_write(root / "metadata/steam.yaml", text)
 
 
 class SteamClient:
@@ -327,12 +279,12 @@ def write_json(path, data):
 
 
 def sync(project, action="check", client_factory=SteamClient):
-    if action not in ("check", "pull", "push"):
+    if action not in ("check", "push"):
         raise ValueError(f"Unknown metadata action: {action}")
     config = load_config(project.root)
-    languages = LANGUAGES if action == "pull" else tuple(config["languages"])
+    languages = tuple(config["languages"])
     item = int(config["workshop_id"])
-    local = {value: config["languages"][value] for value in languages} if action != "pull" else {}
+    local = config["languages"]
     with client_factory(project) as client:
         remote = {value: client.query(item, value) for value in (languages or ("english",))}
         snapshot = {value: remote[value]["text"] for value in languages}
@@ -353,16 +305,6 @@ def sync(project, action="check", client_factory=SteamClient):
                     print("\n".join(difflib.unified_diff(before, after, fromfile="Steam/" + value, tofile="local/" + value, lineterm="")))
             return {"changed": changed, "tags_changed": tags_changed, "report": report}
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-        if action == "pull":
-            write_json(project.root / f"work/steam-metadata/before-pull-{stamp}.json", config)
-            for value in languages:
-                config["languages"][value] = snapshot[value]
-            config["tags"] = remote_tags
-            write_config(project.root, config)
-            for value in languages:
-                print(f"Pulled {value}")
-            print("Pulled tags")
-            return {"changed": list(languages), "tags_changed": tags_changed, "report": report}
         if any(data["owner"] != client.owner for data in remote.values()):
             raise ValueError("The logged-in Steam account does not own this Workshop item")
         write_json(project.root / f"work/steam-metadata/before-push-{stamp}.json", {"workshop_id": str(item), "tags": remote_tags, "languages": snapshot})

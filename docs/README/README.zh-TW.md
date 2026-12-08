@@ -59,7 +59,7 @@ BetterTrans 是改善 ZERO Sievert 官方翻譯的社群製作模組。
 開始工作前，請先準備：
 
 - ZERO Sievert 遊戲本體
-- Python 3.9 以上
+- Python 3.11 以上
 - [just](https://github.com/casey/just)
 
 在 `.env` 中設定以下環境變數：

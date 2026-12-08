@@ -1,4 +1,4 @@
-"""Local translation commands. Steam publishing additionally requires PyYAML."""
+"""Local translation commands. Steam publishing uses Python's standard library."""
 from dataclasses import replace
 import argparse
 import os
@@ -66,7 +66,7 @@ def main():
         commands.add_parser(name)
     release_parser = commands.add_parser("release", help="Build and publish to GitHub or Steam Workshop")
     release_parser.add_argument("target", nargs="?", choices=("github", "steam"), default="github")
-    commands.add_parser("push-meta", help="Synchronize all Steam page titles, descriptions and tags from metadata/steam.yaml")
+    commands.add_parser("push-meta", help="Synchronize all Steam page titles, descriptions and tags from metadata/steam.toml")
     sync_parser = commands.add_parser("sync", help="Import official data without downgrading the locked Steam build")
     sync_parser.add_argument("--build-id", help="Verified Steam Build ID for standalone depot imports")
     next_parser = commands.add_parser("next", help="Export missing translations with English source")

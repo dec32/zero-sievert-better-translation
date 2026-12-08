@@ -60,7 +60,7 @@ LLM Agent を使った翻訳にも対応しています。
 作業を始める前に、次のものを準備してください。
 
 - ZERO Sievert 本体
-- Python 3.9 以降
+- Python 3.11 以降
 - [just](https://github.com/casey/just)
 
 `.env` に次の環境変数を設定します。

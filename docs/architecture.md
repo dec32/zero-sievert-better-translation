@@ -2,7 +2,7 @@
 
 The tools keep original game data, editable mod sources under `patch/<lang>/`, and generated
 artifacts separate. Translation and build use only the Python standard library.
-[Publishing](publishing.md) additionally uses PyYAML, declared in `requirements.txt`,
+[Publishing](publishing.md) uses Python's standard library, including `tomllib`,
 and the installed game's Steamworks SDK.
 
 ## Responsibilities
@@ -16,7 +16,7 @@ and the installed game's Steamworks SDK.
 | [`script/build.py`](build-installation.md) | Package all maintained translations in one BetterTrans Workshop mod and install it with official font settings. |
 | [`script/localization.py`](translation-data.md) | Read and validate translation inputs, merge fix/fill entries, validate text, and save reports. |
 | [`script/release.py`](publishing.md#file-releases) | Publish files to GitHub or Steamworks without changing Workshop page text. |
-| [`script/steam_metadata.py`](publishing.md#steam-page-metadata) | Validate the shared Steam YAML configuration and synchronize localized page text through Steamworks. |
+| [`script/steam_metadata.py`](publishing.md#steam-page-metadata) | Validate the shared Steam TOML configuration and synchronize localized page text through Steamworks. |
 
 Workflow and build both depend on localization; neither depends on the other.
 A `Project` value carries the repository root, target language, optional game path,

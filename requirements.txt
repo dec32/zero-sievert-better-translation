@@ -1,2 +1,0 @@
-# Required only for Steam publishing and page metadata synchronization.
-PyYAML>=6.0.2,<7
