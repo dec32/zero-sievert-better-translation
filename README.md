@@ -4,11 +4,15 @@
   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
 </p>
 
-English | 
-[日本語](docs/README/README.ja.md) | 
-[한국어](docs/README/README.ko.md) | 
-[简体中文](docs/README/README.zh-CN.md) | 
-[繁體中文](docs/README/README.zh-TW.md)
+<div align="center">
+
+  English | 
+  [日本語](docs/README/README.ja.md) | 
+  [한국어](docs/README/README.ko.md) | 
+  [简体中文](docs/README/README.zh-CN.md) | 
+  [繁體中文](docs/README/README.zh-TW.md)
+
+</div>
 
 Community translation mods for ZERO Sievert.
 

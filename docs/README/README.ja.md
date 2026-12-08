@@ -4,11 +4,15 @@
   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
 </p>
 
-[English](../../README.md) | 
-日本語 | 
-[한국어](README.ko.md) | 
-[简体中文](README.zh-CN.md) | 
-[繁體中文](README.zh-TW.md)
+<div align="center">
+
+  [English](../../README.md) | 
+  日本語 | 
+  [한국어](README.ko.md) | 
+  [简体中文](README.zh-CN.md) | 
+  [繁體中文](README.zh-TW.md)
+
+</div>
 
 ZERO Sievert の公式翻訳を改善するコミュニティ製 MOD です。
 
@@ -51,18 +55,26 @@ GitHub Releases から `better-trans.zip` をダウンロードしてくださ�
 [翻訳ワークフロー](../../.agents/skills/translate/SKILL.md)を参照してください。
 LLM Agent を使った翻訳にも対応しています。
 
-手動でツールチェーンを使う場合は、次のものが必要です。
+### 環境の準備
 
+作業を始める前に、次のものを準備してください。
+
+- ZERO Sievert 本体
 - Python 3.9 以降
 - [just](https://github.com/casey/just)
-- ZERO Sievert 本体
 
 `.env` に次の環境変数を設定します。
 
 - `TARGET_LANG`: `japanese`
 - `GAME_DIR`: ゲームのインストールフォルダー
 
-主なコマンドは次のとおりです。
+### LLM エージェントで翻訳する
+
+プロジェクトには [translate](../../.agents/skills/translate/SKILL.md) スキルが組み込まれています。LLM エージェントを使う場合は、このスキルに従って翻訳作業を進めてください。
+
+### ツールチェーンの使い方
+
+ツールチェーンの入口は `justfile` に定義されています。主なコマンドは次のとおりです。
 
 ```sh
 just sync       # ゲーム本体から公式翻訳を同期する
@@ -71,5 +83,15 @@ just install    # ビルドしてローカルのゲームにインストール�
 ```
 
 公式翻訳ファイルは `vanilla/languages/{TARGET_LANG}` に保存されます。変更しないでください。
-翻訳作業用のファイルは `patch/{TARGET_LANG}` にあります。
-既存の翻訳の修正は `fix.csv`、不足している翻訳の追加は `fill.csv` に記録します。
+
+翻訳作業用のファイルは `patch/{TARGET_LANG}` にあります。既存の翻訳の修正は `fix.csv`、不足している翻訳の追加は `fill.csv` に記録します。
+
+CSV ファイルは `Descriptor,Text` の 2 列で構成されます。`Descriptor` はテキスト項目を識別し、`Text` に対応する訳文を記入します。
+
+```csv
+Descriptor,Text
+item.consumable.cooked_pasta,パスタ
+item.consumable.pasta,乾燥パスタ
+```
+
+`just build` を実行すると、ツールは `Descriptor` に基づいて 2 つの CSV に記録された修正と追加をゲームの公式翻訳に統合し、そのままインストールできる MOD リリースパッケージを生成します。

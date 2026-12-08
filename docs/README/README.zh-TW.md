@@ -4,11 +4,15 @@
   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
 </p>
 
-[English](../../README.md) | 
-[日本語](README.ja.md) | 
-[한국어](README.ko.md) | 
-[简体中文](README.zh-CN.md) | 
-繁體中文
+<div align="center">
+
+  [English](../../README.md) | 
+  [日本語](README.ja.md) | 
+  [한국어](README.ko.md) | 
+  [简体中文](README.zh-CN.md) | 
+  繁體中文
+
+</div>
 
 BetterTrans 是改善 ZERO Sievert 官方翻譯的社群製作模組。
 
@@ -50,18 +54,26 @@ BetterTrans 是改善 ZERO Sievert 官方翻譯的社群製作模組。
 如果想直接參與翻譯，請參閱本專案提供的
 [翻譯工作流程](../../.agents/skills/translate/SKILL.md)。這套流程支援使用 LLM Agent 協助翻譯。
 
-如果要手動使用工具鏈，需要準備：
+### 環境準備
 
+開始工作前，請先準備：
+
+- ZERO Sievert 遊戲本體
 - Python 3.9 以上
 - [just](https://github.com/casey/just)
-- ZERO Sievert 遊戲本體
 
 在 `.env` 中設定以下環境變數：
 
 - `TARGET_LANG`：`chinese_traditional`
 - `GAME_DIR`：遊戲安裝資料夾
 
-常用指令如下：
+### LLM 工作流程
+
+專案內建 [translate](../../.agents/skills/translate/SKILL.md) 技能，LLM Agent 可依照這套技能完成翻譯工作。
+
+### 工具鏈使用
+
+工具鏈的入口定義在 `justfile` 中，常用指令如下：
 
 ```sh
 just sync       # 從遊戲本體同步官方翻譯
@@ -70,4 +82,15 @@ just install    # 建置套件並安裝到本機遊戲
 ```
 
 官方翻譯檔案位於 `vanilla/languages/{TARGET_LANG}`，請勿修改。
+
 翻譯工作檔案位於 `patch/{TARGET_LANG}`；修正既有翻譯記錄在 `fix.csv`，補充缺少的翻譯記錄在 `fill.csv`。
+
+CSV 檔案使用 `Descriptor,Text` 兩欄，其中 `Descriptor` 用來識別文字項目，`Text` 填寫對應的譯文：
+
+```csv
+Descriptor,Text
+item.consumable.cooked_pasta,義大利麵
+item.consumable.pasta,乾義大利麵
+```
+
+執行 `just build` 時，工具會依照 `Descriptor` 將兩份 CSV 中的修正與補充合併到遊戲官方翻譯中，產生可直接安裝的 MOD 發布套件。

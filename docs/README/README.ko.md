@@ -4,11 +4,15 @@
   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
 </p>
 
-[English](../../README.md) | 
-[日本語](README.ja.md) | 
-한국어 | 
-[简体中文](README.zh-CN.md) | 
-[繁體中文](README.zh-TW.md)
+<div align="center">
+
+  [English](../../README.md) | 
+  [日本語](README.ja.md) | 
+  한국어 | 
+  [简体中文](README.zh-CN.md) | 
+  [繁體中文](README.zh-TW.md)
+
+</div>
 
 ZERO Sievert의 공식 번역을 개선하는 커뮤니티 제작 모드입니다.
 
@@ -51,18 +55,26 @@ GitHub Releases에서 `better-trans.zip`을 다운로드하세요.
 [번역 워크플로](../../.agents/skills/translate/SKILL.md)를 참고하세요.
 LLM Agent를 사용한 번역도 지원합니다.
 
-도구 체인을 수동으로 사용하려면 다음이 필요합니다.
+### 환경 준비
 
+작업을 시작하기 전에 다음을 준비하세요.
+
+- ZERO Sievert 본편
 - Python 3.9 이상
 - [just](https://github.com/casey/just)
-- ZERO Sievert 본편
 
 `.env` 파일에 다음 환경 변수를 설정합니다.
 
 - `TARGET_LANG`: `korean`
 - `GAME_DIR`: 게임 설치 폴더
 
-주요 명령은 다음과 같습니다.
+### LLM으로 번역하기
+
+프로젝트에는 [translate](../../.agents/skills/translate/SKILL.md) 스킬이 내장되어 있습니다. LLM 에이전트를 사용할 때는 이 스킬에 따라 번역 작업을 진행하세요.
+
+### 도구 체인 사용법
+
+도구 체인의 진입점은 `justfile`에 정의되어 있습니다. 주요 명령은 다음과 같습니다.
 
 ```sh
 just sync       # 게임 본편에서 공식 번역을 동기화합니다
@@ -70,6 +82,16 @@ just build      # 릴리스 패키지를 빌드합니다
 just install    # 빌드한 뒤 로컬 게임에 설치합니다
 ```
 
-공식 번역 파일은 `vanilla/languages/{TARGET_LANG}`에 저장되며 수정하지 않습니다.
-번역 작업 파일은 `patch/{TARGET_LANG}`에 있습니다.
-기존 번역 수정은 `fix.csv`, 누락된 번역 추가는 `fill.csv`에 기록합니다.
+공식 번역 파일은 `vanilla/languages/{TARGET_LANG}`에 저장되며 수정하지 마세요.
+
+번역 작업 파일은 `patch/{TARGET_LANG}`에 있습니다. 기존 번역 수정은 `fix.csv`, 누락된 번역 추가는 `fill.csv`에 기록합니다.
+
+CSV 파일은 `Descriptor,Text` 두 열을 사용합니다. `Descriptor`는 텍스트 항목을 식별하고, `Text`에 해당 번역을 입력합니다.
+
+```csv
+Descriptor,Text
+item.consumable.cooked_pasta,파스타
+item.consumable.pasta,마른 파스타
+```
+
+`just build`를 실행하면 도구가 `Descriptor`를 기준으로 두 CSV의 수정 및 추가 내용을 게임 공식 번역에 병합하여 바로 설치할 수 있는 MOD 릴리스 패키지를 생성합니다.
