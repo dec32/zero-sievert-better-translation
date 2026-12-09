@@ -1,6 +1,6 @@
 app_id = 1782120
 workshop_id = "3852382163"
-tags = ["Misc", "translation", "language", "chinese", "japanese", "korean"]
+tags = ["Misc", "translation", "language", "Chinese", "japanese", "korean"]
 
 [languages.english]
 title = "BetterTrans"
