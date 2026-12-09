@@ -1,5 +1,16 @@
 # Build and installation
 
+## Build dependency
+
+Install the SVG renderer with the Python interpreter used by `just`:
+
+```sh
+python3 -m pip install -r requirements.txt
+```
+
+Use `python` instead of `python3` on Windows. An activated virtual environment is
+supported. Translation inspection and editing commands do not require this dependency.
+
 ## Language catalog
 
 Build and install aggregate all language folders under `patch/` containing fix.csv or
@@ -22,8 +33,12 @@ translation error preserves the previous package. One package is
 written to `dist/better-trans/mods/BetterTrans/`, with all CSVs and one shared official font at its root.
 Build creates `dist/better-trans.zip` with the same contents, without an enclosing release directory.
 The tree and ZIP are staged before either replaces the previous output.
-The `asset/icon.png` source artwork is copied unchanged into the mod;
-all contents of `dist/` are ignored build artifacts.
+Build renders the authoritative `asset/icon.svg` into a 1024×1024 `icon.png` inside
+the staged mod using `resvg-py`. The SVG contains its lettering as geometry, so no
+system fonts or game artwork extraction are needed during build. The generated PNG
+is included in both the mod directory and ZIP; no PNG source is kept under `asset/`.
+A rendering failure preserves the previous package and ZIP. All contents of `dist/`
+are ignored build artifacts.
 Unmodified CSVs are copied byte for byte; modified ones use official metadata and final
 Text. Every language references the package-local `silver.ttf`, copied unchanged
 from `vanilla/languages/english/silver.ttf`. `LanguageCreate` prefixes the font path

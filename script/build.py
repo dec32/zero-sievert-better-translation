@@ -16,6 +16,19 @@ def mod_id():
     return "BetterTrans"
 
 
+def render_icon(source, target):
+    """Render the source SVG into the staged mod without system font dependencies."""
+    try:
+        import resvg_py
+    except ImportError as error:
+        raise ValueError("SVG icon rendering requires resvg-py; run python -m pip install -r requirements.txt") from error
+    try:
+        png = resvg_py.svg_to_bytes(svg_path=str(source), width=1024, height=1024, skip_system_fonts=True)
+    except (OSError, ValueError, RuntimeError) as error:
+        raise ValueError(f"Cannot render icon from {source}: {error}") from error
+    target.write_bytes(png)
+
+
 def format_script(language_id, language_name, locale, official):
     offsets = ",\n".join(
         f"\t{{x : {item['x']}, y : {item['y']}, linebreak_height : {item['linebreak_height']}}}"
@@ -129,7 +142,7 @@ def build(project):
             languages.append({"name": language_name, "locale": locale})
         (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
         (output / "meta.ini").write_bytes(metadata_bytes)
-        shutil.copyfile(project.root / "asset/icon.png", output / "icon.png")
+        render_icon(project.root / "asset/icon.svg", output / "icon.png")
         shutil.copyfile(project.root / "vanilla/languages/english/silver.ttf", output / "silver.ttf")
         staged_archive = stage / archive.name
         with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as package:
