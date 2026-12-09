@@ -8,26 +8,36 @@ description = '''
 BetterTrans is a community translation mod for ZERO Sievert. It fixes existing translations and fills missing text for Simplified Chinese, Traditional Chinese, Japanese and Korean, all in one mod.
 
 [h2]What it does[/h2]
+
 Improves mistranslations, awkward wording and terminology, and fills in untranslated text.
 
 [h2]How to use[/h2]
+
 [olist]
 [*]Subscribe and wait for Steam to finish downloading the mod.
 [*]Start the game and enable [b]BetterTrans[/b] in the mod settings.
 [*]Select or reselect your language in the language settings to reload the text.
 [/olist]
 
-[h2]Feedback and source code[/h2]
-Found a translation issue? Share it on GitHub or in the Workshop comments.
-[url=https://github.com/dec32/zero-sievert-better-translation]Source code and contributions[/url]
-[url=https://github.com/dec32/zero-sievert-better-translation/issues]Report a translation issue[/url]
+[hr][/hr]
 
 [h2]One more thing[/h2]
+
 Better Fonts is another mod for ZERO Sievert that improves font readability and text layout. See the preview below.
+
 [img]https://raw.githubusercontent.com/dec32/zero-sievert-better-fonts/refs/heads/main/asset/preview.png[/img]
 
 This mod requires GMLoader and does not use the game's official mod interface. It must be downloaded and installed separately; see the project page for details.
-[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts project page[/url]'''
+
+[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts project page[/url]
+
+[h2]Feedback and source code[/h2]
+
+Found a translation issue? Share it on GitHub or in the Workshop comments.
+
+[url=https://github.com/dec32/zero-sievert-better-translation]Source code and contributions[/url]
+
+[url=https://github.com/dec32/zero-sievert-better-translation/issues]Report a translation issue[/url]'''
 
 [languages.schinese]
 title = "BetterTrans・更好的翻译"
@@ -35,26 +45,36 @@ description = '''
 BetterTrans 是 ZERO Sievert 的翻译改善模组，补全官方尚未翻译的文本，修正现有译文。
 
 [h2]功能介绍[/h2]
+
 改善游戏文本中的误译、生硬表达与术语用词，让内容更容易理解。
 
 [h2]使用方法[/h2]
+
 [olist]
 [*]订阅模组，等待 Steam 下载完成。
 [*]启动游戏，在模组设置中启用 [b]BetterTrans[/b]。
 [*]在语言设置中选择或重新选择 [b]中文（简体）[/b]，以重新加载文本。
 [/olist]
 
-[h2]问题反馈与源码[/h2]
-如果发现漏译、误译或不自然的表达，欢迎在 GitHub 或此模组的评论区提出建议。
-[url=https://github.com/dec32/zero-sievert-better-translation]查看源码与参与翻译[/url]
-[url=https://github.com/dec32/zero-sievert-better-translation/issues]反馈翻译问题[/url]
+[hr][/hr]
 
 [h2]还有一事[/h2]
+
 另有模组 Better Fonts 为 ZERO Sievert 提供更易读的字体与文字排版调整，效果如图。
+
 [img]https://raw.githubusercontent.com/dec32/zero-sievert-better-fonts/refs/heads/main/asset/preview.png[/img]
 
 该模组依赖 GMLoader，不使用官方提供的模组接口，需另外下载安装，详见项目主页。
-[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts 项目主页[/url]'''
+
+[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts 项目主页[/url]
+
+[h2]问题反馈[/h2]
+
+如果发现漏译、误译或不自然的表达，欢迎在 GitHub 或此模组的评论区提出建议。
+
+[url=https://github.com/dec32/zero-sievert-better-translation]查看源码与参与翻译[/url]
+
+[url=https://github.com/dec32/zero-sievert-better-translation/issues]反馈翻译问题[/url]'''
 
 [languages.tchinese]
 title = "BetterTrans・更好的翻譯"
@@ -62,26 +82,36 @@ description = '''
 BetterTrans 是 ZERO Sievert 的社群翻譯改善模組，補齊官方尚未翻譯的文字，修正現有譯文。
 
 [h2]功能介紹[/h2]
+
 改善遊戲文字中的誤譯、生硬表達與術語用詞。
 
 [h2]使用方式[/h2]
+
 [olist]
 [*]訂閱模組，等待 Steam 下載完成。
 [*]啟動遊戲，在模組設定中啟用 [b]BetterTrans[/b]。
 [*]在語言設定中選擇或重新選擇 [b]中文（繁體）[/b]，以重新載入文字。
 [/olist]
 
-[h2]問題回報與原始碼[/h2]
-如果發現翻譯問題，歡迎在 GitHub 或此模組的留言區提出建議。
-[url=https://github.com/dec32/zero-sievert-better-translation]查看原始碼與參與翻譯[/url]
-[url=https://github.com/dec32/zero-sievert-better-translation/issues]回報翻譯問題[/url]
+[hr][/hr]
 
 [h2]還有一事[/h2]
+
 另一款模組 Better Fonts 為 ZERO Sievert 提供更易讀的字型與文字排版調整，效果如圖。
+
 [img]https://raw.githubusercontent.com/dec32/zero-sievert-better-fonts/refs/heads/main/asset/preview.png[/img]
 
 該模組需要 GMLoader，不使用遊戲提供的官方模組介面，需另外下載安裝，詳見專案首頁。
-[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts 專案首頁[/url]'''
+
+[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts 專案首頁[/url]
+
+[h2]問題回報與原始碼[/h2]
+
+如果發現翻譯問題，歡迎在 GitHub 或此模組的留言區提出建議。
+
+[url=https://github.com/dec32/zero-sievert-better-translation]查看原始碼與參與翻譯[/url]
+
+[url=https://github.com/dec32/zero-sievert-better-translation/issues]回報翻譯問題[/url]'''
 
 [languages.japanese]
 title = "BetterTrans・より良い翻訳"
@@ -89,26 +119,36 @@ description = '''
 BetterTrans は、ZERO Sievert の日本語訳を改善するコミュニティ製 MOD です。既存の訳文を修正し、未翻訳のテキストを補完します。
 
 [h2]主な内容[/h2]
+
 ゲーム内テキストの誤訳や不自然な表現、用語を見直します。
 
 [h2]使い方[/h2]
+
 [olist]
 [*]サブスクライブして、Steam のダウンロード完了を待ちます。
 [*]ゲームを起動し、MOD 設定で [b]BetterTrans[/b] を有効にします。
 [*]言語設定で [b]日本語[/b] を選択し直し、テキストを再読み込みします。
 [/olist]
 
-[h2]不具合の報告・ソースコード[/h2]
-翻訳の問題を見つけた場合は、GitHub または Workshop のコメント欄でお知らせください。
-[url=https://github.com/dec32/zero-sievert-better-translation]ソースコード・翻訳への参加[/url]
-[url=https://github.com/dec32/zero-sievert-better-translation/issues]翻訳の問題を報告[/url]
+[hr][/hr]
 
 [h2]もう一つ[/h2]
+
 Better Fonts は、ZERO Sievert のフォントと文字のレイアウトを調整して読みやすくする別の MOD です。下の画像で表示例をご覧いただけます。
+
 [img]https://raw.githubusercontent.com/dec32/zero-sievert-better-fonts/refs/heads/main/asset/preview.png[/img]
 
 この MOD には GMLoader が必要で、ゲーム標準の MOD 機能は使用しません。別途ダウンロードしてインストールしてください。詳しくはプロジェクトページをご覧ください。
-[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts プロジェクトページ[/url]'''
+
+[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts プロジェクトページ[/url]
+
+[h2]不具合の報告・ソースコード[/h2]
+
+翻訳の問題を見つけた場合は、GitHub または Workshop のコメント欄でお知らせください。
+
+[url=https://github.com/dec32/zero-sievert-better-translation]ソースコード・翻訳への参加[/url]
+
+[url=https://github.com/dec32/zero-sievert-better-translation/issues]翻訳の問題を報告[/url]'''
 
 [languages.koreana]
 title = "BetterTrans・더 나은 번역"
@@ -116,23 +156,33 @@ description = '''
 BetterTrans는 ZERO Sievert의 한국어 번역을 개선하는 커뮤니티 모드입니다. 기존 번역을 수정하고 빠진 텍스트를 보완합니다.
 
 [h2]주요 기능[/h2]
+
 게임 내 텍스트의 오역, 어색한 표현과 용어를 다듬습니다.
 
 [h2]사용 방법[/h2]
+
 [olist]
 [*]모드를 구독하고 Steam 다운로드가 완료될 때까지 기다립니다.
 [*]게임을 실행하고 모드 설정에서 [b]BetterTrans[/b]를 활성화합니다.
 [*]언어 설정에서 [b]한국어[/b]를 선택하거나 다시 선택하여 텍스트를 새로 불러옵니다.
 [/olist]
 
-[h2]문제 제보 및 소스 코드[/h2]
-번역 문제를 발견하면 GitHub나 Workshop 댓글로 알려 주세요.
-[url=https://github.com/dec32/zero-sievert-better-translation]소스 코드 및 번역 참여[/url]
-[url=https://github.com/dec32/zero-sievert-better-translation/issues]번역 문제 제보[/url]
+[hr][/hr]
 
 [h2]한 가지 더[/h2]
+
 Better Fonts는 ZERO Sievert의 글꼴과 텍스트 배치를 조정해 가독성을 높이는 별도의 모드입니다. 아래 이미지에서 적용 모습을 확인할 수 있습니다.
+
 [img]https://raw.githubusercontent.com/dec32/zero-sievert-better-fonts/refs/heads/main/asset/preview.png[/img]
 
 이 모드는 GMLoader가 필요하며 게임에서 제공하는 공식 모드 인터페이스를 사용하지 않습니다. 별도로 다운로드하여 설치해야 합니다. 자세한 내용은 프로젝트 페이지를 참고해 주세요.
-[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts 프로젝트 페이지[/url]'''
+
+[url=https://github.com/dec32/zero-sievert-better-fonts]Better Fonts 프로젝트 페이지[/url]
+
+[h2]문제 제보 및 소스 코드[/h2]
+
+번역 문제를 발견하면 GitHub나 Workshop 댓글로 알려 주세요.
+
+[url=https://github.com/dec32/zero-sievert-better-translation]소스 코드 및 번역 참여[/url]
+
+[url=https://github.com/dec32/zero-sievert-better-translation/issues]번역 문제 제보[/url]'''
