@@ -1,7 +1,7 @@
-# ZERO Sievert Better Translation
+# ZERO Sievert: Better Translation
 
 <p align="center">
-  <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
+  <img src="asset/icon.svg" alt="Better Trans icon" width="256" height="256">
 </p>
 
 <div align="center">
