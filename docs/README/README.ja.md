@@ -46,6 +46,10 @@ GitHub Releases から `better-trans.zip` をダウンロードしてくださ�
 4. ゲームを起動し、MOD 設定で **BetterTrans** を有効にします。
 5. 言語設定で **日本語** を選択するか、もう一度選択します。
 
+## 関連項目
+
+- [Better Fonts](https://github.com/dec32/zero-sievert-better-fonts) — ZERO Sievert 標準のピクセルフォントをすっきりとしたサンセリフ体に置き換え、文字を読みやすくする MOD。
+
 ## 翻訳への参加
 
 翻訳の誤り、不足、不自然な表現を見つけた場合は、関連する文章と場所を添えて

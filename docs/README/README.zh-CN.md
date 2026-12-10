@@ -46,6 +46,10 @@ BetterTrans 为游戏 ZERO Sievert 的翻译改善 MOD。
 4. 启动游戏，在模组设置中启用 **BetterTrans** 翻译模组。
 5. 在语言设置中选择或重新选择 **中文（简体）**。
 
+## 另请参阅
+
+- [Better Fonts](https://github.com/dec32/zero-sievert-better-fonts) — 将 ZERO Sievert 默认的像素字体替换为清晰的无衬线字体，让游戏文字更易阅读。
+
 ## 参与翻译
  
 若对翻译质量有意见，提 [Issue](https://github.com/dec32/zero-sievert-better-translation/issues) 即可。

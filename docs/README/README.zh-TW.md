@@ -46,6 +46,10 @@ BetterTrans 是改善 ZERO Sievert 官方翻譯的社群製作模組。
 4. 啟動遊戲，在模組設定中啟用 **BetterTrans** 翻譯模組。
 5. 在語言設定中選取或重新選取 **中文（繁體）**。
 
+## 另請參閱
+
+- [Better Fonts](https://github.com/dec32/zero-sievert-better-fonts) — 將 ZERO Sievert 預設的像素字型替換為清晰的無襯線字型，讓遊戲文字更易閱讀。
+
 ## 參與翻譯
 
 如果發現翻譯錯誤、缺漏或不自然的表達，請在

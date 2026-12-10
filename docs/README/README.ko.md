@@ -46,6 +46,10 @@ GitHub Releases에서 `better-trans.zip`을 다운로드하세요.
 4. 게임을 실행하고 모드 설정에서 **BetterTrans**를 활성화합니다.
 5. 언어 설정에서 **한국어**를 선택하거나 다시 선택합니다.
 
+## 함께 보기
+
+- [Better Fonts](https://github.com/dec32/zero-sievert-better-fonts) — ZERO Sievert의 기본 픽셀 글꼴을 깔끔한 산세리프 글꼴로 교체하여 글자를 더 읽기 쉽게 만드는 모드.
+
 ## 번역 참여
 
 번역 오류, 누락 또는 어색한 표현을 발견했다면 관련 문장과 위치를 함께 적어

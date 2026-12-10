@@ -48,6 +48,10 @@ Follow these steps to install the MOD:
 5. In the language settings, select or reselect **中文（简体）**, **中文（繁體）**,
    **日本語** or **한국어**.
 
+## See also
+
+- [Better Fonts](https://github.com/dec32/zero-sievert-better-fonts) — replaces ZERO Sievert’s default pixel font with a clean sans-serif typeface to make text easier to read.
+
 ## Contributing
 
 Report missing or incorrect translations through
