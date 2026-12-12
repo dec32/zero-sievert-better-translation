@@ -8,8 +8,7 @@ import shutil
 import tempfile
 
 from localization import (
-    GAME_FIELDS, TRANSLATION_FIELDS, load_languages, load_translation, read_csv, read_json,
-    reject_legacy_patch, translation_inputs, write_csv,
+    GAME_FIELDS, load_languages, load_translation, read_csv, read_json, reject_legacy_patch,
 )
 
 APP_ID = "1782120"
@@ -136,45 +135,25 @@ def sync(project, build_id=None):
         locales = {p.name for p in (stage / "patch").iterdir() if p.is_dir()} if (stage / "patch").exists() else set()
         locales.add(project.locale)
         plans = []
-        from review import REVIEW_FIELDS, order_records, validate_record
         for locale in sorted(locales):
             folder = stage / "patch" / locale
             reject_legacy_patch(folder)
             if not (staged_vanilla / "languages" / locale / f"{locale}.csv").exists():
                 print(f"{locale}: language removed upstream; retained translation files, skipped reconciliation")
                 continue
-            for name in ("fix.csv", "fill.csv"):
-                if not (folder / name).exists():
-                    write_csv(folder / name, TRANSLATION_FIELDS, [])
             data = load_translation(replace(project, root=stage, locale=locale))
-            fixes, fills = translation_inputs(data)
-            write_csv(folder / "fix.csv", TRANSLATION_FIELDS, fixes)
-            write_csv(folder / "fill.csv", TRANSLATION_FIELDS, fills)
-            names = ["fix.csv", "fill.csv"]
-            if (folder / "review.csv").exists():
-                records = read_csv(folder / "review.csv", REVIEW_FIELDS)
-                for record in records:
-                    validate_record(record)
-                write_csv(folder / "review.csv", REVIEW_FIELDS, order_records(records, data["official"]))
-                names.append("review.csv")
-            plans.append((locale, names, len(data["reclassified"]), len(data["obsolete"])))
+            plans.append((locale, len(data["stale"]), len(data["invalid_fixes"]), len(data["obsolete"])))
         new_lock = {"steam_app_id": APP_ID, "steam_build_id": build}
         (stage / "upstream.lock").write_text(json.dumps(new_lock, indent=2) + "\n", encoding="utf-8")
         replacements = [(staged_vanilla, target)]
-        for locale, names, _, _ in plans:
-            destination = patches / locale
-            destination.mkdir(parents=True, exist_ok=True)
-            for name in names:
-                source, output = stage / "patch" / locale / name, destination / name
-                if not output.exists() or source.read_bytes() != output.read_bytes():
-                    replacements.append((source, output))
         replacements.append((stage / "upstream.lock", project.root / "upstream.lock"))
         backups = stage / "backups"
         backups.mkdir()
         replace_paths(replacements, backups)
         print(f"Upstream Steam build: {lock['steam_build_id'] if lock else 'unlocked'} -> {build}")
-        for locale, _, moved, obsolete in plans:
-            print(f"{locale}: {moved} fix/fill entries reclassified; {obsolete} removed overrides retained, excluded from output")
+        for locale, stale, invalid, obsolete in plans:
+            print(f"{locale}: stale={stale}, invalid fixes={invalid}; patch files preserved; "
+                  f"{obsolete} removed overrides retained, excluded from output")
     except RecoveryError:
         keep_backups = True
         raise
@@ -182,6 +161,6 @@ def sync(project, build_id=None):
         if not keep_backups:
             shutil.rmtree(stage)
     from workflow import progress
-    for locale, _, _, _ in plans:
+    for locale, *_ in plans:
         progress(replace(project, locale=locale))
-    print("Continue with just groups / just next for missing text and just review for stale or new entries. Commit upstream.lock with translation/review changes.")
+    print("Use just work <lang> to generate or resume a worksheet. Sync never overwrites work or patch files.")

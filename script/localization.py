@@ -1,6 +1,7 @@
 """Shared translation data, rendering, validation, and report storage."""
 from collections import Counter
 import csv
+import io
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -8,7 +9,8 @@ from typing import Optional
 import re
 
 GAME_FIELDS = ["Number", "Descriptor", "Context", "CharLimit", "Text"]
-TRANSLATION_FIELDS = ["Descriptor", "Text"]
+TRANSLATION_FIELDS = ["descriptor", "text", "note"]
+WORK_FIELDS = ["descriptor", "source", "vanilla", "reference", "patched", "context", "note"]
 PLACEHOLDERS = re.compile(r"\[[A-Z][A-Z0-9_]*\]|%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdif]|</?[A-Za-z_][A-Za-z0-9_]*(?:=[^<>]*)?>")
 
 
@@ -44,7 +46,8 @@ def load_languages(config_path, language_dir):
     return languages
 
 
-def read_csv(path, fields, key_field="Descriptor"):
+def read_csv(path, fields, key_field=None):
+    key_field = key_field or ("Descriptor" if "Descriptor" in fields else fields[0])
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames != fields:
@@ -61,10 +64,15 @@ def read_csv(path, fields, key_field="Descriptor"):
 
 def write_csv(path, fields, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    path.write_bytes(csv_bytes(fields, rows))
+
+
+def csv_bytes(fields, rows):
+    handle = io.StringIO(newline="")
+    writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return handle.getvalue().encode("utf-8-sig")
 
 
 def render_rows(work, vanilla):
@@ -82,47 +90,41 @@ def render_rows(work, vanilla):
     return output
 
 
-def split_translations(rows, official):
-    """Classify literal translations against official text, rejecting unknown/duplicate keys."""
-    originals = {row["Descriptor"]: row for row in official}
-    fixes, fills, seen = [], [], set()
-    for row in rows:
-        key = row["Descriptor"]
-        if key not in originals:
-            raise ValueError(f"Unknown Descriptor: {key}")
-        if key in seen:
-            raise ValueError(f"{key}: duplicate translation across fix.csv and fill.csv")
-        seen.add(key)
-        (fixes if originals[key]["Text"].strip() else fills).append(row)
-    return fixes, fills
-
-
 def reject_legacy_patch(folder):
     if (folder / "patch.csv").exists():
-        raise ValueError(f"{folder / 'patch.csv'}: legacy input; split it into fix.csv and fill.csv according to whether official Text is nonempty")
+        raise ValueError(f"{folder / 'patch.csv'}: legacy input; migrate it to descriptor,text,note fix.csv and fill.csv")
 
 
-def load_translation(project, require_source=False, override_rows=None):
-    """Load literal translation inputs without running quality checks."""
+def load_translation(project, require_source=False, patch_inputs=None):
+    """Read saved patch roles, or validate a complete proposed pair of patches."""
     locale = project.locale
     folder = project.root / "patch" / locale
     reject_legacy_patch(folder)
     official = read_csv(project.root / "vanilla/languages" / locale / f"{locale}.csv", GAME_FIELDS)
-    stored_fixes = read_csv(folder / "fix.csv", TRANSLATION_FIELDS)
-    stored_fills = read_csv(folder / "fill.csv", TRANSLATION_FIELDS)
-    stored = stored_fixes + stored_fills if override_rows is None else override_rows
+    def read_patch(name):
+        path = folder / name
+        return read_csv(path, TRANSLATION_FIELDS) if path.exists() else []
+
+    stored_fixes, stored_fills = read_patch("fix.csv"), read_patch("fill.csv")
+    input_fixes, input_fills = patch_inputs if patch_inputs is not None else (stored_fixes, stored_fills)
+    stored = input_fixes + input_fills
     known = {row["Descriptor"] for row in official}
     seen = set()
     for row in stored:
-        if row["Descriptor"] in seen:
-            raise ValueError(f"{row['Descriptor']}: duplicate translation across fix.csv and fill.csv")
-        seen.add(row["Descriptor"])
-    obsolete = [row for row in stored if row["Descriptor"] not in known]
-    fixes, fills = split_translations([row for row in stored if row["Descriptor"] in known], official)
-    original_fix_keys = {row["Descriptor"] for row in stored_fixes}
-    reclassified = [row["Descriptor"] for row in fixes if row["Descriptor"] not in original_fix_keys]
-    reclassified += [row["Descriptor"] for row in fills if row["Descriptor"] in original_fix_keys]
-    work = fixes + fills
+        if set(row) != set(TRANSLATION_FIELDS):
+            raise ValueError("Patch rows require descriptor,text,note")
+        if not row["descriptor"] or row["descriptor"] in seen:
+            raise ValueError(f"{row['descriptor']}: duplicate translation across fix.csv and fill.csv")
+        seen.add(row["descriptor"])
+    originals = {row["Descriptor"]: row for row in official}
+    active_fixes = [row for row in input_fixes if row["descriptor"] in known]
+    active_fills = [row for row in input_fills if row["descriptor"] in known]
+    fixes = [row for row in active_fixes if originals[row["descriptor"]]["Text"].strip()]
+    invalid_fixes = [row for row in active_fixes if not originals[row["descriptor"]]["Text"].strip()]
+    fills = [row for row in active_fills if not originals[row["descriptor"]]["Text"].strip()]
+    stale = [row for row in active_fills if originals[row["descriptor"]]["Text"].strip()]
+    obsolete = [row for row in stored if row["descriptor"] not in known]
+    work = [{"Descriptor": row["descriptor"], "Text": row["text"]} for row in active_fixes + active_fills]
     source_path = project.root / "vanilla/languages/english/english.csv"
     english = read_csv(source_path, GAME_FIELDS) if require_source or source_path.exists() else []
     rendered = render_rows(work, official)
@@ -131,22 +133,10 @@ def load_translation(project, require_source=False, override_rows=None):
                and not translated[row["Descriptor"]].strip()]
     return {"locale": locale, "folder": folder, "work": work, "fixes": fixes, "fills": fills, "official": official,
             "stored_fixes": stored_fixes, "stored_fills": stored_fills,
-            "obsolete": obsolete, "reclassified": reclassified,
+            "input_fixes": input_fixes, "input_fills": input_fills,
+            "obsolete": obsolete, "stale": stale, "invalid_fixes": invalid_fixes,
             "sources": {row["Descriptor"]: row for row in english}, "rendered": rendered, "final": rendered,
             "pending": pending, "source_available": source_path.exists()}
-
-
-def translation_inputs(data):
-    """Order active entries by vanilla; retain removed entries in their existing file."""
-    active = {row["Descriptor"]: row for row in data["work"]}
-    fixes, fills = split_translations(
-        [active[row["Descriptor"]] for row in data["official"] if row["Descriptor"] in active],
-        data["official"],
-    )
-    known = {row["Descriptor"] for row in data["official"]}
-    fixes += [row for row in data["stored_fixes"] if row["Descriptor"] not in known]
-    fills += [row for row in data["stored_fills"] if row["Descriptor"] not in known]
-    return fixes, fills
 
 
 def text_features(text):
@@ -157,12 +147,18 @@ def text_features(text):
     }
 
 
-def inspect_translation(project, override_rows=None):
+def inspect_translation(project, patch_inputs=None):
     locale = project.locale
-    data = load_translation(project, override_rows=override_rows)
+    data = load_translation(project, patch_inputs=patch_inputs)
     originals = {row["Descriptor"]: row for row in data["official"]}
     sources = data["sources"]
     issues = []
+    for row in data["stale"]:
+        issues.append({"Severity": "warning", "Descriptor": row["descriptor"], "Code": "stale",
+                       "Message": "Official text now exists; fill retained. Compare vanilla and patched in the worksheet before saving with just patch."})
+    for row in data["invalid_fixes"]:
+        issues.append({"Severity": "error", "Descriptor": row["descriptor"], "Code": "invalid_fix",
+                       "Message": "Official text is empty; fix retained. Resolve in the worksheet and save with just patch."})
 
     def compare(row, reference, baseline=None):
         key, text = row["Descriptor"], row["Text"]
@@ -198,20 +194,3 @@ def inspect_translation(project, override_rows=None):
         compare(row, source["Text"] if source is not None else None,
                 baseline=original if original.strip() else None)
     return {**data, "issues": issues}
-
-
-def save_report(project, data):
-    """Write validation artifacts without printing command output."""
-    folder = project.root / "work" / data["locale"]
-    folder.mkdir(parents=True, exist_ok=True)
-    write_csv(folder / "issues.csv", ["Severity", "Descriptor", "Code", "Message"], data["issues"])
-    report = {"locale": data["locale"], "entries": len(data["final"]), "overrides": len(data["work"]),
-              "fixes": len(data["fixes"]), "fills": len(data["fills"]),
-              "obsolete_overrides": [row["Descriptor"] for row in data["obsolete"]],
-              "reclassified": data["reclassified"],
-              "missing_translations": len(data["pending"]), "source_comparisons": data["source_available"],
-              "errors": sum(i["Severity"] == "error" for i in data["issues"]),
-              "warnings": sum(i["Severity"] == "warning" for i in data["issues"]),
-              "issue_counts": dict(Counter(i["Code"] for i in data["issues"]))}
-    (folder / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return report

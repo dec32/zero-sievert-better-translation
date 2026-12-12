@@ -9,7 +9,7 @@ import shutil
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from localization import GAME_FIELDS, inspect_translation, load_languages, save_report, write_csv
+from localization import GAME_FIELDS, inspect_translation, load_languages, write_csv
 
 
 def mod_id():
@@ -116,9 +116,10 @@ def build(project):
             raise ValueError(f"{locale}: maintained language is unavailable upstream; cannot include it in the Workshop mod")
         language_project = replace(project, locale=locale)
         data = inspect_translation(language_project)
-        report = save_report(language_project, data)
-        if report["errors"]:
-            raise ValueError(f"{locale}: build stopped before modifying the mod; fix errors listed in work/{locale}/issues.csv")
+        errors = [i for i in data["issues"] if i["Severity"] == "error"]
+        if errors:
+            raise ValueError(f"{locale}: build stopped before modifying the mod; "
+                             + "; ".join(f"{i['Descriptor']}: {i['Message']}" for i in errors))
         translations.append(data)
     target = project.root / "dist" / "better-trans"
     archive = target.with_suffix(".zip")
@@ -176,21 +177,53 @@ def preserve_workshop_metadata(previous, replacement):
         new.write(handle)
 
 
+def installation_targets(project):
+    """Resolve both runtime locations before replacing or removing mod files."""
+    if project.game is None:
+        raise ValueError("Set GAME_DIR in .env to install or uninstall the mod")
+    game = project.game.resolve()
+    if not game.is_dir():
+        raise ValueError(f"GAME_DIR must be an existing game directory: {game}")
+    targets = [game / "mods" / mod_id(), game / "vm" / "mods" / mod_id()]
+    resolved = []
+    for target in targets:
+        destination = target.resolve()
+        if destination == game or not destination.is_relative_to(game):
+            raise ValueError(f"Mod installation path escapes GAME_DIR: {target}")
+        if target.is_symlink() or getattr(os.path, "isjunction", lambda _: False)(target):
+            raise ValueError(f"Mod installation path must not be a link: {target}")
+        if target.exists() and not target.is_dir():
+            raise ValueError(f"Mod installation path is not a directory: {target}")
+        resolved.append(destination)
+    if len(set(resolved)) != len(targets):
+        raise ValueError("The two mod installation paths resolve to the same directory")
+    return game, targets
+
+
 def install(project):
-    game = project.game
-    if game is None:
-        raise ValueError("Set GAME_DIR in .env to install the mod")
-    target = game / "mods" / mod_id()
+    game, targets = installation_targets(project)
     result = build(project)
-    mods = game / "mods"
-    mods.mkdir(parents=True, exist_ok=True)
-    stage = Path(tempfile.mkdtemp(prefix=".zsbt-install-", dir=mods))
+    stage = Path(tempfile.mkdtemp(prefix=".zsbt-install-", dir=game))
+    replacements = []
     try:
-        source = stage / target.name
-        shutil.copytree(result["packages"][0]["target"], source)
-        preserve_workshop_metadata(target / "meta.ini", source / "meta.ini")
+        for index, target in enumerate(targets):
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source = stage / f"mod-{index}"
+            shutil.copytree(result["packages"][0]["target"], source)
+            preserve_workshop_metadata(target / "meta.ini", source / "meta.ini")
+            replacements.append((source, target))
     except Exception:
         shutil.rmtree(stage)
         raise
-    publish([(source, target)], stage)
-    return {**result, "installed": [target]}
+    publish(replacements, stage)
+    return {**result, "installed": targets}
+
+
+def uninstall(project):
+    """Remove both local installations together without building a package."""
+    game, targets = installation_targets(project)
+    installed = [target for target in targets if target.exists()]
+    if installed:
+        stage = Path(tempfile.mkdtemp(prefix=".zsbt-uninstall-", dir=game))
+        publish([(None, target) for target in installed], stage)
+    return {"uninstalled": installed}

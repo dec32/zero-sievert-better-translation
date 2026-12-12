@@ -1,9 +1,9 @@
-﻿Descriptor,Text
-base.upgrade.building_kit_workshop_1,건설 키트: 작업대 1
-base.upgrade.building_kit_workshop_2,건설 키트: 작업대 2
-tips.you_can_repair_weapons_and_armor_by,작업대 모듈이 있으면 무기와 방어구를 직접 수리할 수 있습니다
-base.module.name.workshop,작업대
-quest.desc.you_can_upgrade_your_base_by,"새 모듈을 설치해서 기지를 업그레이드할 수 있어.\nPDA를 열고 기지 페이지에서 빈 슬롯을 선택하고,\n모듈을 선택하고 설치 버튼을 클릭한 다음,\n작업대에서 키트를 제작해서,\n인벤토리의 키트를 우클릭해 사용하면 기지에 모듈을 배치할 수 있지."
-npc.bark.green_army.ally_down_2,한 명을 잃었다!
-npc.bark.crimson.flank_3,"돌아서 갈 테니, 놈을 붙잡아 둬."
-npc.bark.watcher.push_weak_target_1,도망칠 곳은 없다.
+﻿descriptor,text,note
+base.upgrade.building_kit_workshop_1,건설 키트: 작업대 1,사용자 요청에 따라 기지 Workshop 명칭을 조작 화면 ui.ux_workbench_title의 “작업대”로 통일함. 기존 “건설 키트: 작업장 1”를 “건설 키트: 작업대 1”로 변경하고 건설 키트·모듈·수리 설명의 명칭을 일치시킴. Steam 창작마당과 야적장 작업장은 대상이 아님.
+base.upgrade.building_kit_workshop_2,건설 키트: 작업대 2,사용자 요청에 따라 기지 Workshop 명칭을 조작 화면 ui.ux_workbench_title의 “작업대”로 통일함. 기존 “건설 키트: 작업장 2”를 “건설 키트: 작업대 2”로 변경하고 건설 키트·모듈·수리 설명의 명칭을 일치시킴. Steam 창작마당과 야적장 작업장은 대상이 아님.
+tips.you_can_repair_weapons_and_armor_by,작업대 모듈이 있으면 무기와 방어구를 직접 수리할 수 있습니다,사용자 요청에 따라 기지 Workshop 명칭을 조작 화면 ui.ux_workbench_title의 “작업대”로 통일함. 기존 “작업장 모듈이 있으면 무기와 방어구를 직접 수리할 수 있습니다”를 “작업대 모듈이 있으면 무기와 방어구를 직접 수리할 수 있습니다”로 변경하고 건설 키트·모듈·수리 설명의 명칭을 일치시킴. Steam 창작마당과 야적장 작업장은 대상이 아님.
+base.module.name.workshop,작업대,사용자 요청에 따라 기지 Workshop 명칭을 조작 화면 ui.ux_workbench_title의 “작업대”로 통일함. 기존 “작업장”를 “작업대”로 변경하고 건설 키트·모듈·수리 설명의 명칭을 일치시킴. Steam 창작마당과 야적장 작업장은 대상이 아님.
+quest.desc.you_can_upgrade_your_base_by,"새 모듈을 설치해서 기지를 업그레이드할 수 있어.\nPDA를 열고 기지 페이지에서 빈 슬롯을 선택하고,\n모듈을 선택하고 설치 버튼을 클릭한 다음,\n작업대에서 키트를 제작해서,\n인벤토리의 키트를 우클릭해 사용하면 기지에 모듈을 배치할 수 있지.",기지 건설 설명에서 동일한 설비를 “제작대”로 부르고 있어 조작 화면의 “작업대”로 통일함. 키트 제작 및 모듈 설치 순서와 줄바꿈은 유지함.
+npc.bark.green_army.ally_down_2,한 명을 잃었다!,"공식 번역의 “인원 하나를 잃었다”는 인원을 물건처럼 세어 어색하므로, 전우 사망 보고에 맞게 “한 명을 잃었다!”로 다듬음."
+npc.bark.crimson.flank_3,"돌아서 갈 테니, 놈을 붙잡아 둬.",공식 번역의 “바쁘게 만들어”는 keep him busy를 직역한 어색한 전투 지시임. 우회하는 동안 적을 붙들어 두라는 자연스러운 표현으로 수정함.
+npc.bark.watcher.push_weak_target_1,도망칠 곳은 없다.,"공식 번역의 “탈출은 없다”는 직역투이므로, 도주하는 적을 위협하는 상황에 맞게 “도망칠 곳은 없다.”로 수정함."

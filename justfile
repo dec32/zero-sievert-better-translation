@@ -13,9 +13,13 @@ default:
 build:
     {{python}} script/cli.py build
 
-# Rebuild and install the combined Better Trans mod.
+# Rebuild and install the combined mod into both mods/ and vm/mods/.
 install:
     {{python}} script/cli.py install
+
+# Remove BetterTrans from both local mod directories without rebuilding.
+uninstall:
+    {{python}} script/cli.py uninstall
 
 # Publish to github (default) or steam (content-only via Steamworks).
 release target="github":
@@ -27,7 +31,7 @@ push-meta:
 
 
 ################################################################################
-# Sync official data and translation inputs; rejects older Steam builds.
+# Import official data and build lock; preserve all work and patch files.
 sync build_id="":
     {{python}} script/cli.py sync {{if build_id != "" { "--build-id " + build_id } else { "" }}}
 
@@ -35,30 +39,14 @@ sync build_id="":
 status:
     {{python}} script/cli.py status
 
-# Check final text and write validation reports.
-check:
-    {{python}} script/cli.py check
+# Generate or resume a complete worksheet; --refresh rebuilds it from saved patches.
+work lang="" *options:
+    {{python}} script/cli.py work "{{lang}}" {{options}}
 
-# Export missing translations with English source, optionally filtered by Descriptor prefix.
-next limit="20" prefix="":
-    {{python}} script/cli.py next --limit {{limit}} --prefix="{{prefix}}"
+# Check a worksheet without modifying translations or saved patches.
+check lang="":
+    {{python}} script/cli.py check "{{lang}}"
 
-# Count missing translations by Descriptor depth, optionally filtered by prefix.
-groups depth="3" prefix="":
-    {{python}} script/cli.py groups --depth {{depth}} --prefix="{{prefix}}"
-
-# Validate a Descriptor,Text batch and route to fix.csv or fill.csv by official text.
-apply batch:
-    {{python}} script/cli.py apply "{{batch}}"
-
-# Show persistent review progress, grouped by Descriptor.
-review-status prefix="" depth="2":
-    {{python}} script/cli.py review status --prefix="{{prefix}}" --depth {{depth}}
-
-# Export a review batch; pending includes text changed since its last review.
-review limit="30" prefix="" state="pending":
-    {{python}} script/cli.py review next --limit {{limit}} --prefix="{{prefix}}" --state {{state}}
-
-# Save sorted review decisions; accepted forbids Note, fixed/deferred require Note.
-review-record batch:
-    {{python}} script/cli.py review record "{{batch}}"
+# Confirm the complete worksheet and generate clean fix/fill diffs.
+patch lang="":
+    {{python}} script/cli.py patch "{{lang}}"
