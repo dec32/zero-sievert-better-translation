@@ -1,10 +1,19 @@
 ﻿Descriptor,Text
 npc.networker,中間人
 npc.the_networker,中間人
+base.upgrade.building_kit_workshop_1,建築套件：工作台 1
+base.upgrade.building_kit_workshop_2,建築套件：工作台 2
+tutorial.there_is_a_room_in_the_bunker_that_you,掩體內酒保左邊有個房間可當基地。\n你可以用工作台製作物品、用箱子儲物，並建造模組。
 tips.loading.speak_to_the_networker_in_the_bunker,每天去找掩體內的中間人可獲得額外任務與獎勵
-skill.desc.greatly_increase_ergonomic_while,"瞄準時大幅提升手感。瞄準時大幅提升傷害"
-skill.value.desc.100_10_ergonomic_while_aiming_per,"瞄準時手感每級+100%，每級額外+10%。瞄準時傷害每級+50%，每級額外+8%"
+tips.you_can_repair_weapons_and_armor_by,如果有工作台模組，你可以自己修理武器與護甲
+skill.desc.greatly_increase_ergonomic_while,瞄準時大幅提升手感。瞄準時大幅提升傷害
+skill.value.desc.100_10_ergonomic_while_aiming_per,瞄準時手感每級+100%，每級額外+10%。瞄準時傷害每級+50%，每級額外+8%
+base.module.name.workshop,工作台
 inventory.info.accuracy,精度
 inventory.info.recoil,後座
 inventory.info.ergonomics,手感
 skill.gun.desc.after_hitting_an_enemy_while_scoped,使用瞄準鏡命中敵人後，準星拖動的手感在2秒內加倍。
+modules_description.you_can_repair_weapons_and_armor_in,你可在工作台修理武器與護甲
+quest.desc.you_can_upgrade_your_base_by,你可以透過安裝新模組升級基地。\n開啟 PDA，去基地建造頁面，點擊空欄位，\n選擇模組並點擊安裝按鈕，\n然後在工作台製作它的建築套件，\n在背包右鍵點擊套件並使用來放置模組到基地。
+npc.text.ux_first_mod,可以在工作台裝上這個。先點製作，再點改裝武器。
+npc.text.ux_first_torch,這是槍用手電筒。可以在工作台裝到槍上。
