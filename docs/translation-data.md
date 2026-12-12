@@ -1,85 +1,73 @@
-# Translation data and review state
+# Translation worksheets and patches
 
-## Data and rendering
+## Data boundaries
 
-Official CSVs under `vanilla/languages/` contain
-`Number,Descriptor,Context,CharLimit,Text`. Editable `patch/<lang>/fix.csv`
-and `fill.csv` both contain only `Descriptor,Text`. `fix.csv` corrects nonempty official
-translations; `fill.csv` supplies translations where official Text is empty or whitespace.
-Classification depends solely on official text, including when a supplied translation is
-later revised. Duplicate entries across files are rejected. Readers automatically classify
-active overrides against current official Text even when stored in the other file, so
-upstream additions/removals do not block normal commands. Removed Descriptors are retained
-in their existing input file but excluded from rendering/tasks and reported. Incoming
-batches still reject unknown Descriptors. Sync and batch writes save active rows in the
-current fix/fill classification and official order, followed by retained removed rows.
-An old `patch.csv` is rejected explicitly rather than ignored;
-its rows must be split using the same official-text criterion.
-Rendering preserves official row order and metadata and merges both inputs by Descriptor.
-Stored fix/fill text is the final translated text; there is no additional replacement stage.
-Bulk terminology corrections are explicit rows checked in their individual contexts.
+`vanilla/` contains imported official inputs. Game CSVs retain the format
+`Number,Descriptor,Context,CharLimit,Text`; their metadata and row order are
+preserved when rendering. `upstream.lock` identifies the adopted Steam build.
 
-A row with empty Text explicitly clears the official text. Removing a fix or fill row
-restores official text. Translation text is complete and literal; braces
-have no template meaning. Existing names and reviewed translations are terminology
-references, and unresolved mappings are recorded as deferred review decisions.
+`work/<lang>/work.csv` is the complete editable view of vanilla plus saved patches.
+It is ignored by Git. Its exact columns are:
 
-## Task selection and batch writes
+```text
+descriptor,source,vanilla,reference,patched,context,note
+```
 
-Missing tasks are derived from empty official Text and empty or absent
-fill Text. Exportable tasks additionally require nonempty English source. Task
-selection does not run quality checks, so text validation issues do not block selecting
-translation work.
+`source` is English, `vanilla` is the official target text, and `patched` is the
+editable final translation. `context` combines target context, differing English
+context, and character hints. `note` contains opinions. The source, vanilla,
+descriptor, and context columns provide the editing context; row ordering is editable.
+Reference text is advisory and is ignored when generating patches.
 
-Batch application validates the complete proposed translation, retains unrelated entries,
-and routes rows to fix/fill automatically in official order. It stages every changed file
-and a backup before replacing files atomically one at a time. Validation and staging
-failures leave both files unchanged; an I/O error during replacement rolls back completed
-replacements. The pair is not transactional across process crashes. It does not implement
-coordination between concurrent writers.
+Reference pairs are hardcoded: Simplified/Traditional Chinese and
+`spanish_es`/`spanish_latam`. Reference text includes the other variant's saved
+patches, matched by descriptor. Missing reference entries and unpaired languages
+produce an empty column. Reference text is advisory, never copied automatically.
 
-## Validation and reports
+## Clean saved differences
 
-Editable translation text is compared with English source. Existing official differences in
-placeholders, numbers, or line breaks are ignored when those features are preserved
-by the translation. Placeholder/tag errors block writes and builds; other findings are warnings.
+Tracked `patch/<lang>/fix.csv` and `fill.csv` use `descriptor,text,note`.
+Only rows whose patched text differs exactly from vanilla are saved. Nonempty
+official text routes a difference to fix; empty/whitespace official text routes it
+to fill. Empty patch text explicitly clears nonempty official text. Restoring
+official text removes the override. Opinions do not create a difference by themselves.
+Opinions attached to differences are tracked; opinions on unchanged text stay in work.
+There is no independent review state or review CSV.
 
-English source is required for task export and grouping. Validation and build can
-operate without it, explicitly reporting that English comparisons were skipped.
+Stored roles survive upstream changes. A fix with nonempty official text is
+`fixed`; a fill with empty official text is `filled`; a fill whose official text
+became nonempty is `stale`. Stale fills remain active with warnings until the
+complete worksheet is explicitly saved. A fix whose official text becomes empty
+is retained but fails saved-patch validation. Neither sync nor reads migrate rows.
+Removed descriptors remain in their saved file and are excluded from rendering;
+saving the full current worksheet removes those obsolete overrides.
 
-Validation writes `issues.csv` and `report.json` under `work/<lang>/`.
-Reports include separate fix/fill counts and remaining missing translations.
+## Worksheet integrity and saving
 
-## Persistent review state
+The workspace consists of `work.csv` alone. Source, vanilla, and context cells are
+compared directly with current official inputs; no hashes, sidecar state, or
+independent saved-progress records are maintained.
 
-Review is separate from missing-translation tasks and does not change build inputs.
-`patch/<lang>/review.csv` stores `Descriptor,Status,Hash,Note`; absent entries are pending.
-Records are saved in `deferred`, `fixed`, `accepted` order, then official entry order within
-each state. Removed Descriptors sort after current entries within their state.
-`accepted` requires an exactly empty Note; `fixed` requires the problem and correction
-evidence; `deferred` requires the unresolved question and missing evidence. Invalid notes
-are rejected both when importing decisions and reading saved state. `accepted` means the
-agent inspected the current text without finding a need for changes, not human approval.
-`fixed` can describe corrections to our own fill text as well as official translations;
-it does not determine which translation file holds an entry.
-A 12-character SHA-256 prefix
-of JSON `["review-v2", English, official target Text, final Text, target Context,
-target CharLimit, English Context, English CharLimit]` binds each decision to its
-inspection evidence. Any of these fields changing makes the record stale, even when an
-override masks an upstream translation change. Build ID alone does not invalidate review.
-Stale entries precede pending entries in default batches. Removed Descriptors
-are retained and reported separately. State is tracked in Git alongside translation fixes
-so review progress survives moving machines. Writes are single-writer; concurrent changes
-must be reconciled through Git. Temporary batches remain under ignored `work/<lang>/`.
+Generation resumes existing work. Explicit regeneration carries opinions for
+surviving descriptors and rebuilds patched text from saved patches, replacing
+unsaved translation edits. Checking and saving reject missing, extra, or duplicate
+rows and source/vanilla/context that no longer match official inputs. References
+remain advisory even when the other language changes. Saving explicitly confirms
+the complete worksheet as the new patch, including when saved patches changed
+since the worksheet was generated.
 
-Decision import validates all rows before atomically replacing the state file. It
-rejects stale hashes, unknown entries, invalid states, unsupported fixed decisions,
-and accepted/fixed decisions with blocking errors. Blank statuses are left unrecorded.
-Review export includes both official and final text, previous decisions, and constraints.
-It never marks tasks automatically. An export with no matching tasks reports that fact
-and leaves existing batches untouched. Before replacing a batch with unrecorded or
-superseded decisions, export copies its decision CSV and existing JSON into a unique
-`review-history/` directory beside the CSV, and reports the backup location. This protects
-work without blocking exports after a content/hash migration. Custom JSON output paths
-allow separate batches, with the same-stem CSV holding their decisions; the authoritative
-`review.csv` path is protected from use as an export target.
+Saving validates the complete proposed result before replacing either patch file.
+Both patches are staged with temporary backups. Recoverable I/O failures
+roll back all replacements; failed recovery retains backups and reports their paths.
+Operations are single-writer and not transactional across process crashes.
+
+## Validation and build
+
+Worksheet checking validates proposed differences without saving them. Builds validate
+saved patches and never read editable worksheets. Text checks compare placeholders,
+numbers, line breaks, and character hints with English, tolerating existing official
+differences when preserved. Placeholder errors block saves/builds; other findings warn.
+
+Checks print counts and individual issues directly. Check, patch, and build create
+no diagnostic files in the workspace. Task procedures and command examples live in the
+[translation skill](../.agents/skills/translate/SKILL.md).

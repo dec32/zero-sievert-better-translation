@@ -80,21 +80,13 @@ BetterTrans 是改善 ZERO Sievert 官方翻譯的社群製作模組。
 工具鏈的入口定義在 `justfile` 中，常用指令如下：
 
 ```sh
-just sync       # 從遊戲本體同步官方翻譯
-just build      # 建置發布套件 dist/better-trans/ 和 dist/better-trans.zip
-just install    # 建置套件並安裝到本機遊戲
+just sync       # 匯入官方資料
+just work       # 產生或繼續編輯完整工作表
+just check      # 檢查工作表
+just patch      # 確認工作表並儲存翻譯差異
+just build      # 從官方資料與已儲存的補丁建置發布套件
+just install    # 安裝至 mods 與 vm/mods
+just uninstall  # 移除兩處本機安裝
 ```
 
-官方翻譯檔案位於 `vanilla/languages/{TARGET_LANG}`，請勿修改。
-
-翻譯工作檔案位於 `patch/{TARGET_LANG}`；修正既有翻譯記錄在 `fix.csv`，補充缺少的翻譯記錄在 `fill.csv`。
-
-CSV 檔案使用 `Descriptor,Text` 兩欄，其中 `Descriptor` 用來識別文字項目，`Text` 填寫對應的譯文：
-
-```csv
-Descriptor,Text
-item.consumable.cooked_pasta,義大利麵
-item.consumable.pasta,乾義大利麵
-```
-
-執行 `just build` 時，工具會依照 `Descriptor` 將兩份 CSV 中的修正與補充合併到遊戲官方翻譯中，產生可直接安裝的 MOD 發布套件。
+在 `work/{TARGET_LANG}/work.csv` 的 `patched` 欄編輯譯文，在 `note` 欄填寫意見。工作表不納入 Git；`just patch` 會將翻譯差異及其意見儲存至 `patch/{TARGET_LANG}/fix.csv` 與 `fill.csv`。詳細說明請見[翻譯技能](../../.agents/skills/translate/SKILL.md)。

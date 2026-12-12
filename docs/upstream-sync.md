@@ -2,38 +2,41 @@
 
 ## Version identity
 
-`upstream.lock` is tracked JSON with `steam_app_id` and `steam_build_id` strings only.
-It replaces the ignored local `vanilla/manifest.json`; there are no file fingerprints,
-local paths, or timestamps. Version identity is trusted from the import source, not
-inferred from local file contents. Manual replacement of vanilla is readable but cannot
-be authenticated against this lock; lock output describes the last synchronized build.
+`upstream.lock` is tracked JSON containing `steam_app_id` and `steam_build_id`
+strings. The source game/depot determines version identity; local file contents
+are not used to guess a version.
 
-`sync` reads appmanifest_1782120.acf from the game directory or its ancestors. Standalone
-depots may use a verified explicit Build ID; it must agree with any detected manifest.
-Lower builds are rejected. Equal builds are allowed, but different official files at the
-same build are rejected when local vanilla is present (direct byte comparison, no stored
-fingerprints). An absent local vanilla may be restored at the locked or a newer build.
-With no GAME_DIR, existing vanilla can be initialized from a supplied Build ID or
-reconciled at its already locked build; it cannot be relabeled as a newer build.
+Sync reads `appmanifest_1782120.acf` from the game directory or its ancestors.
+Standalone depots require an explicit verified Build ID that agrees with any
+detected manifest. Older builds are rejected. Equal builds are accepted only
+when their official inputs match existing vanilla byte for byte. Missing local
+vanilla can be restored at the locked or a newer build. Without GAME_DIR,
+existing vanilla can be initialized with a verified ID or resynchronized at its
+locked build, but cannot be relabeled as newer.
 
-## Reconciliation and recovery
+## Scope and recovery
 
-Official CSVs, language config, and configured fonts are validated in a staging directory.
-All existing translation languages plus TARGET_LANG are reconciled against staged data;
-removed languages are retained with a notice. Review records are reordered but their
-hashes/decisions are never silently refreshed. Replacement of vanilla, translation files,
-and lock uses backups with rollback on I/O failure. A rollback failure retains recovery
-files and reports their location. This is a single-writer operation, not crash-transactional.
-The lock is written last. Sync does not require old translations to pass quality checks,
-so new placeholders or source changes remain available to the ordinary review workflow.
+Sync imports official CSVs, language configuration, fonts, and the version lock.
+It never writes patch files, worksheets, or opinions. Existing
+languages are inspected against staged official inputs; removed languages are
+retained with a notice. A newly official translation for a fill produces a stale
+notice, not a migration to fix. Translation quality does not block adopting new
+official data, so changed placeholders remain available to worksheet editing.
 
-## Status and review visibility
+Official inputs are validated in a staging directory before replacing vanilla.
+Vanilla and the lock are replaced with rollback backups; the lock is written last.
+A rollback failure retains recovery files and reports their location. This is a
+single-writer operation, not crash-transactional.
 
-Ordinary CLI commands report locked build, stale/pending/deferred counts and removed
-entries; reports also list reclassified and obsolete override Descriptors. Review progress
-is advisory: malformed review records produce a notice without blocking independent
-translation/check/build commands. Review commands still validate those records strictly.
-`status` works before synchronization or when local vanilla is missing, reporting the
-need for sync without requiring a language catalog first. Read commands do not
-require a separate update-preparation command or rewrite inputs during reads. A successful
-build is not a declaration that stale reviews or missing translations have been resolved.
+## Visibility
+
+Status reports maintained languages and local worksheets, including missing text
+and fixed/filled/stale counts. After an official update, existing worksheets remain
+untouched. Their source, vanilla, and context columns are checked against the new
+official inputs; stale worksheets must be regenerated before saving.
+Generating work also leaves stored patch roles unchanged. Only explicitly saving a
+complete worksheet confirms the new differences and classification.
+
+The [translation data reference](translation-data.md) describes worksheet integrity
+and patch states. Agent procedures are in the
+[translation skill](../.agents/skills/translate/SKILL.md).

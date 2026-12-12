@@ -81,21 +81,13 @@ LLM Agent を使った翻訳にも対応しています。
 ツールチェーンの入口は `justfile` に定義されています。主なコマンドは次のとおりです。
 
 ```sh
-just sync       # ゲーム本体から公式翻訳を同期する
-just build      # リリースパッケージをビルドする
-just install    # ビルドしてローカルのゲームにインストールする
+just sync       # 公式データを取り込む
+just work       # 全項目を含む作業表を生成、または編集を再開する
+just check      # 作業表を検証する
+just patch      # 作業表を確定し、翻訳の差分を保存する
+just build      # 公式データと保存済みパッチからパッケージを作る
+just install    # mods と vm/mods の両方にインストールする
+just uninstall  # 両方のローカルインストールを削除する
 ```
 
-公式翻訳ファイルは `vanilla/languages/{TARGET_LANG}` に保存されます。変更しないでください。
-
-翻訳作業用のファイルは `patch/{TARGET_LANG}` にあります。既存の翻訳の修正は `fix.csv`、不足している翻訳の追加は `fill.csv` に記録します。
-
-CSV ファイルは `Descriptor,Text` の 2 列で構成されます。`Descriptor` はテキスト項目を識別し、`Text` に対応する訳文を記入します。
-
-```csv
-Descriptor,Text
-item.consumable.cooked_pasta,パスタ
-item.consumable.pasta,乾燥パスタ
-```
-
-`just build` を実行すると、ツールは `Descriptor` に基づいて 2 つの CSV に記録された修正と追加をゲームの公式翻訳に統合し、そのままインストールできる MOD リリースパッケージを生成します。
+`work/{TARGET_LANG}/work.csv` の `patched` 列に訳文を、`note` 列に意見を記入します。作業表は Git 管理対象外です。`just patch` は翻訳の差分と意見を `patch/{TARGET_LANG}/fix.csv` と `fill.csv` に保存します。詳しくは[翻訳スキル](../../.agents/skills/translate/SKILL.md)を参照してください。

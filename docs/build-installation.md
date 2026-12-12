@@ -28,7 +28,7 @@ with their language ID rather than silently disappearing from the package.
 
 ## Package output and fonts
 
-Every language is inspected and its report saved before output is staged. Any blocking
+Every language is inspected before output is staged. Any blocking
 translation error preserves the previous package. One package is
 written to `dist/better-trans/mods/BetterTrans/`, with all CSVs and one shared official font at its root.
 Build creates `dist/better-trans.zip` with the same contents, without an enclosing release directory.
@@ -70,14 +70,25 @@ registrations, with spaced arguments, one offset per line, and JSON-escaped stri
 
 ## Installation and recovery
 
-Installation copies only the mod folder to `<GAME_DIR>/mods/BetterTrans/` and stages a
-complete replacement of that directory without creating or requiring an ownership marker.
+`just install` builds once and installs the mod folder into both runtime locations:
+
+- `<GAME_DIR>/mods/BetterTrans/`
+- `<GAME_DIR>/vm/mods/BetterTrans/`
+
+Both copies are staged before either installation is replaced. This lets either
+game runtime load the same translations. No ownership marker is required.
 When an installation already has game-written values in the `meta.ini` section
 `[leave blank]`, installation preserves that section, including `workshop_id` and
-`author_id`. This keeps later uploads attached to the existing Workshop item.
+`author_id`, separately for each location. This keeps later uploads attached to
+the existing Workshop item.
 Build output and the release ZIP retain an empty section; a publisher's local
 Workshop identity is never copied into distributed metadata.
 See [publishing](publishing.md) for file releases and localized Workshop page text.
+
+`just uninstall` removes `BetterTrans` from both locations without rebuilding or
+requiring translation inputs. Missing installations are skipped, so the command
+can be repeated. Steam subscriptions and other mods are unaffected. `GAME_DIR`
+must name an existing directory; mod paths resolving outside it are rejected.
 
 Old per-language ZSBT folders are left alone;
 users should disable them when adopting the combined mod. Recoverable I/O failures roll
