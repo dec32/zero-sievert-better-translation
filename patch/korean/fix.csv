@@ -1,1 +1,9 @@
 ﻿Descriptor,Text
+base.upgrade.building_kit_workshop_1,건설 키트: 작업대 1
+base.upgrade.building_kit_workshop_2,건설 키트: 작업대 2
+tips.you_can_repair_weapons_and_armor_by,작업대 모듈이 있으면 무기와 방어구를 직접 수리할 수 있습니다
+base.module.name.workshop,작업대
+quest.desc.you_can_upgrade_your_base_by,"새 모듈을 설치해서 기지를 업그레이드할 수 있어.\nPDA를 열고 기지 페이지에서 빈 슬롯을 선택하고,\n모듈을 선택하고 설치 버튼을 클릭한 다음,\n작업대에서 키트를 제작해서,\n인벤토리의 키트를 우클릭해 사용하면 기지에 모듈을 배치할 수 있지."
+npc.bark.green_army.ally_down_2,한 명을 잃었다!
+npc.bark.crimson.flank_3,"돌아서 갈 테니, 놈을 붙잡아 둬."
+npc.bark.watcher.push_weak_target_1,도망칠 곳은 없다.
