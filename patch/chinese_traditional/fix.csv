@@ -9,10 +9,12 @@ tips.you_can_repair_weapons_and_armor_by,如果有工作台模組，你可以自
 skill.desc.greatly_increase_ergonomic_while,瞄準時大幅提升手感。瞄準時大幅提升傷害,將 Ergonomics 統一譯為二字屬性名「手感」，並保留瞄準時的手感與傷害效果。
 skill.value.desc.100_10_ergonomic_while_aiming_per,瞄準時手感每級+100%，每級額外+10%。瞄準時傷害每級+50%，每級額外+8%,將 Ergonomics 統一譯為「手感」，並保留原文的每級加成數值。
 base.module.name.workshop,工作台,依使用者指定統一基地Workshop相關名稱：原譯「工作坊」與操作介面的「工作台」不同，改為「工作台」。建築套件與workshop模組相互對應，不涉及Steam工作坊。
+quest.desc.very_good_the_green_army_grants_you,很好！綠軍準許你進入他們的掩體區。你該去跟他們談談，他們能賣你新裝備並給你工作。\n好了，回到我們的事！當土匪佔領森林村莊時，我的一位老友留下了一件如今非常珍貴的物品。\n物品應該在村莊南邊的一個袋子裡，去那裡拿回來。,
 inventory.info.accuracy,精度,依簡體中文的二字屬性設計，將「準確度」簡化為「精度」。
 inventory.info.recoil,後座,依簡體中文的二字屬性設計，將「後座力」簡化為「後座」。
 inventory.info.ergonomics,手感,將 Ergonomics 統一譯為二字屬性名「手感」，避免使用生硬的「人體工學」。
 skill.gun.desc.after_hitting_an_enemy_while_scoped,使用瞄準鏡命中敵人後，準星拖動的手感在2秒內加倍。,將 Ergonomics 統一譯為「手感」，並保留開鏡命中後2秒內提高100%的效果。
+achievement.name.gun_for_hire,僱傭槍手,
 modules_description.you_can_repair_weapons_and_armor_in,你可在工作台修理武器與護甲,原譯「製作台」指向與ui.ux_workbench_title相同的基地製作、改裝或維修設施；依使用者指定統一為介面名稱「工作台」，保留原有操作與條件。
 quest.desc.you_can_upgrade_your_base_by,你可以透過安裝新模組升級基地。\n開啟 PDA，去基地建造頁面，點擊空欄位，\n選擇模組並點擊安裝按鈕，\n然後在工作台製作它的建築套件，\n在背包右鍵點擊套件並使用來放置模組到基地。,原譯「製作台」指向與ui.ux_workbench_title相同的基地製作、改裝或維修設施；依使用者指定統一為介面名稱「工作台」，保留原有操作與條件。
 npc.text.ux_first_mod,可以在工作台裝上這個。先點製作，再點改裝武器。,原譯「製作台」指向與ui.ux_workbench_title相同的基地製作、改裝或維修設施；依使用者指定統一為介面名稱「工作台」，保留原有操作與條件。
