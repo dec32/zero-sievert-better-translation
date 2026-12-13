@@ -68,6 +68,16 @@ saved patches and never read editable worksheets. Text checks compare placeholde
 numbers, line breaks, and character hints with English, tolerating existing official
 differences when preserved. Placeholder errors block saves/builds; other findings warn.
 
+Traditional Chinese inspection also scans every final `Text`, including unchanged
+official entries. OpenCC `s2tw` suggests Taiwan character forms. A second comparison
+through `t2s` and `s2tw` recognizes mixed phrases such as `輕松`. It only adds
+suggestions at aligned positions where both direct conversions left the original
+character unchanged. Placeholders, tags and reviewed expressions in
+`TRADITIONAL_PROTECTED` are excluded locally. Other text in the same entry is
+still checked. Each flagged descriptor gets one `opencc` warning with comparison
+snippets. No conversion is applied to the translation. A missing converter stops
+inspection with [installation instructions](build-installation.md#build-dependencies).
+
 Checks print counts and individual issues directly. Check, patch, and build create
 no diagnostic files in the workspace. Task procedures and command examples live in the
 [translation skill](../.agents/skills/translate/SKILL.md).

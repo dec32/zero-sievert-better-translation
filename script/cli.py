@@ -54,6 +54,9 @@ def print_report(project, data):
     if not data["source_available"]:
         print("English source unavailable; source comparisons skipped. Run just sync.")
     print(f"Checks: {errors} errors, {warnings} warnings.")
+    if project.locale == "chinese_traditional":
+        flagged = sum(item["Code"] == "opencc" for item in data["issues"])
+        print(f"OpenCC: {flagged} of {len(data['final'])} entries to review.")
     for item in sorted(data["issues"], key=lambda item: item["Severity"] != "error"):
         print(f"{item['Severity'].upper()} {item['Descriptor']} [{item['Code']}]: {item['Message']}")
 

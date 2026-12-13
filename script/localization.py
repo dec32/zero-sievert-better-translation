@@ -13,6 +13,14 @@ TRANSLATION_FIELDS = ["descriptor", "text", "note"]
 WORK_FIELDS = ["descriptor", "source", "vanilla", "reference", "patched", "context", "note"]
 PLACEHOLDERS = re.compile(r"\[[A-Z][A-Z0-9_]*\]|%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdif]|</?[A-Za-z_][A-Za-z0-9_]*(?:=[^<>]*)?>")
 
+# Keep reviewed Taiwanese terms and transliterations intact. Never exempt an
+# entire descriptor or a character like 里 that can be wrong in another word.
+TRADITIONAL_PROTECTED = re.compile(
+    rf"({PLACEHOLDERS.pattern}|背包|游標|工作台|電台|月台|轉台|槍托|茶杯托|"
+    r"干擾|了解|搜集|散布|遍布|狗娘養|這只會|扎科夫|維克托|托馬|阿納托利|"
+    r"鮑里索夫|格里戈里|斯皮里東|基里爾|烏里揚諾夫|里亞博伊|傑弗里|埃里克|格雷戈里|"
+    r"佐洛采夫|阿加普采夫|達尼利采夫|葉列梅采夫|舒瓦利采夫)"
+)
 
 
 @dataclass(frozen=True)
@@ -147,6 +155,56 @@ def text_features(text):
     }
 
 
+def traditional_issues(rows):
+    """Compare visible final text with Taiwan character conversion, without rewriting it."""
+    try:
+        from opencc import OpenCC
+        taiwan = OpenCC("s2tw")
+        simplified = OpenCC("t2s")
+    except (ImportError, OSError, RuntimeError) as error:
+        raise ValueError("Traditional Chinese checks require OpenCC (s2tw and t2s). "
+                         "Run python -m pip install -r requirements.txt") from error
+
+    def suggest(part):
+        if not part:
+            return part
+        direct = taiwan.convert(part)
+        # OpenCC may only recognize the fully simplified phrase (輕松 -> 轻松).
+        # Never replace already traditional characters via a lossy round trip.
+        simple = simplified.convert(part)
+        if simple == part:
+            return direct
+        contextual = taiwan.convert(simple)
+        if not len(part) == len(direct) == len(simple) == len(contextual):
+            return direct
+        return "".join(alt if src == sim == dst else dst
+                       for src, sim, dst, alt in zip(part, simple, direct, contextual))
+
+    for row in rows:
+        text = row["Text"]
+        parts = TRADITIONAL_PROTECTED.split(text)
+        parts[::2] = map(suggest, parts[::2])
+        candidate = "".join(parts)
+        if text == candidate:
+            continue
+        # s2tw normally preserves length. Show each changed region in context
+        # and keep the full comparison if a dictionary changes the alignment.
+        spans = []
+        if len(text) != len(candidate):
+            spans.append((0, max(len(text), len(candidate))))
+        else:
+            for i, (before, after) in enumerate(zip(text, candidate)):
+                if before == after:
+                    continue
+                start = max(0, i - 2)
+                if spans and start <= spans[-1][1]:
+                    start, _ = spans.pop()
+                spans.append((start, i + 3))
+        changes = ", ".join(f"{text[a:b]!r} -> {candidate[a:b]!r}" for a, b in spans)
+        yield {"Severity": "warning", "Descriptor": row["Descriptor"], "Code": "opencc",
+               "Message": f"Review possible Simplified Chinese (s2tw): {changes}"}
+
+
 def inspect_translation(project, patch_inputs=None):
     locale = project.locale
     data = load_translation(project, patch_inputs=patch_inputs)
@@ -184,6 +242,9 @@ def inspect_translation(project, patch_inputs=None):
         new_translation = baseline is None
         if limit.isdigit() and 0 < int(limit) < len(text) and (new_translation or len(text) > len(previous)):
             issue("warning", "length", f"{len(text)} characters exceed the hint {limit}")
+
+    if locale == "chinese_traditional":
+        issues.extend(traditional_issues(data["rendered"]))
 
     for row in data["rendered"]:
         key = row["Descriptor"]

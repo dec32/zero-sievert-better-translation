@@ -43,7 +43,9 @@ tracked in patches; opinions without a difference remain in the local worksheet.
 
 1. Run `just check <lang>`. Continue when blocking errors are resolved and every
    warning introduced by the edits has been assessed. Model names and pure variable
-   formats may legitimately match English.
+   formats may legitimately match English. For Traditional Chinese, complete the
+   [OpenCC review](references/language-variants.md#traditional-chinese-review)
+   across the whole worksheet.
 2. Before `just patch <lang>`, account for every new, changed, or removed difference
    and every stale fill that this **complete worksheet** would save. A stale fill
    now has official text: compare the two and choose official, retain ours, or revise.

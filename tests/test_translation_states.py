@@ -214,6 +214,66 @@ class WorksheetTests(unittest.TestCase):
             self.save()
         self.assertEqual(self.snapshot(), before)
 
+    def test_opencc_checks_final_traditional_text_and_repeats_without_writing(self):
+        self.project = Project(self.root, "chinese_traditional")
+        self.sheet = self.generate()
+        self.edit("fix", patched="背包裡的藥品", note="简体意见")
+        self.edit("fill", patched="背包里有药品，輕松取用。")
+        self.edit("second", patched="這是繁體中文", reference="简体参考")
+        before = self.snapshot(), self.snapshot("work")
+
+        def warnings(result):
+            return {i["Descriptor"]: i["Message"] for i in result["issues"] if i["Code"] == "opencc"}
+
+        found = warnings(workflow.check(self.project))
+        self.assertEqual(set(found), {"mature", "fill"})  # Includes unchanged official text.
+        self.assertIn("藥品", found["fill"])
+        self.assertIn("裡", found["fill"])
+        self.assertIn("輕鬆", found["fill"])
+        self.assertEqual(warnings(workflow.check(self.project)), found)
+        self.assertEqual((self.snapshot(), self.snapshot("work")), before)
+        self.assertEqual(warnings(self.save()), found)
+        self.edit("fill", patched="背包裡有藥品，輕鬆取用。")
+        self.edit("mature", patched="新增官方譯文")
+        self.assertFalse(warnings(workflow.check(self.project)))
+        self.assertEqual(warnings(inspect_translation(self.project)), found)
+        self.save()
+        self.assertFalse(warnings(inspect_translation(self.project)))
+
+    def test_opencc_preserves_terms_tags_and_traditional_homographs(self):
+        project = Project(self.root, "chinese_traditional")
+        self.write_vanilla(self.root / "vanilla", {project.locale: {
+            "names": "維克托、格里戈里、扎科夫、工作台、游標、背包、干擾",
+            "text": "皇后喝乾了水。<color=红>頭髮</color> [NAME] %s",
+            "mixed": "格里戈里在工作台旁。\n<color=红>电池</color>和药品",
+        }})
+        issues = inspect_translation(project)["issues"]
+        self.assertEqual([(i["Descriptor"], i["Severity"], i["Code"]) for i in issues],
+                         [("mixed", "warning", "opencc")])
+        self.assertIn("電池", issues[0]["Message"])
+        self.assertIn("藥品", issues[0]["Message"])
+        self.assertNotIn("紅", issues[0]["Message"])
+
+    def test_opencc_reports_mixed_phrase_in_fix_even_without_other_changes(self):
+        project = Project(self.root, "chinese_traditional")
+        self.write_vanilla(self.root / "vanilla", {project.locale: {"hint": "輕鬆探索"}})
+        self.write_patch(project.locale, "fix.csv", [("hint", "輕松探索", "")])
+        self.generate(project)
+        output = io.StringIO()
+        with patch.object(cli, "settings", return_value=project), \
+                patch.object(sys, "argv", ["cli.py", "check"]), contextlib.redirect_stdout(output):
+            self.assertEqual(cli.main(), 0)
+        self.assertIn("OpenCC: 1 of 1", output.getvalue())
+        self.assertIn("WARNING hint [opencc]", output.getvalue())
+        self.assertIn("'輕松探索' -> '輕鬆探索'", output.getvalue())
+
+    def test_opencc_missing_only_blocks_traditional_inspection(self):
+        with patch.dict(sys.modules, {"opencc": None}):
+            inspect_translation(self.project)
+            inspect_translation(Project(self.root, "japanese"))
+            with self.assertRaisesRegex(ValueError, "OpenCC.*requirements.txt"):
+                inspect_translation(Project(self.root, "chinese_traditional"))
+
     def test_empty_patched_text_explicitly_clears_official_text(self):
         self.generate()
         self.edit("other", patched="", note="明确清除")

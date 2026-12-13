@@ -1,8 +1,8 @@
 # Translation tooling architecture
 
 The tools keep original game data, editable mod sources under `patch/<lang>/`, and generated
-artifacts separate. Translation processing uses only the Python standard library;
-build additionally uses `resvg-py` to render `asset/icon.svg` into the packaged PNG.
+artifacts separate. Traditional Chinese validation uses OpenCC. Build also uses
+`resvg-py` to render `asset/icon.svg` into the packaged PNG.
 [Publishing](publishing.md) uses Python's standard library, including `tomllib`,
 and the installed game's Steamworks SDK.
 

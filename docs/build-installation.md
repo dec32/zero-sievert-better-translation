@@ -1,15 +1,16 @@
 # Build and installation
 
-## Build dependency
+## Build dependencies
 
-Install the SVG renderer with the Python interpreter used by `just`:
+Install the SVG renderer and OpenCC with the Python interpreter used by `just`:
 
 ```sh
 python3 -m pip install -r requirements.txt
 ```
 
 Use `python` instead of `python3` on Windows. An activated virtual environment is
-supported. Translation inspection and editing commands do not require this dependency.
+supported. Only builds need the renderer. Checking or saving Traditional Chinese
+and building a package containing it require [OpenCC](translation-data.md#validation-and-build).
 
 ## Language catalog
 
