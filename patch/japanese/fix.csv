@@ -27,3 +27,5 @@ difficulty.menu.tooltip.npc_hunter_extra_loot,同レベルの他NPCに比べて�
 difficulty.menu.npc_loot_unseen_fights,視界外でのNPCの略奪,公式訳「不可視の戦闘でのNPCの略奪」は画面外での行動を示す設定名として硬く不自然。説明に沿い「視界外でのNPCの略奪」に整理。
 difficulty.menu.tooltip.npc_loot_bodies,オンにすると、NPCが殺した敵の死体へと接近し、アイテムを回収して自分が死ぬまで所持する。ハンターも戦闘後に略奪しに来ることがある。オフにすると、NPCはプレイヤー付近や視界の外でもお互いから略奪しなくなり、どの死体にも元の持ち物がそのまま残る。,公式訳末尾の「それぞれが各自の持ち物を所持しつづける」は重複が多く対象も読みにくい。死体に持ち物が残るという自然な説明に修正。その他の条件は維持。
 difficulty.menu.enemy_out_of_sight_visibility,視界外の敵の表示,公式訳「視界の外の敵認識」は表示設定の名前として助詞関係が不自然。対応する説明に沿い「視界外の敵の表示」に修正。
+item.context.ux_collect,収納,
+ui.ux_toast_collect_bunker_only,自動収納はバンカー内でのみ可能です,
