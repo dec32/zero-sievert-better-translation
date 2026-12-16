@@ -335,3 +335,5 @@ npc.bark.crimson.covering_fire_1,我掩护，快上！,官方“我掩护，快�
 npc.bark.crimson.grenade_out_1,破片手雷已投出！,官方“破片手雷出手！”搭配生硬；保留破片手雷信息，改为自然的投弹通报。
 npc.bark.hunter.ally_down_2,你得付出代价。,官方“拿命来偿吧。”用语生硬；结合队友阵亡后的威胁语境，改为自然的“你得付出代价。”。
 difficulty.menu.npc_loot_unseen_fights,NPC搜刮视野外的尸体,官方“NPC搜刮视野外的战斗”动宾搭配不通；对应说明明确搜刮战败者尸体，改为“NPC搜刮视野外的尸体”。
+item.context.ux_collect,存入,
+ui.ux_toast_collect_bunker_only,只能在地堡中自动存入,
