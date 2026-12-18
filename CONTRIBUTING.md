@@ -39,9 +39,8 @@ docs: Clarify installation instructions
 chore: Ignore generated files
 ```
 
-Keep each commit focused on one purpose. Separate translation changes from tooling
-changes, and separate languages where practical. If a mixed commit is necessary,
-choose its type based on the primary purpose and write its description in English.
+Keep each commit focused on one purpose. Commit each patch language separately.
+Keep files outside `patch/` in separate commits.
 
 Use a half-width colon followed by a space (`: `). Keep titles concise and omit the
 final period. Add a commit body only when needed to explain the reason or impact.
@@ -54,19 +53,25 @@ Enable the tracked hook after cloning (Python 3 is required):
 git config --local core.hooksPath .githooks
 ```
 
-The hook uses a `sh` entry point, supported by Git for Windows as well as macOS/Linux.
-It tries `py -3`, `python`, then `python3`, verifies that the launcher runs Python 3,
-and runs `.githooks/commit_msg.py`. At least one must be available to Git; otherwise
-commits fail with an installation message.
+Both hooks share a shell launcher in `.githooks/`. It tries `py -3`, `python`,
+then `python3`. The checks use the Python standard library and work without a game
+installation. Run `python3 .githooks/test_hooks.py` to test them in temporary repositories.
 
-The `commit-msg` hook checks allowed types, required language scopes for translation
-commits, optional scopes for other types, the `: ` separator, nonempty descriptions,
-and the absence of surrounding whitespace or a final period. Language scopes use
-lowercase letters, digits, and underscores, starting with a letter. Use the official
-language ID; the hook checks its format, not whether that ID exists in game data.
-It does not attempt to detect the natural language of the description; the language
-requirements above still apply.
+`pre-commit` checks the Git index, including both paths of a rename. A patch commit
+may change only `fix.csv` and `fill.csv` for a single official language. The list
+in [pre_commit.py](.githooks/pre_commit.py) includes Traditional Chinese and must
+be updated when the game adds a language. The hook checks the staged CSV header,
+row structure and descriptor uniqueness across both files. See the
+[translation data reference](docs/translation-data.md) for empty text semantics.
 
-A full-width colon (`：`) used as the title separator is automatically replaced with
-`: `, including normalization of spaces immediately after it. Other formatting errors
-are rejected with instructions. Description punctuation and the commit body are preserved.
+`commit-msg` requires the translation scope to match the staged patch language.
+Other commits use an optional scope beginning with an ASCII letter or digit,
+followed by letters, digits, dots, underscores, slashes or hyphens. The hook
+normalizes a full-width title separator to `: ` and preserves the body.
+It rejects surrounding whitespace, control and formatting characters, final
+periods and descriptions lacking letters in the expected script.
+
+Script checks are approximate. For example, a Japanese title containing kanji
+without kana is accepted with a warning. The hook also warns about common
+Simplified and Traditional Chinese mix-ups. Review the wording yourself,
+especially for languages sharing a writing system.
