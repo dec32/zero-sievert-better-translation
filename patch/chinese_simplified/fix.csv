@@ -8,71 +8,71 @@ npc.networker,中间人,依据角色自述的人脉、情报与委托撮合职�
 npc.the_networker,中间人,依据角色自述的人脉、情报与委托撮合职责，将联络员统一改称中间人；相关提示同步称呼。
 npc.engineer_volkov,工程师 沃尔科夫,工程师是称谓而非姓名组成部分，去除误用的姓名间隔号。
 item.desc.to_use_this_repair_kit_put_the_weapon,将武器装备到主武器栏位，然后右键点击维修工具并选择使用，即可修理武器。,补明右键点击维修工具，而不是武器；保留主武器栏位的操作条件。
-stats.total_mutants_killed,猎杀突变体,
+stats.total_mutants_killed,猎杀突变体,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
 trade.trader.sniper_rifle_and_dmr,狙击枪和精准步枪,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
-base.upgrade.building_kit_ammo_1,建造套件: 制弹机1,
-base.upgrade.building_kit_ammo_2,建造套件: 制弹机2,
-base.upgrade.building_kit_radio_station_1,建造套件: 电台1,
-base.upgrade.building_kit_radio_station_2,建造套件: 电台2,
-base.upgrade.building_kit_shooting_range_1,建造套件: 试枪区1,
-base.upgrade.building_kit_shooting_range_2,建造套件: 试枪区2,
-base.upgrade.building_kit_storage_1,建造套件: 仓库1,
-base.upgrade.building_kit_storage_2,建造套件: 仓库2,
+base.upgrade.building_kit_ammo_1,建造套件: 制弹机1,此处对应 Ammo producer 模块「制弹机」，用模块名标明制作条件或套件用途，避免与成品弹药混淆。
+base.upgrade.building_kit_ammo_2,建造套件: 制弹机2,此处对应 Ammo producer 模块「制弹机」，用模块名标明制作条件或套件用途，避免与成品弹药混淆。
+base.upgrade.building_kit_radio_station_1,建造套件: 电台1,基地模块名是「电台」，建造套件沿用此名，区别于任务地点广播站。
+base.upgrade.building_kit_radio_station_2,建造套件: 电台2,基地模块名是「电台」，建造套件沿用此名，区别于任务地点广播站。
+base.upgrade.building_kit_shooting_range_1,建造套件: 试枪区1,套件用于建造「试枪区」模块，按模块名标示，方便购买时核对。
+base.upgrade.building_kit_shooting_range_2,建造套件: 试枪区2,套件用于建造「试枪区」模块，按模块名标示，方便购买时核对。
+base.upgrade.building_kit_storage_1,建造套件: 仓库1,基地 Storage 对应「仓库」模块，库存页是其扩充的内容，套件和升级界面都应能对应模块名。
+base.upgrade.building_kit_storage_2,建造套件: 仓库2,基地 Storage 对应「仓库」模块，库存页是其扩充的内容，套件和升级界面都应能对应模块名。
 base.upgrade.building_kit_workshop_1,建造套件: 工作台1,按用户指定统一基地Workshop相关术语：原译“建造套件: 工作室1”与操作界面ui.ux_workbench_title的“工作台”不同，改为“建造套件: 工作台1”。套件在游戏数据中的base_upgrade.id为workshop，与模块同属一组；不涉及Steam创意工坊。
 base.upgrade.building_kit_workshop_2,建造套件: 工作台2,按用户指定统一基地Workshop相关术语：原译“建造套件: 工作室2”与操作界面ui.ux_workbench_title的“工作台”不同，改为“建造套件: 工作台2”。套件在游戏数据中的base_upgrade.id为workshop，与模块同属一组；不涉及Steam创意工坊。
 weapon.mod.tr_15_b_mag_magazine_gen_t3_green,TR-15 B 绿色弹匣 GEN T3,补回Green颜色标识，与普通及沙色GEN T3弹匣区分。
 weapon.mod.fanaz_attachment_rail,Fanaz 配件导轨,原文attachment rail不含advanced，避免与Fanaz高级导轨混淆。
 weapon.mod.snake_sight,Snake 瞄准镜,修正品牌字母顺序拼错Sanke，与英文Snake一致。
-ammo.type.12_7x55mm_bp_round,12.7x55mm穿甲弹,
-ammo.type.12_7x55mm_hp_round,12.7x55mm空尖弹,
-ammo.type.12_7x55mm_ps_round,12.7x55mm钢芯弹,
-ammo.type.12x70mm_buckshot,12/70鹿弹,
-ammo.type.12x70mm_slug,12/70独头弹,
-ammo.type.12x70mm_ap_slug,12/70穿甲独头弹,
-ammo.type.357_magnum,.357马格南弹,
-ammo.type.45_acp_ap,.45 ACP穿甲弹,
-ammo.type.45_acp_subsonic,.45 ACP亚音速弹,
-ammo.type.5_45x39mm_ps,5.45x39mm钢芯弹,
-ammo.type.5_45x39mm_bt,5.45x39mm曳光弹,
-ammo.type.5_45x39mm_hp,5.45x39mm空尖弹,
-ammo.type.5_45x39mm_subsonic,5.45x39mm亚音速弹,
-ammo.type.5_56x45mm_m855,5.56x45mm M855弹,
-ammo.type.5_56x45mm_hp,5.56x45mm空尖弹,
-ammo.type.5_56x45mm_m995,5.56x45mm M995穿甲弹,
-ammo.type.5_56x45mm_subsonic,5.56x45mm亚音速弹,
-ammo.type.5_7x28mm_r37,5.7x28mm R37弹,
-ammo.type.5_7x28mm_ss190,5.7x28mm SS190穿甲弹,
-ammo.type.5_7x28mm_subsonic,5.7x28mm亚音速弹,
-ammo.type.7_62x25mm_fmj,7.62x25mm全金属被甲弹,
-ammo.type.7_62x25mm_pst,7.62x25mm钢芯弹,
-ammo.type.7_62x39mm_ps,7.62x39mm钢芯弹,
-ammo.type.7_62x39mm_bp,7.62x39mm穿甲弹,
-ammo.type.7_62x39mm_hp,7.62x39mm空尖弹,
-ammo.type.7_62x39mm_subsonic,7.62x39mm亚音速弹,
-ammo.type.7_62x51mm_m80,7.62x51mm M80弹,
-ammo.type.7_62x51mm_fmj,7.62x51mm全金属被甲弹,
-ammo.type.7_62x51mm_m61,7.62x51mm M61穿甲弹,
-ammo.type.7_62x54rmm_snb,7.62x54Rmm SNB穿甲弹,
-ammo.type.9x18mm_ps,9x18mm钢芯弹,
-ammo.type.9x18mm_pbm,9x18mm PBM穿甲弹,
-ammo.type.9x19mm_pso,9x19mm PSO运动弹,
-ammo.type.9x19mm_ap,9x19mm穿甲弹,
-ammo.type.9x19mm_subsonic,9x19mm亚音速弹,
-ammo.type.9x39mm_sp_5,9x39mm SP-5亚音速弹,
-ammo.type.9x39mm_bp,9x39mm穿甲弹,
-storage.storage_kit,仓库扩展包,
+ammo.type.12_7x55mm_bp_round,12.7x55mm穿甲弹,按游戏内同口径容器的弹种命名，将 BP 标为「穿甲弹」，便于对照弹药和容器。
+ammo.type.12_7x55mm_hp_round,12.7x55mm空尖弹,按游戏内同口径容器的弹种命名，将 HP 标为「空尖弹」，便于对照弹药和容器。
+ammo.type.12_7x55mm_ps_round,12.7x55mm钢芯弹,按游戏内同口径容器的弹种命名，将 PS 标为「钢芯弹」，便于对照弹药和容器。
+ammo.type.12x70mm_buckshot,12/70鹿弹,沿用霰弹口径「12/70」的写法，口径与弹种间距由构建统一处理。
+ammo.type.12x70mm_slug,12/70独头弹,沿用霰弹口径「12/70」的写法，口径与弹种间距由构建统一处理。
+ammo.type.12x70mm_ap_slug,12/70穿甲独头弹,沿用霰弹口径「12/70」的写法，口径与弹种间距由构建统一处理。AP 表示穿甲，保留与普通弹种的区别。
+ammo.type.357_magnum,.357马格南弹,保留 .357 口径，给马格南补上「弹」，与同类弹药物品名的后缀一致。
+ammo.type.45_acp_ap,.45 ACP穿甲弹,按游戏内同口径容器的弹种命名，将 AP 标为「穿甲弹」，便于对照弹药和容器。
+ammo.type.45_acp_subsonic,.45 ACP亚音速弹,沿用弹药容器中的「.45 ACP亚音速弹」写法，补齐弹种后缀，口径与中文的间距由构建处理。
+ammo.type.5_45x39mm_ps,5.45x39mm钢芯弹,按游戏内同口径容器的弹种命名，将 PS 标为「钢芯弹」，便于对照弹药和容器。
+ammo.type.5_45x39mm_bt,5.45x39mm曳光弹,按游戏内同口径容器的弹种命名，将 BT 标为「曳光弹」，便于对照弹药和容器。
+ammo.type.5_45x39mm_hp,5.45x39mm空尖弹,按游戏内同口径容器的弹种命名，将 HP 标为「空尖弹」，便于对照弹药和容器。
+ammo.type.5_45x39mm_subsonic,5.45x39mm亚音速弹,沿用弹药容器中的「5.45x39mm亚音速弹」写法，补齐弹种后缀，口径与中文的间距由构建处理。
+ammo.type.5_56x45mm_m855,5.56x45mm M855弹,保留弹药型号 M855，补上「弹」使物品名与同型号容器一致。
+ammo.type.5_56x45mm_hp,5.56x45mm空尖弹,按游戏内同口径容器的弹种命名，将 HP 标为「空尖弹」，便于对照弹药和容器。
+ammo.type.5_56x45mm_m995,5.56x45mm M995穿甲弹,保留型号 M995，按同型号容器标注「穿甲弹」，便于区别同口径弹种。
+ammo.type.5_56x45mm_subsonic,5.56x45mm亚音速弹,沿用弹药容器中的「5.56x45mm亚音速弹」写法，补齐弹种后缀，口径与中文的间距由构建处理。
+ammo.type.5_7x28mm_r37,5.7x28mm R37弹,保留弹药型号 R37，补上「弹」使物品名与同型号容器一致。
+ammo.type.5_7x28mm_ss190,5.7x28mm SS190穿甲弹,保留型号 SS190，按同型号容器标注「穿甲弹」，便于区别同口径弹种。
+ammo.type.5_7x28mm_subsonic,5.7x28mm亚音速弹,沿用弹药容器中的「5.7x28mm亚音速弹」写法，补齐弹种后缀，口径与中文的间距由构建处理。
+ammo.type.7_62x25mm_fmj,7.62x25mm全金属被甲弹,按游戏内同口径容器的弹种命名，将 FMJ 标为「全金属被甲弹」，便于对照弹药和容器。
+ammo.type.7_62x25mm_pst,7.62x25mm钢芯弹,按游戏内同口径容器的弹种命名，将 PST 标为「钢芯弹」，便于对照弹药和容器。
+ammo.type.7_62x39mm_ps,7.62x39mm钢芯弹,按游戏内同口径容器的弹种命名，将 PS 标为「钢芯弹」，便于对照弹药和容器。
+ammo.type.7_62x39mm_bp,7.62x39mm穿甲弹,按游戏内同口径容器的弹种命名，将 BP 标为「穿甲弹」，便于对照弹药和容器。
+ammo.type.7_62x39mm_hp,7.62x39mm空尖弹,按游戏内同口径容器的弹种命名，将 HP 标为「空尖弹」，便于对照弹药和容器。
+ammo.type.7_62x39mm_subsonic,7.62x39mm亚音速弹,沿用弹药容器中的「7.62x39mm亚音速弹」写法，补齐弹种后缀，口径与中文的间距由构建处理。
+ammo.type.7_62x51mm_m80,7.62x51mm M80弹,保留弹药型号 M80，补上「弹」使物品名与同型号容器一致。
+ammo.type.7_62x51mm_fmj,7.62x51mm全金属被甲弹,按游戏内同口径容器的弹种命名，将 FMJ 标为「全金属被甲弹」，便于对照弹药和容器。
+ammo.type.7_62x51mm_m61,7.62x51mm M61穿甲弹,保留型号 M61，按同型号容器标注「穿甲弹」，便于区别同口径弹种。
+ammo.type.7_62x54rmm_snb,7.62x54Rmm SNB穿甲弹,保留型号 SNB，按同型号容器标注「穿甲弹」，便于区别同口径弹种。
+ammo.type.9x18mm_ps,9x18mm钢芯弹,按游戏内同口径容器的弹种命名，将 PS 标为「钢芯弹」，便于对照弹药和容器。
+ammo.type.9x18mm_pbm,9x18mm PBM穿甲弹,保留型号 PBM，按同型号容器标注「穿甲弹」，便于区别同口径弹种。
+ammo.type.9x19mm_pso,9x19mm PSO运动弹,保留型号 PSO，按对应容器完整标注「PSO运动弹」，避免只凭代号辨认弹种。
+ammo.type.9x19mm_ap,9x19mm穿甲弹,按游戏内同口径容器的弹种命名，将 AP 标为「穿甲弹」，便于对照弹药和容器。
+ammo.type.9x19mm_subsonic,9x19mm亚音速弹,沿用弹药容器中的「9x19mm亚音速弹」写法，补齐弹种后缀，口径与中文的间距由构建处理。
+ammo.type.9x39mm_sp_5,9x39mm SP-5亚音速弹,保留型号 SP-5，按对应容器完整标注「SP-5亚音速弹」，避免只凭代号辨认弹种。
+ammo.type.9x39mm_bp,9x39mm穿甲弹,按游戏内同口径容器的弹种命名，将 BP 标为「穿甲弹」，便于对照弹药和容器。
+storage.storage_kit,仓库扩展包,此类套件用于扩充仓库容量，名称沿用「仓库扩展包」，与一次性道具对应。
 item.book.read_this_to_gain_1_point_in_cardio,阅读可使健身运动技能提高1点,原译漏掉健身运动技能名，补明增加的技能及1点数值。
 item.book.read_this_book_to_learn_new_barter_and,阅读可解锁新的交易和制作选项,原文是解锁交易和制作选项，不是学习新的技能；并列关系为and。
 item.book.respec_book_gunsmith,枪械工艺专精重置,本轮已纠正skill.name.gunsmith为枪械工艺，普通技能书也用同名，因此重置书可以确定使用该名称。
-chest.garden,花园,
-chest.novice_bandit,新手匪徒,
+chest.garden,花园,Garden 对应种植模块，两级建造套件均称「花园」，统一模块和产出容器名称。
+chest.novice_bandit,新手匪徒,novice 表示资历，译作「新手」；Bandit 按阵营名译为「匪徒」，不额外赋予喽啰身份。
 chest.sniper,狙击枪箱,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
-trade.barter.coffee,咖啡粉,
+trade.barter.coffee,咖啡粉,此处为交易材料 Coffee，和任务物品「咖啡粉」对应，区别于可饮用的 cup of coffee（咖啡）。
 item.consumable.bottle_of_rotten_water,变质瓶装水,rotten指变质，不只是超过保质期；与本批变质食物的命名保持一致。
 item.consumable.cooked_pasta,意面,Cooked pasta为烹饪成品，统一称为“意面”，与食材“干意面”区分，替换原先不自然的料理称呼。
 item.consumable.pasta,干意面,Pasta为盒装干制食材，统一称为“干意面”，与Cooked pasta成品“意面”区分。
 ui.question,询问,Question用于交互问题选项，不是描述。
-ui.gameanalytics_privacy_policy,GameAnalytics隐私政策,
+ui.gameanalytics_privacy_policy,GameAnalytics隐私政策,GameAnalytics 是提供数据分析服务的品牌，保留名称以便识别隐私政策的主体。
 ui.you_can_only_receive_equipment_by,只有启用硬核难度选项后，才能领取装备,原文指激活硬核难度选项，并非只能选择硬核预设。
 ui.the_weapon_s_condition_is_too_low_for,武器耐久过低，无法使用此修理套件,区分耐久过低与过高，帮助玩家判断适用范围。
 ui.the_weapon_s_condition_is_too_high_for,武器耐久过高，无法使用此修理套件,补回too high的方向信息。
@@ -81,8 +81,8 @@ ui.the_armor_s_condition_is_too_high_for,护甲耐久过高，无法使用此修
 ui.not_enough_inventory_space_to_scrap,库存空间不足，无法分解该物品,补回分解操作的失败原因范围。
 ui.you_can_not_join_another_faction,无法加入其他阵营,another并不只限对立阵营，避免缩小限制范围。
 ui.not_enough_inventory_space_to_unload,库存空间不足，无法卸下该武器的弹药,unload在此为卸弹，补回具体操作。
-ui.storage_module_cannot_be_uninstalled,无法卸载仓库模块,
-npc.interaction.a_marvel_there_is_a_village_in_the,世外桃源。森林中央有个村庄，村民基本上都是伐木工。\n后来不知是哪个天才在附近建了个该死的锯木厂。\n这是条发财的好路子，但噪音搞得人夜里睡不着觉。\n我们抗议过，那些唯利是图的狗东西根本不在乎。\n核电站事故发生后，一部分人跟着士兵离开了，其余人还是留在那里。\n前阵子村庄被匪徒袭击。我不知道村民们怎么样了，只知道从那以后再也没人来看过我...,
+ui.storage_module_cannot_be_uninstalled,无法卸载仓库模块,基地 Storage 对应「仓库」模块，库存页是其扩充的内容，套件和升级界面都应能对应模块名。
+npc.interaction.a_marvel_there_is_a_village_in_the,世外桃源。森林中央有个村庄，村民基本上都是伐木工。\n后来不知是哪个天才在附近建了个该死的锯木厂。\n这是条发财的好路子，但噪音搞得人夜里睡不着觉。\n我们抗议过，那些唯利是图的狗东西根本不在乎。\n核电站事故发生后，一部分人跟着士兵离开了，其余人还是留在那里。\n前阵子村庄被匪徒袭击。我不知道村民们怎么样了，只知道从那以后再也没人来看过我...,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 npc.interaction.after_the_accident_i_never_ventured_so,事故发生后，我就没再冒险去过那么靠北的地方，不知道那里现在是什么样。\n工业区以东以前有片沼泽。,原文说没去过更北边，不是没离开过地堡；保留地理线索和换行。
 npc.interaction.after_the_disaster_those_guys_came_npc,灾难发生后，那些人来了，穿着绿色连体服，看起来像科幻电影里的人。\n他们命令我跟着走，说在某个地堡里找到了安全的地方。\n我一直住在这里，不想离开，就拿步枪威胁他们，让他们滚蛋。\n有个混蛋开枪打中了我的腿，随后他们就把我扔在这里。他叫……哦，对！波格丹诺夫！列兵波格丹诺夫！其他人拦住他时，我听到了这个名字。\n我的腿已经愈合了，但还没好利索，几乎没法再打猎。,补回列兵身份，纠正原译将未完全康复说成一直好不了、几乎不能打猎说成完全不能。
 npc.interaction.ah_dirty_bastards_ni_m_just_a_poor_old,啊，那帮肮脏的混蛋……\n我只是个可怜的老头！\n来吧，猎人！做你该做的事吧！,纠正断裂标点及无依据的没剩几天，保持原文两次换行。
@@ -93,13 +93,13 @@ npc.interaction.i_can_carry_you_wherever_you_want_nyou,你想去哪儿，我都�
 npc.interaction.i_don_t_know_hunter_npc_dialogue,我不知道，猎人！\n我已经派了小队去现场，很快我们就会搭建一个密封结构，以便于对它进行研究。有空就过去看看吧。\n不过我不明白你是怎么活下来的。你这条命太硬了，哈哈哈。,补回定期去现场查看的提示。
 npc.interaction.i_was_a_conductor_of_zakov_s_train,我以前是扎科夫火车站的列车长。\n爆炸后，绿军要求我——准确地说，是命令我——留在扎科夫。\n我当了40年列车长，他们说我熟悉这里的铁路，能派上用场。,保留40年，纠正they said为NPC自我贬低的错误。
 npc.interaction.if_you_continue_to_the_left_you_will,继续往左走，你会看到一间放着箱子和工作台的房间。\n你可以随意使用那里，只要有能力，甚至可以在里面建造东西。\n建议你看看工作台，可以在那里制作狩猎所需的物品。,补明工作台可制作狩猎物品，保留教程功能。
-npc.interaction.in_the_forest_you_will_find_mainly,森林是匪徒和野兽的地盘。林地中央的村庄似乎还有人烟，但几周前遭到匪徒的洗劫，只有少数幸存者来地堡避难。\n还有个废弃的旧锯木厂，同样也被匪徒占据。\n绿军在森林里有前哨站，他们不会一看到你就格杀勿论，但也别去惹他们。,
+npc.interaction.in_the_forest_you_will_find_mainly,森林是匪徒和野兽的地盘。林地中央的村庄似乎还有人烟，但几周前遭到匪徒的洗劫，只有少数幸存者来地堡避难。\n还有个废弃的旧锯木厂，同样也被匪徒占据。\n绿军在森林里有前哨站，他们不会一看到你就格杀勿论，但也别去惹他们。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 npc.interaction.it_was_a_nuclear_power_plant_active,核电站一直运行到2014年，之后当地政府授权跨国企业深红公司进驻，将其改造成秘密实验室。但当地政府不愿承担任何责任。很老套的故事，对吧？\n我们不知道他们在里面搞什么鬼，但从那以后时常发生奇怪的事，比如电子设备连着几个小时瘫痪，或者无线电信号消失。,declined all responsibility的主语为当地政府。
 npc.interaction.it_s_none_of_your_business_ask_my,不关你的事。去问我兄弟亚基姆吧，他一向话最多。,补回兄弟关系。
 npc.interaction.it_s_the_area_where_most_of_the,那片地区的大多数人口都被疏散了。\n如今...基本看不到活人，除了一些零零散散的匪徒。\n那里的辐射水平不算太高，不过看到堆在一起的汽车还是站远点吧，那里的辐射会骤然升高。,补回汽车堆附近辐射骤增的危险提示。
 npc.interaction.mmm_tongue_and_eyes_huh_npc_dialogue,嗯……舌头和眼睛，是吧？士兵，你真有胆量……\n我手下很多新兵连想都不敢想。你做得对，那些老鼠就该落得这个下场。\n把它们交给我，用来警告我的所有部下。,删除无原文依据的猎人传统提问，恢复表扬胆量和部下受警告的含义。
 npc.interaction.my_name_is_akim_sokolov_but_everyone,我叫阿基姆·索科洛夫，但大家都管我叫“向导”。\n爆炸前我在扎科夫当导游。我在这里土生土长，很熟悉这个地方。需要帮忙指路的话，尽管找我。,补回爆炸前职业为导游。
-npc.interaction.of_course_it_is_no_mutant_or_bandit,废话，突变体和匪徒永远通过不了这道大门。,
+npc.interaction.of_course_it_is_no_mutant_or_bandit,废话，突变体和匪徒永远通过不了这道大门。,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
 npc.interaction.on_april_4_2017_the_plant_exploded_npc,2017年4月4日核电站发生爆炸。没人知道当时究竟怎么回事，但绝对跟深红公司脱不了干系。\n他们声称没搞危险实验，可惜根本没人信。\n有胆的话可以亲自去问问，他们在工业区有个基地。\n不过别抱太大希望，估计也套不出什么实话。,使用已有阵营名称深红公司，they指公司而非笼统官方。
 npc.interaction.refill_hunger_and_thirst,充饥解渴,原译果腹遗漏补充饮水。
 npc.interaction.so_do_you_want_to_join_us_that_would,你想加入我们？一个明智的选择，猎人！\n你可以帮助我们对抗绿军，并加强我们对这个地区的控制。下次你再来找我，我一定会给你安排工作的。\n\n\n确定要加入深红公司吗？\n你在该阵营的声望上限将变为1000，允许你解锁新的装备和额外的任务。\n你将永远成为绿军的敌人。,补回永久敌对的加入阵营后果。
@@ -109,7 +109,7 @@ npc.interaction.so_you_want_to_enlist_npc_dialogue,你想参军？非常好，�
 npc.interaction.this_is_my_current_base_i_usually_move,这是我现在的据点。我经常四处迁移，不过这里让我有家的感觉。\n就像过去的好时光……,删除原文没有的正在考虑何时搬家，恢复现在据点的含义。
 npc.interaction.we_are_trying_to_find_out_what,我们正在努力调查灾难的真相。\n核电站的爆炸发生在一次常规实验期间。我们只知道这些，因为所有参与者都当场死亡，网络也瘫痪了，我们甚至无法恢复数据。\n士兵是来保护我们的，你看到那些突变的野生动物了吗？\n我们可以组织一支考察队去核电站，但那里充满了辐射和异常，非常危险。,could表示可行方案，而非必须执行的命令。
 npc.interaction.who_am_i_who_are_you_npc_dialogue,我是谁？我还没问你是谁，竟敢这样闯进我家！\n唉……抱歉，我不习惯有客人。\n我叫伊戈尔，是个猎人，至少以前是。不是现在那些所谓的猎人，灾难前我是猎杀动物的。\n我有一把可靠的消音莫辛步枪，还有一把Toz 34。\n哦，想都别想。如果想要它们，你就得先杀了我。,silenced指配有消音器的步枪，不是沉默性格；保留两把武器及原文分段。
-npc.interaction.yes_no_mutant_or_bandit_has_ever_made,当然，突变体和匪徒都别想通过这扇门！,
+npc.interaction.yes_no_mutant_or_bandit_has_ever_made,当然，突变体和匪徒都别想通过这扇门！,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
 npc.interaction.you_re_not_the_only_one_you_re_just,你可不是唯一接活儿的人，你只是目前唯一活着回来的...\n看吧，这里全都是自欺欺人的可怜虫，幻想着有一天自己会被接走，回到曾经的家。\n家已经不存在了...\n大多数人只敢搜集点儿物资，只有最勇敢或者说最不要命的人才会去干你现在接的活儿。\n绿军为什么不去解决这些破事儿？\n据我所知，他们会尽量少插手，接到的命令是控制住这个地区，尤其是杜绝有人去往外面的世界。,补回尽量不干涉的绿军行动方式。
 npc.interaction.well_i_m_sorry_but_i_can_t_help_you_ni,呃，抱歉，我帮不了你。\n我一般只管自己的事。,原文表达无法帮忙，而不是笼统没有。
 npc.interaction.try_to_be_careful_if_you_go_to_the,如果你准备去森林中央的村庄，一定要小心。\n我听说最近有一帮组织更加严密的匪徒占据了那里。,补回敌人更有组织的风险信息。
@@ -118,7 +118,7 @@ tutorial.in_order_to_leave_the_bunker_and_go_on,要离开地堡狩猎，你需�
 item.injector.rad_defence,辐射防护,Defence是防护能力，不等于完全免疫。
 tips.loading.hold_ctrl_and_click_an_item_to_move_it,按住Ctrl并单击物品，可快速移动该物品,原译误复制成鼠标滚轮切换交互选项，与Ctrl快捷移动完全无关。
 tips.loading.shooting_with_a_scope_grants_100,使用瞄准镜射击可获得100%精准度，且子弹无需飞行时间,补回100%精准度，保留瞬时命中机制。
-tips.loading.to_increase_the_number_of_stashes_in,安装仓库模块以增加库存页,
+tips.loading.to_increase_the_number_of_stashes_in,安装仓库模块以增加库存页,基地 Storage 对应「仓库」模块，库存页是其扩充的内容，套件和升级界面都应能对应模块名。
 tips.loading.reticle_placement_matters_reduce,准星位置很重要。射击时将准星直接放在目标身上，可减少擦边命中。,glancing shot是擦边命中，不是弹丸反弹的跳弹。
 tips.loading.speak_to_the_networker_in_the_bunker,每天与地堡中的中间人交谈，领取任务和报酬,依据角色自述的人脉、情报与委托撮合职责，将联络员统一改称中间人；相关提示同步称呼。
 tips.loading.grenades_are_a_great_way_to_make_an,手雷能迫使敌人移动，否则就会被炸死。用它们突破敌人的阵位。,原文重点是迫使敌人离开阵位，不只是压制。
@@ -126,23 +126,23 @@ tips.loading.attaching_a_reflex_sight_to_your,给武器安装反射式瞄具，�
 tips.loading.snipers_dmr_s_have_the_longest,狙击枪和精准步枪的有效射程最远，但近距离难以正中目标，最好搭配近战用的短程武器。,补回用短程武器弥补近战弱点的建议；将“狙击步枪”统一为“狙击枪”。
 tips.you_can_repair_weapons_and_armor_by,有工作台模块就能自己修理武器和护甲,按用户指定统一基地Workshop相关术语：原译“有工作室模块就能自己修理武器和护甲”与操作界面ui.ux_workbench_title的“工作台”不同，改为“有工作台模块就能自己修理武器和护甲”。套件在游戏数据中的base_upgrade.id为workshop，与模块同属一组；不涉及Steam创意工坊。
 skill.name.friend_or_the_train_conductor,列车长之友,沿用NPCConductor的既有名称列车长，不应译成不同工种列车调度员。
-skill.name.fast_hands,快速切枪,
+skill.name.fast_hands,快速切枪,Fast Hands 对应切换武器的速度加成，沿用枪械技能「快速切枪」，比「快手」更能说明效果。
 skill.value.desc.10_1_enemies_sight_range_per_level,-10%（每级额外-1%）敌人视距\n100%（每级额外+5%）被敌人察觉所需时间\n+10%（每级额外+2%）未被察觉时伤害,英文基础检测时间标为100%，原译50%不符。
 weapon.type.sniper,狙击枪,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 skill.desc.greatly_increase_ergonomic_while,使用瞄准镜时大幅提高手感\n使用瞄准镜时大幅提高伤害,按用户确定的术语，将Ergonomics统一译为两字属性名“手感”，与物品属性栏及其他技能保持一致。
 skill.value.desc.100_10_ergonomic_while_aiming_per,+100%（每级额外+10%）手感\n使用瞄准镜时+50%（每级额外+8%）伤害,按英文将瞄准伤害基础25%/每级5%改为50%/8%；按用户确定的术语，将Ergonomics统一译为“手感”。
 skill.name.workaholic,工作狂,Workaholic为工作狂，原译代练改变职业/行为含义。
-skill.name.field_medic,战地医生,
+skill.name.field_medic,战地医生,Field Medic 指角色专长，沿用猎人技能和荣誉的「战地医生」，与急救动作区分。
 skill.name.pharmacist,药剂师,Pharmacist为药剂师，原译挂逼是无关网络俚语。
 skill.name.cooking,烹饪,Cooking为技能烹饪，不含小可专名。
 skill.name.nutritionist,营养学家,Nutritionist是营养学家，原译科技狠活带入无依据的食品添加剂贬义。
 skill.desc.when_you_re_not_starving_or_dehydrated,未处于饥饿难耐或脱水状态时，提高生命上限和耐力上限,不是只有吃饱喝足才生效；与已有状态Starving和Dehydrated对应。
 skill.name.gunsmith,枪械工艺,Gunsmith负责弹药和修理包，与本组技能书枪械工艺一致，原译生物材料学属于不同学科。
-skill.desc.allows_you_to_craft_ammunition_ammo,可根据等级制作弹药（需要制弹机1级）和修理包,
-base.module.name.bedroom,卧室,
+skill.desc.allows_you_to_craft_ammunition_ammo,可根据等级制作弹药（需要制弹机1级）和修理包,此处对应 Ammo producer 模块「制弹机」，用模块名标明制作条件或套件用途，避免与成品弹药混淆。
+base.module.name.bedroom,卧室,Bedroom 提供睡眠恢复加成，用建造套件上的「卧室」便于对应升级材料。
 base.module.desc.good_nutrition_is_essential_nthis,营养不可或缺。\n这间厨房可以把食物废料烹饪成更有营养的餐食。,修正可以厨房的病句，scrap food沿用食物废料。
 base.module.desc.a_small_gym_where_you_can_work_out,锻炼身体的小型健身房。\n可提升耐力上限与健身运动技能的经验获取速度。,Cardio沿用技能条目健身运动，避免有氧与技能名称脱节。
-base.module.name.garden,花园,
+base.module.name.garden,花园,Garden 对应种植模块，两级建造套件均称「花园」，统一模块和产出容器名称。
 base.module.desc.30_scrap_ammo_every_day_and_allows_you,每天产出30点弹药废料，并允许制作弹药,原译漏掉允许制作弹药的模块功能。
 base.module.name.workshop,工作台,按用户指定统一基地Workshop相关术语：原译“工坊”与操作界面ui.ux_workbench_title的“工作台”不同，改为“工作台”。套件在游戏数据中的base_upgrade.id为workshop，与模块同属一组；不涉及Steam创意工坊。
 npc.text.and_those,……还有那些……,and those未表达喜欢四处乱看，删除无依据增译。
@@ -160,26 +160,26 @@ npc.text.someone_killed_him,有人杀了他！,保留有人杀害的线索，而
 npc.text.there_is_an_engraving,这里刻着字……,补回engraving的铭刻线索。
 npc.text.this_anomaly_should_be_fine,这个异常应该合适。,保留具体判断对象为异常。
 npc.text.ugh_where_is_it,呃！它到底在哪儿……,where is it询问物品位置，不是我在哪。
-quest.desc.are_you_ready_for_some_real_action_you,准备好动真格了吗？你必须杀死森林匪徒的首领拉扎尔。\n他位于村庄的警察局，也许你在狩猎期间已经见过他了。\n做好准备，守卫总是众星捧月似的围着他。\n把他干掉没那么简单，但之后你就可以自由地进入警察局，想要什么拿什么。,
+quest.desc.are_you_ready_for_some_real_action_you,准备好动真格了吗？你必须杀死森林匪徒的首领拉扎尔。\n他位于村庄的警察局，也许你在狩猎期间已经见过他了。\n做好准备，守卫总是众星捧月似的围着他。\n把他干掉没那么简单，但之后你就可以自由地进入警察局，想要什么拿什么。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.name.first_steps_p_1,始于足下（第1阶段）,与同系列First steps任务主名一致。
-quest.objective.kill_5_bandits_in_the_forest,在森林里杀死5名匪徒,
+quest.objective.kill_5_bandits_in_the_forest,在森林里杀死5名匪徒,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.name.first_steps_p_2,始于足下（第2阶段）,与同系列First steps任务主名一致。
-quest.desc.very_good_the_green_army_grants_you,很好！绿军允许你进入他们的地堡了。你应该去和他们谈谈。他们可以卖你新的装备，给你安排任务。\n好了，说回我们这里！所以...当匪徒占领了森林村，我有个老朋友落下了一件于现在而言十分贵重的物品。\n它应该在村庄南部的一个包里，过去拿回来吧。,southern part是在村庄内部南部，不是村庄以南。
+quest.desc.very_good_the_green_army_grants_you,很好！绿军允许你进入他们的地堡了。你应该去和他们谈谈。他们可以卖你新的装备，给你安排任务。\n好了，说回我们这里！所以...当匪徒占领了森林村，我有个老朋友落下了一件于现在而言十分贵重的物品。\n它应该在村庄南部的一个包里，过去拿回来吧。,southern part是在村庄内部南部，不是村庄以南。 Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.objective.find_10_red_cigarette,找到10包红色香烟,补上中文数量单位以明确目标物品。
 quest.objective.find_5_blue_cigarette,找到5包蓝色香烟,补上中文数量单位以明确目标物品。
-quest.desc.damn_it_was_it_the_bandits_then_i_m,可恶！原来是匪徒干的吗？这也正常，他们就喜欢捣乱。\n是时候让他们血债血偿了。杀他们个痛快吧，猎人。,
-quest.desc.we_lost_contact_with_two_hunters_it,我们与两名猎人失去了联系。看来他们是在森林里遭到袭击的。\n根据最新情报，其中一人留在了森林里，另一人逃到了临时营地。\n总之我觉得他们活下来的概率微乎其微。赶在匪徒发现前找到他们的尸体，把他们的装备带给我。,
-quest.desc.we_detected_movement_in_the_makeshift,我们发现临时营地里有匪徒活动。去猎杀他们吧。,
+quest.desc.damn_it_was_it_the_bandits_then_i_m,可恶！原来是匪徒干的吗？这也正常，他们就喜欢捣乱。\n是时候让他们血债血偿了。杀他们个痛快吧，猎人。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+quest.desc.we_lost_contact_with_two_hunters_it,我们与两名猎人失去了联系。看来他们是在森林里遭到袭击的。\n根据最新情报，其中一人留在了森林里，另一人逃到了临时营地。\n总之我觉得他们活下来的概率微乎其微。赶在匪徒发现前找到他们的尸体，把他们的装备带给我。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+quest.desc.we_detected_movement_in_the_makeshift,我们发现临时营地里有匪徒活动。去猎杀他们吧。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.objective.find_the_missing_group,寻找失踪小队,group在此为派往沼泽的调查小队，与此前失踪车队任务不同。
 quest.desc.have_you_been_to_the_mall_yet_in_any,你去过商场了吗？不管怎样，你一定知道有个很难对付的家伙在那里面徘徊。\n总之他的护甲品质好得惊人。如果你杀他几次，我就给你一件。,原文强调品质，没有声称刀枪不入。
-quest.desc.hey_the_bartender_told_me_about_you,喂！酒保把你的事跟我说了。看来你是支潜力股啊。好吧，那我就要看看你有多大能耐了。\n有伙匪徒不久前占领了森林深处的村庄。他们好像比一般的匪徒更有组织更厉害，你得小心点了。\n我要你做的是从村庄里的一具尸体上取回文件。它应该在村北的某栋房子外面。\n我们不知道确切的位置，没法给你的地图做标记，你得自己去找。\n祝你好运！,
+quest.desc.hey_the_bartender_told_me_about_you,喂！酒保把你的事跟我说了。看来你是支潜力股啊。好吧，那我就要看看你有多大能耐了。\n有伙匪徒不久前占领了森林深处的村庄。他们好像比一般的匪徒更有组织更厉害，你得小心点了。\n我要你做的是从村庄里的一具尸体上取回文件。它应该在村北的某栋房子外面。\n我们不知道确切的位置，没法给你的地图做标记，你得自己去找。\n祝你好运！,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.desc.this_is_more_of_a_personal_favour_than,这与其说是正式任务，不如说是请你帮个私人的忙。\n核电站爆炸后，我们接到命令，疏散周边所有地区。\n抵达森林时，我的人遇到一位老人，我记得他叫伊戈尔。\n那老人不肯离家，还威胁我的人，当时非常愤怒。\n我们有几个人驻扎在森林，我不想让伊戈尔妨碍行动，所以请你处理掉他。应该不难，他现在又老又虚弱。,personal favour不是个人恩怨；删去无依据的破枪和老登，保留处理伊戈尔的命令。
-quest.desc.ok_looks_like_the_sawmill_is_currently,好吧，看来锯木厂目前成了匪徒的地盘。接下来我就解释这次行动。\n厂里面有一个装有U盘的保险箱，U盘装有对绿军有利的信息。你所要做的就是取回它。\n免不了要杀些匪徒，记得小心行事，猎人。也许他们人还不止这些。,
+quest.desc.ok_looks_like_the_sawmill_is_currently,好吧，看来锯木厂目前成了匪徒的地盘。接下来我就解释这次行动。\n厂里面有一个装有U盘的保险箱，U盘装有对绿军有利的信息。你所要做的就是取回它。\n免不了要杀些匪徒，记得小心行事，猎人。也许他们人还不止这些。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.desc.hey_hunter_we_are_preparing_for_an,嘿，猎人！我们正在为一项重要任务做准备，需要尽可能多的装备。\n请带些弹药废料和枪械废料给我，好让我的手下做好准备。,scrap ammo和scrap weapon是具体废料物品，不是废弃子弹和完整武器。
 quest.objective.find_250_scrap_ammo,找到250份弹药废料,与trade.barter.scrap_ammo的物品名称一致。
-quest.objective.kill_15_bandits_in_the_forest,在森林里杀死15名匪徒,
-quest.desc.hey_hunter_nwe_have_started_a_cleaning,嘿，猎人！\n我们已经开始清理门户了，正在努力消灭这片地区的匪徒。\n你应该会对这样的工作感兴趣，准备好了没有？,
-quest.objective.kill_15_bandits_in_the_makeshift_camp,在临时营地里杀死15名匪徒,
+quest.objective.kill_15_bandits_in_the_forest,在森林里杀死15名匪徒,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+quest.desc.hey_hunter_nwe_have_started_a_cleaning,嘿，猎人！\n我们已经开始清理门户了，正在努力消灭这片地区的匪徒。\n你应该会对这样的工作感兴趣，准备好了没有？,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+quest.objective.kill_15_bandits_in_the_makeshift_camp,在临时营地里杀死15名匪徒,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.desc.we_have_noticed_that_there_is_a_fair,我们注意到临时营地里有不少卡车。\n这正符合我们的需要。去临时营地找一辆能用的，它们都在路上。\n找到后放置一个GPS定位器，你可以从我们的商人那里买到。我的手下会负责之后的事。,与所需购买物品GPS Marker的既有译名一致。
 quest.objective.motel_infestation,汽车旅馆感染源,infestation指产出食尸鬼的感染源，与npc.infestation对应，不是笼统灾害。
 quest.desc.bunker_bodies_rescue,你看到地堡入口处的那些尸体了吧，我们还不知道发生了什么事。\n我们有些直升机在沼泽附近坠毁，既没有发出求救，也没有报告故障，只是无缘无故地坠毁了。\n当他们找到第一批尸体时，我们就知道这片地区出现了怪事。\n你看到尸体的情况了吗？天哪，我从来没见过这样的。\n最近一架直升机坠毁在车辆无法进入的沼泽中间。救援行动很危险。\n你得去那里看看能不能取回直升机的飞行记录仪。至于机组人员，我觉得无力回天了...,recover在此是取回记录仪而非修复恢复；未报告故障不等于已知没有故障。
@@ -189,7 +189,7 @@ quest.objective.find_3_fire_crystal,找到3块火焰水晶,沿用物品名称火
 quest.objective.find_5_boar_tusks,找到5根野猪獠牙,沿用物品Boar tusk的獠牙译名。
 quest.desc.good_would_you_be_willing_to_go_into,很好！你愿意进入更高级的区域吗？\n我需要蜘蛛和闪烁的身体部位。工业区就有，但在沼泽更容易找到。,Blink沿用NPC名称闪烁，避免使用未定义的亮爪怪称呼。
 quest.desc.mall_guy_intro,你肯定知道那个在商场里徘徊的家伙，他很难对付。\n他的护甲品质好得惊人。如果你能杀他几次，我就给你一件。,原译漏掉杀死数次后获得护甲的报酬说明。
-quest.desc.good_job_hunter_nnow_we_should_be_able,干得漂亮，猎人！\n现在我们应该能接收到周边区域的无线电信号了。\n你在临时营地时可能注意到了那座旧火车站。核电站爆炸后，绿军疏散期间曾用它运送物资，没多久就因辐射被迫撤离。\n如今火车站落入了匪徒手里。那里早被搜刮一空了，本来不用搭理他们，但那是通往工业区和其他地图的唯一要道。\n想过去就得肃清车站，不用赶尽杀绝，干掉那片的地头蛇奥廖尔就行。\n解决他之后，这帮人绝对不敢再拦路。\n完事后绿军估计会派些新任务，记得去找阿尔捷莫维奇谈谈。,修正重复标点和同阵营/人物名称不一致。
+quest.desc.good_job_hunter_nnow_we_should_be_able,干得漂亮，猎人！\n现在我们应该能接收到周边区域的无线电信号了。\n你在临时营地时可能注意到了那座旧火车站。核电站爆炸后，绿军疏散期间曾用它运送物资，没多久就因辐射被迫撤离。\n如今火车站落入了匪徒手里。那里早被搜刮一空了，本来不用搭理他们，但那是通往工业区和其他地图的唯一要道。\n想过去就得肃清车站，不用赶尽杀绝，干掉那片的地头蛇奥廖尔就行。\n解决他之后，这帮人绝对不敢再拦路。\n完事后绿军估计会派些新任务，记得去找阿尔捷莫维奇谈谈。,修正重复标点和同阵营/人物名称不一致。 Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.desc.strange_electrical_anomalies_you_say,你说奇怪的闪电异常？该死！\n我们必须修复那个无线电塔，猎人，它可以让我们获取周边地区的讯息。\n不要担心异常，我相信只要是会动的东西都可以被杀死。\n咳咳，我会给你准备好修理箱。塔就在西北部的围栏里面。\n祝你好运！,补回任务目标在西北围栏内的位置。
 quest.desc.it_is_time_to_repair_the_radio_tower,是时候修复临时营地的无线电塔了。\n首先，我想请你检查一下无线电台。你可能已经注意到地区里那些奇怪的闪电异常。\n好消息是它们似乎能被杀死，不过你现在先不用管这个。\n你需要做的是找到无线电塔的位置，在地图上应该很容易找到，那是一片铺设好的平整区域，然后检查入口。\n看看那些奇怪的异常是否仍然存在。,补回当前任务不需要处理异常的限定，并沿用异常类型名称。
 quest.objective.find_15_scrap_med,找到15份医疗用品废料,scrap med对应医疗用品废料，不是废弃医疗包。
@@ -197,13 +197,13 @@ quest.objective.find_50_scrap_med,找到50份医疗用品废料,scrap med对应�
 quest.desc.radio_station_offer,你在广播站肯定看到了那边的大楼，甚至试过进去吧。\n有风声说那是深红公司的旧实验室。\n入口是锁着的，你需要用钥匙卡进去。只可惜我们都没有。我也不觉得深红公司会把钥匙卡拱手相送。\n所以我派了手下马拉特·洛吉诺夫去找钥匙。他好像发现了一张坏的，但我们或许能把它修好或是复制出新的。\n他在工业区执行任务，在那边西北部废弃的车厢之间有一个小基地。我已经好几天没有收到他的消息了。这种事时有发生。\n去工业区找到他，然后给我钥匙。,修正本轮局部修改产生的之间里叠用。
 quest.objective.collect_40_scrap_material,搜集40份废料,与scrap material实际物品名废料一致。
 quest.desc.one_of_our_hunters_and_my_personal,我们的一位猎人，也是我的私人朋友，正在执行一项特殊任务，目标是找到贵重文件的位置。\n他进入临时营地后，我们失去了联系，幸运的是我们知道他最后出现的位置。\n去临时营地看看他的情况。\n我希望他还活着...,原文同一个人兼具猎人与朋友身份，不是两个人。
-quest.desc.so_he_s_dead_may_he_rest_in_peace_nthe,原来他死了...愿他安息。\n好消息是他找到了文件的位置，他笔记上写的好像是森林村庄的警察局。\n坏消息是你必须杀一条血路进去。你知道那里驻扎着更有组织的匪徒。\n文件应该在保险箱里。进入警察局后记得找找看。\n祝你好运，猎人！,
-quest.desc.bandits_continue_to_assault_the_train,森林地区的匪徒一直在袭击列车，让我们无法前往临时营地。\n你得消灭一些匪徒和指定目标，我相信这样会让他们消停一段时间。\n任务完成后，我会让你进入绿军控制的地堡区。阿尔捷莫维奇大概看不上你这样的毛头小子，但至少你可以和他们交易。,原译过于笼统，恢复击杀匪徒及指定目标的要求。
-quest.desc.well_done_hunter_nnow_that_we_have,干得好，猎人！\n是时候去确定一下临时营地的旧广播站到底还能不能用了。\n我们不知道它的具体坐标，但在地图上应该很容易找到，是一片铺装区域。\n我要你去那里看看情况，然后回来报告。如果遇到异常或突变体，你不必与它们交战。,补回地图上的铺装区域辨识线索。
+quest.desc.so_he_s_dead_may_he_rest_in_peace_nthe,原来他死了...愿他安息。\n好消息是他找到了文件的位置，他笔记上写的好像是森林村庄的警察局。\n坏消息是你必须杀一条血路进去。你知道那里驻扎着更有组织的匪徒。\n文件应该在保险箱里。进入警察局后记得找找看。\n祝你好运，猎人！,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+quest.desc.bandits_continue_to_assault_the_train,森林地区的匪徒一直在袭击列车，让我们无法前往临时营地。\n你得消灭一些匪徒和指定目标，我相信这样会让他们消停一段时间。\n任务完成后，我会让你进入绿军控制的地堡区。阿尔捷莫维奇大概看不上你这样的毛头小子，但至少你可以和他们交易。,原译过于笼统，恢复击杀匪徒及指定目标的要求。 Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+quest.desc.well_done_hunter_nnow_that_we_have,干得好，猎人！\n是时候去确定一下临时营地的旧广播站到底还能不能用了。\n我们不知道它的具体坐标，但在地图上应该很容易找到，是一片铺装区域。\n我要你去那里看看情况，然后回来报告。如果遇到异常或突变体，你不必与它们交战。,补回地图上的铺装区域辨识线索。 Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
 quest.desc.helicopter_blackbox_loot,通过直升机的飞行记录仪，我们得知机组人员在沼泽的村庄里发现了奇怪的紫色水晶。之后他们遭遇了一次异常的辐射爆发。\n好消息和坏消息，猎人...坏消息是村庄里有大量食尸鬼，你一个人根本处理不了。好消息是我联系了绿军，他们对肃清村庄寻找水晶有些兴趣。\n计划是这样的。这个村庄只有一个出入口，所以我们可以在夜间用探照灯把食尸鬼全都引诱出来。\n晚上10点至凌晨3点间前往沼泽，一队绿军士兵会在那里等你，建议带上自动武器或大弹匣霰弹枪，尽量减少换弹次数。\n祝你好运，猎人！,补明夜间行动时间以及武器和弹匣建议。
 quest.desc.bunker_intro_alt,嗨，陌生人，欢迎来到零希沃特地堡。\n不知道你是怎么来到这里，说实话我也不在乎。\n并不是针对你，只是这里出去过太多新面孔，而只有很少一部分能回来，所以我现在就不浪费时间去记住你的长相了。\n先让我们看看你能干点儿什么...,原文询问到达方式而非动机。
 quest.desc.ah_as_i_thought_nthe_railroad_was,和我想的一样...深红公司利用沼泽下水道里的旧排水系统把铁路给淹了，真聪明。\n下水道在小地图上很容易找到。你要做的就是进入下水道，关闭控制阀门。\n祝你好运，猎人！,补回可从小地图辨认下水道的位置提示。
-quest.desc.very_good_hunter_i_didn_t_expect_you,干得好，猎人！我甚至都没想到你能活着回来！\n我有另一项工作给你。匪徒占领森林里的村庄时，我的一个朋友落下了一件非常贵重的物品。\n那玩意儿应该在村庄南部的一个包里，去把它拿回来。,原文为村庄南部包中，官方增添东南院子且漏掉容器。
+quest.desc.very_good_hunter_i_didn_t_expect_you,干得好，猎人！我甚至都没想到你能活着回来！\n我有另一项工作给你。匪徒占领森林里的村庄时，我的一个朋友落下了一件非常贵重的物品。\n那玩意儿应该在村庄南部的一个包里，去把它拿回来。,原文为村庄南部包中，官方增添东南院子且漏掉容器。 Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.desc.great_hunter_nnow_that_we_have_access,太好了，猎人！\n现在我们可以前往商场，是时候看看那里是什么样了。你得四处侦察，找到一些商店的位置。\n你说什么？这任务听起来很熟悉？\n我不明白怎么会这样。\n算了，回到正事……去商场找出这些商店。,修正被换行割裂的省略号，保留任务地点与对话原意。
 quest.objective.inspect_the_swamp_village,侦察沼泽村庄,原译只剩村庄，遗漏行动和沼泽位置。
 quest.desc.my_leg_is_still_not_fully_healed,我的腿还没完全好。\n凭着经验，我还能勉强在森林里走动。\n能给我带些药吗？那样会好得快些。,原文为勉强行走而非生存，补回带药能加速康复的原因。
@@ -216,7 +216,7 @@ settings.video.fog_of_war_field_of_view,战争迷雾视野范围,Field of View�
 settings.gameplay.direct_input_devices,DirectInput设备,DirectInput为输入接口名称，保留技术专名避免误解为普通直接输入。
 item.name.immediate_use_of_food_and_drink_in_the,在地堡中立即使用食物和饮品，不播放动作,without animation被原译反转为显示动画，恢复跳过动作含义。
 item.name.key_tech_store,用于进入商场数码产品店上锁房间的钥匙,修正产品点错字为店。
-item.name.key_used_to_access_1st_storage_room_of,用于进入油厂1号库房的钥匙卡,
+item.name.key_used_to_access_1st_storage_room_of,用于进入油厂1号库房的钥匙卡,道具名为油厂1号库房钥匙卡，说明补上「卡」，与2号库房的名称和说明对应。
 item.name.pasta,干意面,Pasta为盒装干制食材，统一称为“干意面”，与Cooked pasta成品“意面”区分。
 item.name.cooked_pasta,意面,Cooked pasta为烹饪成品，统一称为“意面”，与食材“干意面”区分，替换原先不自然的料理称呼。
 item.name.bottle_of_rotten_water,变质瓶装水,同步已修正的同物品名称，rotten不只是过期。
@@ -240,12 +240,12 @@ quest.nice_work_hunter_nnow_it_is_only_a,干得好，猎人！\n现在只需等�
 quest.okay_soldier_the_location_you_found,干得好，士兵！你找的地方很不错。\n下一个任务的目标是寻找卡车和发电机。\n前往北侧后出口所在的地下停车场，那里应该有许多卡车。\n发电机在商场内部东北角。\n放置好GPS定位器，我的人会搞定其他事项。,补回北侧方位。
 quest.good_job_hunter_nwe_are_already,干得好，猎人！\n我们得到了一张照片，绿军正驻扎在商场西侧的Keri鞋店附近。\n他们对商场的监控做了手脚，我们必须在鞋店里放置摄像头，这样才能掌握他们的一举一动。,补回west side的方位。
 quest.damn_nthen_it_is_very_likely_that,该死！\n看来我的人里面很可能有间谍，我会查个清楚。\n与此同时，我们正计划报复深红公司。\n履行你的职责，士兵，你必须消灭一些指定目标。,保留很可能的推断语气及消灭指定目标的实际要求。
-quest.damn_it_was_it_the_bandits_then_ni_m,又是该死的匪徒？\n意料之中，那帮家伙一直在袭扰我们的补给线。\n搞定他们，猎人。,
-quest.mmm_okay_it_seems_that_hunter_had,嗯...那个猎人似乎找到了一份什么文件，但不幸地撞见了拉扎尔，占据了森林村庄的匪徒头目。\n他一定把文件藏在警察局里了。\n去把它取回来...\n哦，顺便把拉扎尔也杀了。这不是他第一次干扰我们的行动了。,
+quest.damn_it_was_it_the_bandits_then_ni_m,又是该死的匪徒？\n意料之中，那帮家伙一直在袭扰我们的补给线。\n搞定他们，猎人。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+quest.mmm_okay_it_seems_that_hunter_had,嗯...那个猎人似乎找到了一份什么文件，但不幸地撞见了拉扎尔，占据了森林村庄的匪徒头目。\n他一定把文件藏在警察局里了。\n去把它取回来...\n哦，顺便把拉扎尔也杀了。这不是他第一次干扰我们的行动了。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.i_sent_some_of_my_men_to_clear_out_the,我派人清理了汽车旅馆的入口，不过停车场里似乎还有一处感染源。任务目标是将其清除，并进入旅馆，从一位已经牺牲的同志身上取回一份文件。尤利·安东诺夫，我的参谋之一，当时驻扎在临时营地。\n我们没想到辐射会扩散那么远。\n他的尸体应该在汽车旅馆的某个房间里。\n我们目前抽调不出人手，所以你有兴趣的话，这活儿就归你了，猎人。,one of the rooms没有指定最里面，避免误导搜索地点。
 quest.na_hunter_was_working_for_us_near_the,\n一名猎人正在森林附近替我们工作，已经超过24小时没有消息了，我想他恐怕死了。\n他的任务是查明我们运往地堡的文件出了什么事。\n他最后的位置在森林村庄的北部。\n寻找他的尸体，把发现的东西带回来，看看他死前有没有查到什么。,补回运送文件的任务背景，删除无原文依据的院子排与自述躲藏。
-quest.the_barman_told_me_about_you_you_seem,酒保跟我说起过你，你很有潜力。\n森林地区的匪徒占据了锯木厂，我要你去那里把保险箱里的东西带回来。地图上的大片平整区域就是锯木厂，很容易找到。\n保险箱里装的是什么？这不关你的事，猎人。搞清楚你的身份，执行命令！,
-ui.popup.cannot_upgrade_storage_while_stash_is,查看库存时无法升级仓库模块！,
+quest.the_barman_told_me_about_you_you_seem,酒保跟我说起过你，你很有潜力。\n森林地区的匪徒占据了锯木厂，我要你去那里把保险箱里的东西带回来。地图上的大片平整区域就是锯木厂，很容易找到。\n保险箱里装的是什么？这不关你的事，猎人。搞清楚你的身份，执行命令！,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+ui.popup.cannot_upgrade_storage_while_stash_is,查看库存时无法升级仓库模块！,基地 Storage 对应「仓库」模块，库存页是其扩充的内容，套件和升级界面都应能对应模块名。
 npc.dialogue.i_have_already_given_you_the_equipment,我已经给过你装备了。,补回明确对象装备。
 ui.popup.gun_skills_can_only_be_freely_changed,只有在地堡中才能自由更改枪械技能。,补回freely限定，避免笼统声称地堡外完全不能更改。
 skill.gun.desc.a_killing_shot_will_result_in_the,击杀目标的子弹会继续沿原路径飞行，命中其后的目标。,穿透需要击杀第一目标触发，原译遗漏关键条件。
@@ -268,9 +268,9 @@ achievement.desc.hold_less_than_10_roubles_at_once,持有少于10卢布,less tha
 achievement.desc.reach_maximum_level_for_sniper,狙击枪技能达到等级上限,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 skill.hunter.desc.the_weight_of_equipped_armour_is,已装备护甲的重量降低70%,仅equipped armor受影响，非背包中的所有护甲。
 skill.hunter.desc.low_durability_guns_will_jam_less,低耐久枪械更不容易卡壳；排除卡壳后，枪械在接下来的5秒内不会再次卡壳。,fixing a jam是排除卡壳，不是修复武器耐久，并补回低耐久限定。
-skill.hunter.name.gear_lover,装备保养,
+skill.hunter.name.gear_lover,装备保养,Gear Lover 降低武器和护甲耐久损耗，同名基础技能已用「装备保养」，避免两种译名。
 skill.hunter.desc.improves_your_night_vision_and_also,增强夜视能力，在室内也生效,补回同样适用于室内的重要范围。
-skill.hunter.name.marathon_runner,马拉松选手,
+skill.hunter.name.marathon_runner,马拉松选手,Marathon Runner 与 skill.name.marathon_runner 同名。空手加速的效果不足以支持改名为「和平信使」。
 skill.hunter.desc.you_move_40_faster_when_not_holding_a,未手持武器时，移动速度提高40%,not holding不要求清空已装备武器栏，只需不手持。
 quest.desc.mall_guy_good_condition,你肯定已经见过那个在商场闲逛的家伙了！\n一个猛男，对不对？\n他那身护甲真是让人印象深刻。你要是能把他干掉，我就给你一件状况良好的同款护甲。,补回报酬护甲的良好状态。
 quest.desc.bounty_reward_perk,干掉他，做得不错。\n现在给你一个挑战：杀他15次，就能获得一项独特技能。,报酬是unique perk而非更好的护甲，也没有单挑限制。
@@ -285,14 +285,14 @@ modules_description.you_can_repair_weapons_and_armor_in,可在工作台修理武
 npc.interaction.as_you_know_years_after_the_closure_of,旧核电站关闭多年后，深红公司在其地下发现了奇怪的高强度辐射。他们与当地政府达成协议，建立了实验室。\n最终他们找到了一个布满紫色水晶的洞穴，那正是辐射的源头。\n研究持续了数年，层出不穷的重大发现推动了生物和医学领域的进步，使公司一跃成为跨国巨头企业。\n似乎一切都合理合法？然而这份文件表明，深红公司与世界各国政府签订了多份关于开发原型武器的合同。\n我确信，公司实际上是依靠这些合同才迅速崛起的。\n此外，基于他们研究成果开发的药物对于人群是否存在长期影响也是一个未知数。\n深红公司从未对外披露过研究详情，但他们的产品革新了整个行业，有头有脸的人也很少追问它们的来源和影响。\n\n核电站爆炸前几个小时，水晶样品出现了异常。\n负责人坚持要与异常接触。弗罗洛夫就在那时带着文件逃离了实验室。\n公司的仪器全都发生了故障，开始反复刷屏如下代码: \n\n0 1 0 1 0 0 1 1\n0 1 1 1 0 1 0 0\n0 1 1 0 0 0 0 1\n0 1 1 0 1 1 0 0\n0 1 1 0 1 0 1 1\n0 1 1 0 0 1 0 1\n0 1 1 1 0 0 1 0\n\n从这份文件中无法弄清究竟是什么引发了爆炸，不过强行接触异常应当算作一个潜在因素。\n说回现在，想揭开异常背后的秘密，只有前往观察者在扎科夫的总部，那里有条隧道通向核电站。\n抵达异常后，别被它对你说的话蒙骗……\n破译这些代码并输入结果，一切也许就都结束了。\n就说到这里吧，猎人，该行动了。,恢复少有人追问、携文件逃离、不要相信异常所言的具体含义；代码保持原样。
 npc.interaction.repair_armour_below_class_4,我的知识只够修理低于4级的护甲。,below 4不包括4级，原译不超过4级包含边界。
 misc.armor_durability_is_too_high,护甲耐久过高,补回too high具体失败原因。
-modules_description.provide_scrap_material_and_scrap,每天产出普通废料和枪械废料,
+modules_description.provide_scrap_material_and_scrap,每天产出普通废料和枪械废料,产出物对应 trade.barter.scrap_weapon 和同名容器的「枪械废料」，避免把武器废料当成另一种材料。
 tutorial.full_hit_blocked_by_armor_no_damage,有效命中，被护甲阻挡，未造成伤害。,no damage明确无伤害，不能译成会造成伤害的钝伤。
 tutorial.glancing_hit_blocked_by_armor_no_damage,擦边命中，被护甲阻挡，未造成伤害。,原文no damage不是减半钝伤，glancing为擦边命中。
 tutorial.glancing_hit_penetrated_armor_partial,擦边命中，穿透护甲，造成部分伤害。,partial不必然等于减半，且glancing不是跳弹。
 tutorial.not_in_the_ideal_range_can_still_get_a,不在理想射程内；若子弹命中目标的身体中心，仍可实现100%有效命中。,原译把can still误成无法，反转有效射程机制。
 achievement.name.all_that_for_a_drop_of_blood,费尽心思，只为一滴血,原译锁住与原文标题无关，恢复滴血主题。
-base.module.desc.scrap_daily,每天产出普通废料、枪械废料和护甲废料,
-base.module.desc.scrap_daily_plus_items,每天产出更多普通废料、枪械废料和护甲废料\n可在狩猎期间分解物品，获得的废料减少50%,
+base.module.desc.scrap_daily,每天产出普通废料、枪械废料和护甲废料,产出物对应 trade.barter.scrap_weapon 和同名容器的「枪械废料」，避免把武器废料当成另一种材料。
+base.module.desc.scrap_daily_plus_items,每天产出更多普通废料、枪械废料和护甲废料\n可在狩猎期间分解物品，获得的废料减少50%,产出物对应 trade.barter.scrap_weapon 和同名容器的「枪械废料」，避免把武器废料当成另一种材料。
 base.module.desc.unlock_a_total_of_1_stash_pages,共解锁1页库存,a total of指累计总页数，不是本级额外新增页数。
 base.module.desc.unlock_a_total_of_3_stash_pages,共解锁3页库存,a total of指累计总页数，不是本级额外新增页数。
 base.module.desc.unlock_a_total_of_6_stash_pages,共解锁6页库存,a total of指累计总页数，不是本级额外新增页数。
@@ -300,10 +300,10 @@ base.module.desc.unlock_a_total_of_9_stash_pages,共解锁9页库存,a total of�
 base.module.desc.unlock_a_total_of_12_stash_pages,共解锁12页库存,a total of指累计总页数，不是本级额外新增页数。
 item.name.zakov_s_police_station_armory_key,扎科夫警察局军械库钥匙,补回钥匙打开军械库的限定，非警察局所有房间。
 tutorial.ftue.i_think_the_bunker_exit_is_in_the_south,我想地堡出口在南边。,补回south明确方向指引。
-base.upgrade.building_kit_ammo_3,建造套件: 制弹机3,
-base.upgrade.building_kit_ammo_4,建造套件: 制弹机4,
-base.upgrade.building_kit_storage_3,建造套件: 仓库3,
-base.upgrade.building_kit_storage_4,建造套件: 仓库4,
+base.upgrade.building_kit_ammo_3,建造套件: 制弹机3,此处对应 Ammo producer 模块「制弹机」，用模块名标明制作条件或套件用途，避免与成品弹药混淆。
+base.upgrade.building_kit_ammo_4,建造套件: 制弹机4,此处对应 Ammo producer 模块「制弹机」，用模块名标明制作条件或套件用途，避免与成品弹药混淆。
+base.upgrade.building_kit_storage_3,建造套件: 仓库3,基地 Storage 对应「仓库」模块，库存页是其扩充的内容，套件和升级界面都应能对应模块名。
+base.upgrade.building_kit_storage_4,建造套件: 仓库4,基地 Storage 对应「仓库」模块，库存页是其扩充的内容，套件和升级界面都应能对应模块名。
 ui.popup.this_will_delete_all_savedata_stored,此操作将删除本机与云端的全部存档。\n所有存档槽内的物品、技能和任务进度都会丢失。\n确定要继续吗？,修正删除存本地的病句，明确所有存档槽范围。
 dialogue.for_aeons_i_have_watched_timeless_and,万古以来，我超然于时间之外，冷眼旁观。,补回timeless and indifferent的超然冷漠语气。
 npc.interaction.repair_armour_below_class_5,我的知识只够修理低于5级的护甲。,below 5不包括5级，避免5级以下的边界歧义。
@@ -323,38 +323,38 @@ workshop.missing_author_in_metadata_ini,metadata.ini中缺少“author”字段,
 quest.desc.most_of_our_forces_are_focusing_on,我们大多数人手都投入到了扎科夫，这让奥廖尔有机可乘。他又成了临时营地的土皇帝。\n我搞到了一把大家伙，猎人。如果你能挫挫奥廖尔的锐气，它就是你的了。\n提醒你一下，奥廖尔躲在临时营地西侧的旧火车站那里。\n搞定他之后，我会卖弹药给你，但得等到下一次补货。,人物名沿用奥廖尔，补回旧站位于临时营地西侧。
 npc.text.there_s_a_medkit_in_the_shack_up_north,北边的小屋里有个医疗包。,shack为小屋，不是笼统营地。
 npc.text.i_m_viktor_by_the_way,...顺便说下，我叫维克托...,沿用同名NPC的中文名维克托。
-npc.text.we_were_running_away_from_bandits,我们当时在躲避匪徒...,
+npc.text.we_were_running_away_from_bandits,我们当时在躲避匪徒...,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 tutorial.go_back_to_viktor,回到维克托身边,与教程角色中文名维克托一致。
 tutorial.give_medkit_to_viktor,把医疗包交给维克托,与教程角色中文名维克托一致。
 tutorial.trade_with_viktor,与维克托交易,与教程角色中文名维克托一致。
 base.module.desc.craft_the_corresponding_kit_to_built,制作对应的建造套件以建造模块,必须制作套件而非直接制作模块；build非只限升级。
 settings.sound.opening_sound_of_the_pda,个人终端开启音效,音量设置应标明调整的是声音，不是开启个人终端的功能开关。
 settings.sound.general_pda_sounds,个人终端通用音效,补明音量设置含义。
-item.name.single_use_storage_kit,一次性仓库扩展包,
-ammo.name.12x70mm_ap_buckshot,12/70穿甲鹿弹,
+item.name.single_use_storage_kit,一次性仓库扩展包,base_storage_use.json 说明使用一次增加一页库存，故称「一次性仓库扩展包」，避免误认为可升级的仓库模块。
+ammo.name.12x70mm_ap_buckshot,12/70穿甲鹿弹,沿用霰弹口径「12/70」的写法，口径与弹种间距由构建统一处理。AP 表示穿甲，保留与普通弹种的区别。
 skill.hunter.desc.grenade_range_flashbang_immunity,手雷爆炸范围增加30%，免疫闪光弹效果，且不会受到自身手雷的伤害。,自伤免疫仅指自己的手雷，不应泛指所有自伤。
-dialogue.horizon_docks,是啊，都传开了，工业区来了一帮自称“地平线”的新势力。\n既不是军队也不是匪徒，倒像是一身精良装备且心怀鬼胎的企业武装。\n他们封锁了码头，胆敢靠近的人……全都人间蒸发了。,
+dialogue.horizon_docks,是啊，都传开了，工业区来了一帮自称“地平线”的新势力。\n既不是军队也不是匪徒，倒像是一身精良装备且心怀鬼胎的企业武装。\n他们封锁了码头，胆敢靠近的人……全都人间蒸发了。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.desc.you_can_upgrade_your_base_by,你可以通过安装新模块来升级基地。\n打开个人终端，进入基地建设页面，点击空栏位，\n选择模块并点击“安装”，\n然后在工作台制作对应的建造套件，\n右键点击库存中的套件并使用，将模块放入基地。,步骤必须制作并使用建造套件，原译误为直接制作模块。
-item.name.7_62x25mm_chemical,7.62x25mm化学弹,
-item.name.5_45x39mm_bp,5.45x39mm穿甲弹,
-item.name.5_45x39mm_horizon,5.45x39mm地平线弹,
-quest.desc.rotor_located_inside_the_sewer_in_the,转子：位于沼泽下水道内，匪徒控制的区域。,
+item.name.7_62x25mm_chemical,7.62x25mm化学弹,沿用弹药容器中的「7.62x25mm化学弹」写法，补齐弹种后缀，口径与中文的间距由构建处理。
+item.name.5_45x39mm_bp,5.45x39mm穿甲弹,按游戏内同口径容器的弹种命名，将 BP 标为「穿甲弹」，便于对照弹药和容器。
+item.name.5_45x39mm_horizon,5.45x39mm地平线弹,沿用弹药容器中的「5.45x39mm地平线弹」写法，补齐弹种后缀，口径与中文的间距由构建处理。
+quest.desc.rotor_located_inside_the_sewer_in_the,转子：位于沼泽下水道内，匪徒控制的区域。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 quest.desc.coffee_located_in_zakov_inside,咖啡粉：位于扎科夫，Roundbucks商店内。,此任务咖啡属于交易品，沿用原料与可饮咖啡的区分。
 quest.desc.pasta_located_in_zakov_inside_the,干意面：位于扎科夫，市场内的货架附近。,任务中的Pasta统一为食材名称“干意面”；保留market译作市场，避免与独立Mall地图商场混淆。
 quest.desc.cctv_camera_located_in_zakov_in_the,监控摄像头：位于扎科夫，金融办公楼的休息区。,补回financial以明确城市搜索地点。
 quest.desc.usb_data_located_in_zakov_in_the,U盘：位于扎科夫，金融办公楼的蓝色办公室内。,补回financial以明确城市搜索地点。
 quest.desc.briefcase_located_in_zakov_in_the.financial_offices_largest,公文包：位于扎科夫，金融办公楼最大的办公室内。,补回financial以明确城市搜索地点。
-item.name.container_12x70mm_buckshot,容器：12/70鹿弹,
-item.name.container_12x70mm_ap_buckshot,容器：12/70穿甲鹿弹,
-item.name.container_12x70mm_slug,容器：12/70独头弹,
-item.name.container_12x70mm_ap_slug,容器：12/70穿甲独头弹,
-item.name.container_5_56x45mm_m995,容器：5.56x45mm M995穿甲弹,
-item.name.container_5_7x28mm_ss190,容器：5.7x28mm SS190穿甲弹,
-item.name.container_7_62x51mm_m61,容器：7.62x51mm M61穿甲弹,
-item.name.container_7_62x54rmm_snb,容器：7.62x54Rmm SNB穿甲弹,
-item.name.container_9x18mm_pbm,容器：9x18mm PBM穿甲弹,
-item.name.container_9x19mm_pso,容器：9x19mm PSO运动弹,
-item.name.container_9x39mm_sp_5,容器：9x39mm SP-5亚音速弹,
+item.name.container_12x70mm_buckshot,容器：12/70鹿弹,容器标签沿用对应弹药的完整名称「12/70鹿弹」，便于按口径和弹种核对内容物。
+item.name.container_12x70mm_ap_buckshot,容器：12/70穿甲鹿弹,容器标签沿用对应弹药的完整名称「12/70穿甲鹿弹」，便于按口径和弹种核对内容物。
+item.name.container_12x70mm_slug,容器：12/70独头弹,容器标签沿用对应弹药的完整名称「12/70独头弹」，便于按口径和弹种核对内容物。
+item.name.container_12x70mm_ap_slug,容器：12/70穿甲独头弹,容器标签沿用对应弹药的完整名称「12/70穿甲独头弹」，便于按口径和弹种核对内容物。
+item.name.container_5_56x45mm_m995,容器：5.56x45mm M995穿甲弹,容器标签沿用对应弹药的完整名称「5.56x45mm M995穿甲弹」，便于按口径和弹种核对内容物。
+item.name.container_5_7x28mm_ss190,容器：5.7x28mm SS190穿甲弹,容器标签沿用对应弹药的完整名称「5.7x28mm SS190穿甲弹」，便于按口径和弹种核对内容物。
+item.name.container_7_62x51mm_m61,容器：7.62x51mm M61穿甲弹,容器标签沿用对应弹药的完整名称「7.62x51mm M61穿甲弹」，便于按口径和弹种核对内容物。
+item.name.container_7_62x54rmm_snb,容器：7.62x54Rmm SNB穿甲弹,容器标签沿用对应弹药的完整名称「7.62x54Rmm SNB穿甲弹」，便于按口径和弹种核对内容物。
+item.name.container_9x18mm_pbm,容器：9x18mm PBM穿甲弹,容器标签沿用对应弹药的完整名称「9x18mm PBM穿甲弹」，便于按口径和弹种核对内容物。
+item.name.container_9x19mm_pso,容器：9x19mm PSO运动弹,容器标签沿用对应弹药的完整名称「9x19mm PSO运动弹」，便于按口径和弹种核对内容物。
+item.name.container_9x39mm_sp_5,容器：9x39mm SP-5亚音速弹,容器标签沿用对应弹药的完整名称「9x39mm SP-5亚音速弹」，便于按口径和弹种核对内容物。
 item.name.container_scrap_ammo,容器：弹药废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
 item.name.container_scrap_armor,容器：护甲废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
 item.name.container_scrap_food,容器：食物废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
@@ -362,15 +362,15 @@ item.name.container_scrap_material,容器：废料,容器名称沿用所收纳�
 item.name.container_scrap_meds,容器：医疗用品废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
 item.name.container_scrap_weapon,容器：枪械废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
 ui.shootingrange.glance,擦边命中,GLANCE在射击判定中为擦边，不是跳弹。
-dialogue.horizon_docks_alt,是啊，都传开了，工业区来了一帮自称“地平线”的新势力。\n既不是军队也不是匪徒，倒像是一身精良装备且心怀鬼胎的企业武装。\n他们封锁了码头，胆敢靠近的人……全都人间蒸发了。,
+dialogue.horizon_docks_alt,是啊，都传开了，工业区来了一帮自称“地平线”的新势力。\n既不是军队也不是匪徒，倒像是一身精良装备且心怀鬼胎的企业武装。\n他们封锁了码头，胆敢靠近的人……全都人间蒸发了。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 npc.text.your_money_conbined_with_inventory,你的现金与库存物品的总价值过高。,保留拒绝装备援助的现金加物品估值条件，不是笼统山穷水尽。
 misc.insert.scrap_armor,护甲废料,与废料物品和对应收纳盒名称一致，非完整废弃护甲。
-misc.insert.bandit_b01_armor,匪徒B01护甲,
-misc.insert.bandit_b02_armor,匪徒B02护甲,
-misc.insert.bandit_b03_armor,匪徒B03护甲,
-misc.insert.bandit_b04_armor,匪徒B04护甲,
+misc.insert.bandit_b01_armor,匪徒B01护甲,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+misc.insert.bandit_b02_armor,匪徒B02护甲,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+misc.insert.bandit_b03_armor,匪徒B03护甲,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+misc.insert.bandit_b04_armor,匪徒B04护甲,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 skill.hunter.desc.grenade_range_flashbang_immunity_alt,手雷爆炸范围增加30%，免疫闪光弹效果，且不会受到自身手雷的伤害。,闪光免疫不只限自己的手雷，明确两类免疫范围。
-dialogue.horizon_docks_reworded,听说工业区出现了一个自称为地平线的新组织。\n他们既不是军队，也不是匪徒，而是装备精良、心怀不轨的企业人员。\n他们封锁了码头，靠近的人要么拿钱离开...要么就消失。,bad intentions已明确恶意，不是尚不清楚。
+dialogue.horizon_docks_reworded,听说工业区出现了一个自称为地平线的新组织。\n他们既不是军队，也不是匪徒，而是装备精良、心怀不轨的企业人员。\n他们封锁了码头，靠近的人要么拿钱离开...要么就消失。,bad intentions已明确恶意，不是尚不清楚。 Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 credits.lockit_qa,Lockit QA,Lockit是鸣谢中的机构名，不应丢失为泛称本地化QA。
 achievement.name.one_man_s_trash,他人眼中的垃圾,One Man’s Trash并非独属一人，恢复垃圾与珍宝主题。
 achievement.desc.fill_any_container_to_1000_of_a_single,在任一收纳盒中存放1000+个同类物品,single item为同一种物品，原译可误解为混合物品总量。
@@ -381,11 +381,11 @@ item.name.cassette_my_home_the_zone,磁带 - 我的家，封锁区,与同曲cred
 trade.barter.expensive_coffee_zakov,珍贵咖啡粉[扎科夫],与任务描述及同类交易原料的咖啡粉名称一致，区别饮品。
 trade.barter.pasta_zakov,干意面[扎科夫],交易标签中的Pasta统一为食材名称“干意面”，与成品“意面”区分。
 ui.death_survival_time,存活时长,死亡界面的该字段显示生存时间，不是是否生还。
-npc.text.prologue_bandit_comment,匪徒真不少，也许我能绕过去。,
+npc.text.prologue_bandit_comment,匪徒真不少，也许我能绕过去。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 tutorial.clear_weapon_jam,武器卡壳了，快排除故障！,clear jam为排除卡壳，清膛不明确操作目的。
 settings.gameplay.auto_switch_ammo_description,当前弹药不可用时，若物品栏中某种兼容弹药的数量多于当前弹药在武器和物品栏中的总数，则自动装填储备最充足的兼容弹药。,明确比较武器中与物品栏中的当前弹药总数，不误解为必须全部耗尽。
-ammo.type.5_56x45mm_m856a1,5.56x45mm M856A1曳光弹,
-item.name.container_5_56x45mm_m856a1,容器：5.56x45mm M856A1曳光弹,
+ammo.type.5_56x45mm_m856a1,5.56x45mm M856A1曳光弹,保留型号 M856A1，按对应容器完整标注「M856A1曳光弹」，避免只凭代号辨认弹种。
+item.name.container_5_56x45mm_m856a1,容器：5.56x45mm M856A1曳光弹,容器标签沿用对应弹药的完整名称「5.56x45mm M856A1曳光弹」，便于按口径和弹种核对内容物。
 npc.bark.green_army.target_down_1,目标已击毙！,官方“目标倒下！”直译痕迹明显；按绿军击杀确认的简短军事口吻改为“目标已击毙！”。
 npc.bark.green_army.grenade_out_2,手雷已投出！,官方“手雷出手！”搭配生硬；改为自然的投弹通报“手雷已投出！”。
 npc.bark.crimson.target_down_1,目标已击毙。,官方“目标倒下。”语句生硬；结合击杀确认语境改为“目标已击毙。”。
@@ -394,40 +394,40 @@ npc.bark.crimson.covering_fire_1,我掩护，快上！,官方“我掩护，快�
 npc.bark.crimson.grenade_out_1,破片手雷已投出！,官方“破片手雷出手！”搭配生硬；保留破片手雷信息，改为自然的投弹通报。
 npc.bark.hunter.ally_down_2,你得付出代价。,官方“拿命来偿吧。”用语生硬；结合队友阵亡后的威胁语境，改为自然的“你得付出代价。”。
 difficulty.menu.npc_loot_unseen_fights,NPC搜刮视野外的尸体,官方“NPC搜刮视野外的战斗”动宾搭配不通；对应说明明确搜刮战败者尸体，改为“NPC搜刮视野外的尸体”。
-skill.hunter.desc.thick_skin,被突变体咬中时不再减速，受到的伤害降低25%，且每次被咬都会向突变体反弹其一半的基础伤害。,
-armor.crimson_cpr_r_recon_rig,深红公司 CPR-R 侦察战术背心,
-armor.crimson_cpr_n_hazard_suit,深红公司 CPR-N 防护服,
-armor.crimson_cpr_h_heavy_plate,深红公司 CPR-H 重型插板甲,
-armor.bandit_b05_scrap_armor,匪徒B05废弃护甲,
-armor.bandit_b06_scrap_armor,匪徒B06废弃护甲,
-armor.bandit_b07_long_coat,匪徒B07长风衣,
-armor.crimson_cpr_x_executive_rig,深红公司 CPR-X 高管战术背心,
-modules_description.ammo_l1,每天一箱弹药废料\n可制作更多种类的弹药,
-modules_description.ammo_l2,每天产出的弹药废料为1级的1.5倍\n可制作更多种类的弹药,
-modules_description.ammo_l3,每天产出的弹药废料为1级的2倍\n可制作更多种类的弹药,
-modules_description.ammo_l4,每天产出的弹药废料为1级的3倍\n可制作更多种类的弹药,
-modules_description.garden_l2,每天产出一箱食物废料和医疗用品废料，数量为1级的2倍,
-quest.name.nw_line_to_the_plant,通往核电站的铁路,
-quest.desc.nw_line_to_the_plant,猎人，列车上的人说通往核电站的旧检修线又通车了，一直开到围栏外的一条侧线。\n下雪之前有支探险队上去了，再也没回来。他们的营地应该还在侧线那边的某个地方。\n找到它，把他们的清单带回来。要是他们记下了在那边看到的东西，我要第一个看。\n列车长会送你过去。还有，离围栏远点：越靠近核电站，辐射越强。,
-quest.desc.nw_cold_storage,检修线上的人总能发现从没卸下的货。密封的箱子，就是核电站以前往外运的那种。\n每次火车上去，总有一个出现在新的地方：侧线的车厢上、院子里，有时就在围栏底下。\n带一个回来我就付钱。每次去都带一个回来，我就一直付。\n我不需要知道里面是什么。你也不需要。,
+skill.hunter.desc.thick_skin,被突变体咬中时不再减速，受到的伤害降低25%，且每次被咬都会向突变体反弹其一半的基础伤害。,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
+armor.crimson_cpr_r_recon_rig,深红公司 CPR-R 侦察战术背心,CPR-R/N/H/X 与 CPR-0 至 3 属于同一阵营，沿用旧款护甲的「深红公司」前缀和型号间距，避免把赤红误认成另一阵营。
+armor.crimson_cpr_n_hazard_suit,深红公司 CPR-N 防护服,CPR-R/N/H/X 与 CPR-0 至 3 属于同一阵营，沿用旧款护甲的「深红公司」前缀和型号间距，避免把赤红误认成另一阵营。
+armor.crimson_cpr_h_heavy_plate,深红公司 CPR-H 重型插板甲,CPR-R/N/H/X 与 CPR-0 至 3 属于同一阵营，沿用旧款护甲的「深红公司」前缀和型号间距，避免把赤红误认成另一阵营。
+armor.bandit_b05_scrap_armor,匪徒B05废弃护甲,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+armor.bandit_b06_scrap_armor,匪徒B06废弃护甲,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+armor.bandit_b07_long_coat,匪徒B07长风衣,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+armor.crimson_cpr_x_executive_rig,深红公司 CPR-X 高管战术背心,CPR-R/N/H/X 与 CPR-0 至 3 属于同一阵营，沿用旧款护甲的「深红公司」前缀和型号间距，避免把赤红误认成另一阵营。
+modules_description.ammo_l1,每天一箱弹药废料\n可制作更多种类的弹药,scrap ammo 是材料「弹药废料」，模块按箱产出；仅写弹药箱容易被理解为可用弹药。
+modules_description.ammo_l2,每天产出的弹药废料为1级的1.5倍\n可制作更多种类的弹药,scrap ammo 是材料「弹药废料」，模块按箱产出；仅写弹药箱容易被理解为可用弹药。
+modules_description.ammo_l3,每天产出的弹药废料为1级的2倍\n可制作更多种类的弹药,scrap ammo 是材料「弹药废料」，模块按箱产出；仅写弹药箱容易被理解为可用弹药。
+modules_description.ammo_l4,每天产出的弹药废料为1级的3倍\n可制作更多种类的弹药,scrap ammo 是材料「弹药废料」，模块按箱产出；仅写弹药箱容易被理解为可用弹药。
+modules_description.garden_l2,每天产出一箱食物废料和医疗用品废料，数量为1级的2倍,花园产出的是食物废料和医疗用品废料，两项都要标明废料以免误认为成品。
+quest.name.nw_line_to_the_plant,通往核电站的铁路,这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
+quest.desc.nw_line_to_the_plant,猎人，列车上的人说通往核电站的旧检修线又通车了，一直开到围栏外的一条侧线。\n下雪之前有支探险队上去了，再也没回来。他们的营地应该还在侧线那边的某个地方。\n找到它，把他们的清单带回来。要是他们记下了在那边看到的东西，我要第一个看。\n列车长会送你过去。还有，离围栏远点：越靠近核电站，辐射越强。,这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
+quest.desc.nw_cold_storage,检修线上的人总能发现从没卸下的货。密封的箱子，就是核电站以前往外运的那种。\n每次火车上去，总有一个出现在新的地方：侧线的车厢上、院子里，有时就在围栏底下。\n带一个回来我就付钱。每次去都带一个回来，我就一直付。\n我不需要知道里面是什么。你也不需要。,这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
 quest.desc.nw_the_fisherman,"我弟弟帕沙每年冬天都在那个水库钓鱼，不管核电站在不在。冰一结上他就上去了，再也没回来。
 他会在冰面上扎营，生一堆火。如果火还烧着，你从岸边就能看到。
-如果你找到他……他身上总带着一个铁皮罐。总是带着。把它带给我。里面的东西原本是他的，现在是我的。",
+如果你找到他……他身上总带着一个铁皮罐。总是带着。把它带给我。里面的东西原本是他的，现在是我的。",这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
 quest.desc.nw_naughty_list,"从郊外回来的人都在说山里的铃声，还有那些想拿什么就拿什么然后逃走的红色小东西。
 它们背后有个大家伙。猎人们叫它坎卜斯。如果足迹没错，它的巢穴在西边山上的岩石里。
-杀了它。把它的铃铛带给我，好让我知道事情办完了。报酬丰厚，它袋子里的东西归你。",
+杀了它。把它的铃铛带给我，好让我知道事情办完了。报酬丰厚，它袋子里的东西归你。",Outskirts 对应地图「郊外」，电站外围容易与另一地点 The Perimeter（外围防线）混淆。
 quest.desc.nw_liquidators_roll,"同志！当年给核电站善后的清理人都戴着剂量计牌，每个人都有。牌子会记住主人受过的每一次剂量。
 他们死后，同伴把他们葬在墙下的一块墓地里，把每个人的牌子挂在他的墓碑上。从来没人读过那些牌子。你能想象吗？
 给我带三块来。最早挖的那几排受的辐射最重，那些我最想要。绝妙的数据！
 墙边辐射很强。穿得靠谱点，吃好药，别站在那儿读墓碑。
-只要有机会就多带些来。外面的墓碑多得很。",
+只要有机会就多带些来。外面的墓碑多得很。",这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
 quest.desc.nw_ice_cores,"那座水库以前是核电站的冷却池。2017年核电站放出来的东西都进了水里，冰把它们留住了，一周一层，就像树的年轮。
 我认识一些人，他们肯花钱读那些冰层。别问我是谁。
 有人一直在冰钓洞那边钻冰芯，装进箱子留在冰面上。给我带两根来。
 那边有些地方冰很薄。用走的，别跑。
-明天再来，我还要两根。",
-base.module.desc.scrap_daily_l4,每天产出更多普通废料、枪械废料和护甲废料\n可在狩猎期间分解物品，获得的物品减少25%,
-item.context.ux_collect,存入,
-ui.ux_pda_rec_mutants,突变体,
-ui.ux_toast_collect_bunker_only,只能在地堡中自动存入,
-map.desc.ux_power_plant,扎科夫变成这样，全是因为核电站出的那件事,
+明天再来，我还要两根。",这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
+base.module.desc.scrap_daily_l4,每天产出更多普通废料、枪械废料和护甲废料\n可在狩猎期间分解物品，获得的物品减少25%,产出物对应 trade.barter.scrap_weapon 和同名容器的「枪械废料」，避免把武器废料当成另一种材料。
+item.context.ux_collect,存入,Collect 在这里把物品放进储存空间，「领取」会把转移方向说反，按钮和自动存入提示需一致。
+ui.ux_pda_rec_mutants,突变体,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
+ui.ux_toast_collect_bunker_only,只能在地堡中自动存入,Collect 在这里把物品放进储存空间，「领取」会把转移方向说反，按钮和自动存入提示需一致。
+map.desc.ux_power_plant,扎科夫变成这样，全是因为核电站出的那件事,这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
