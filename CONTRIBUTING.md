@@ -61,7 +61,8 @@ installation. Run `python3 .githooks/test_hooks.py` to test them in temporary re
 may change only `fix.csv` and `fill.csv` for a single official language. The list
 in [pre_commit.py](.githooks/pre_commit.py) includes Traditional Chinese and must
 be updated when the game adds a language. The hook checks the staged CSV header,
-row structure and descriptor uniqueness across both files. See the
+row structure, descriptor uniqueness across both files and a required reason
+in `note` for each `fix.csv` row. Notes on fills are optional. See the
 [translation data reference](docs/translation-data.md) for empty text semantics.
 
 `commit-msg` requires the translation scope to match the staged patch language.

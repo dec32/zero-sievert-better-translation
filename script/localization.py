@@ -211,6 +211,11 @@ def inspect_translation(project, patch_inputs=None):
     originals = {row["Descriptor"]: row for row in data["official"]}
     sources = data["sources"]
     issues = []
+    for row in data["input_fixes"]:
+        key, text, note = row["descriptor"], row["text"], row["note"].strip()
+        if not any(c.isalpha() for c in note) or note in (text.strip(), key):
+            issues.append({"Severity": "error", "Descriptor": key, "Code": "fix_note",
+                           "Message": "Explain in note why this fix overrides the official text."})
     for row in data["stale"]:
         issues.append({"Severity": "warning", "Descriptor": row["descriptor"], "Code": "stale",
                        "Message": "Official text now exists; fill retained. Compare vanilla and patched in the worksheet before saving with just patch."})

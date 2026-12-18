@@ -16,7 +16,7 @@ description: Translate missing ZERO Sievert game text, proofread existing transl
 
 ## Edit and compare
 
-Edit `patched` for the final translation and `note` for opinions. Keep the header
+Edit `patched` for the final translation and `note` for the reason. Keep the header
 and every descriptor; sorting and temporary filtering are fine. Use a CSV-aware
 editor or Python's CSV reader/writer so multiline text and quoting survive edits.
 For column definitions or patch-format questions, consult
@@ -34,14 +34,31 @@ For each changed translation:
   ambiguous UI meanings from context, game data, or related official entries.
   Keep distinct senses separate, such as Steam Workshop and a base workbench.
 
-Use `note` for evidence, terminology choices, or a specific unresolved question
-and the evidence needed. When meaning is uncertain, retain adequate official text
-or leave the missing translation unfilled. Opinions attached to differences are
-tracked in patches; opinions without a difference remain in the local worksheet.
+### Explain every fix
+
+Every override of nonempty official text **must** have a reason in that row's
+`note`, including deliberate clears and retained fills that now become fixes.
+Write in the target language. Identify what is wrong or ambiguous in the official
+text and why the chosen wording resolves it. Cite the relevant name entry,
+source phrase, game setting or other evidence when it affects the decision.
+For repeated terms explain the common decision on each affected row.
+
+Read existing reasons before editing. Keep accurate reasoning and explain any
+additional change. If a reason is missing, compare the official and patched
+text with the source, context and history. Record verifiable evidence. Flag
+uncertainty explicitly and avoid inventing the original translator's intent.
+When meaning is uncertain, retain adequate official text or leave the missing
+translation unfilled. Record what evidence would settle the question.
+A copied translation, task ID or generic “fixed translation” is insufficient.
+
+Notes are optional for fills where official text is empty. Keep useful notes on
+those rows. Notes on unchanged official text stay in the worksheet.
 
 ## Check and save
 
-1. Run `just check <lang>`. Continue when blocking errors are resolved and every
+1. Review the reason for each fix. Automated checks catch missing reasons but
+   cannot assess whether the explanation is accurate. Run `just check <lang>`.
+   Continue when blocking errors are resolved and every
    warning introduced by the edits has been assessed. Model names and pure variable
    formats may legitimately match English. For Traditional Chinese, complete the
    [OpenCC review](references/language-variants.md#traditional-chinese-review)

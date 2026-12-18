@@ -40,6 +40,7 @@ def check_csv(path, data, seen):
     rows = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
     if next(rows, None) != ["descriptor", "text", "note"]:
         raise ValueError(f"{path}: expected descriptor,text,note header")
+    is_fix = path.endswith("/fix.csv")
     try:
         for row in rows:
             where = f"{path}:{rows.line_num}"
@@ -49,6 +50,10 @@ def check_csv(path, data, seen):
             if key in seen:
                 raise ValueError(f"{where}: duplicate {key!r}, first seen at {seen[key]}")
             seen[key] = where
+            if is_fix:
+                text, note = row[1], row[2].strip()
+                if not any(c.isalpha() for c in note) or note in (text.strip(), key):
+                    raise ValueError(f"{where}: {key}: explain the fix in note")
     except csv.Error as error:
         raise ValueError(f"{path}:{rows.line_num}: {error}") from error
 

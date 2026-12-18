@@ -70,7 +70,7 @@ class Repository(unittest.TestCase):
         self.assertIn(reason, result.stderr)
 
     def test_partial_staging_and_scope(self):
-        file = self.stage(JA, '\ufeff' + HEADER + 'a,"one,\ntwo",\nb,,\n')
+        file = self.stage(JA, '\ufeff' + HEADER + 'a,"one,\ntwo",restore line break\nb,,clear misleading label\n')
         file.write_bytes(b"invalid")
         self.reject("fix: Update", "translation(japanese)")
         self.reject("translation(korean): 번역 수정", "translation(japanese)")
@@ -91,7 +91,7 @@ class Repository(unittest.TestCase):
         self.reject(TITLE, "each language")
 
     def test_duplicate_across_unstaged_partner_and_deletion(self):
-        self.stage(JA, HEADER + "a,one,\n")
+        self.stage(JA, HEADER + "a,one,fix typo\n")
         self.git("commit", "-m", TITLE)
         self.stage("patch/japanese/fill.csv", HEADER + "a,two,\n")
         (self.root / JA).write_bytes(HEADER.encode())
@@ -101,8 +101,23 @@ class Repository(unittest.TestCase):
         self.git("rm", JA)
         self.git("commit", "-m", TITLE)
 
+    def test_fix_reason_uses_staged_bytes(self):
+        for note in ("", "  ", "\u200b", "...", "123", "one", "key"):
+            with self.subTest(note=note):
+                file = self.stage(JA, HEADER + f"key,one,{note}\n")
+                file.write_text(HEADER + "key,one,fix typo\n", encoding="utf-8")
+                self.reject(TITLE, "explain the fix in note")
+        self.git("add", JA)
+        self.git("commit", "-m", TITLE)
+        self.stage(JA, HEADER + 'key,two,"restore missing word, match label"\n')
+        self.git("commit", "-m", TITLE)
+
+    def test_fill_does_not_require_note(self):
+        self.stage("patch/japanese/fill.csv", HEADER + "a,one,\n")
+        self.git("commit", "-m", TITLE)
+
     def test_invalid_patch(self):
-        for row, error in [("a,x,\na,y,", "duplicate"), (" ,x,", "descriptor"),
+        for row, error in [("a,x,fix typo\na,y,clarify", "duplicate"), (" ,x,", "descriptor"),
                            ("a,x", "three fields"), ('a,"oops,', "Invalid staged")]:
             self.stage(JA, HEADER + row)
             self.reject(TITLE, error)

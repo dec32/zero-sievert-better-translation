@@ -37,7 +37,7 @@ class WorksheetTests(unittest.TestCase):
         })
         self.write_patch(self.locale, "fix.csv", [("fix", "已有修复", "原有意见")])
         self.write_patch(self.locale, "fill.csv", [
-            ("second", "另一条旧补全", ""), ("mature", "旧补全", "待比较官方译文"),
+            ("second", "另一条旧补全", "官方新增文本仍漏译地点"), ("mature", "旧补全", "待比较官方译文"),
             ("fill", "仍需补全", ""), ("removed", "已移除条目", "旧意见")])
         self.sheet = workflow.work_path(self.project)
 
@@ -206,9 +206,44 @@ class WorksheetTests(unittest.TestCase):
         self.save()
         self.assertNotIn("other", {r["descriptor"] for r in load_translation(self.project)["fixes"]})
 
+    def test_fix_requires_reason_even_when_clearing_or_promoting_fill(self):
+        self.generate()
+        before = self.snapshot()
+        for key, text, note in [("other", "修订", ""), ("other", "", "  "),
+                                ("second", "另一条旧补全", ""), ("fix", "已有修复", "..."),
+                                ("fix", "已有修复", "已有修复"), ("fix", "再次修改", "\u200b")]:
+            with self.subTest(key=key, text=text, note=note):
+                original = self.sheet.read_bytes()
+                self.edit(key, patched=text, note=note)
+                issues = workflow.check(self.project)["issues"]
+                self.assertIn((key, "fix_note", "error"),
+                              [(i["Descriptor"], i["Code"], i["Severity"]) for i in issues])
+                with self.assertRaisesRegex(ValueError, "note"):
+                    self.save()
+                self.assertEqual(self.snapshot(), before)
+                self.sheet.write_bytes(original)
+
+    def test_build_rejects_missing_saved_fix_note_before_writing(self):
+        self.write_patch(self.locale, "fix.csv", [("fix", "修复", "")])
+        metadata = self.root / "metadata"
+        metadata.mkdir()
+        (metadata / "meta.ini").write_text("[mod]\nname=BetterTrans\ndescription=Test\nversion=test\nauthor=Test\n")
+        with self.assertRaisesRegex(ValueError, "fix: .*note"):
+            build.build(self.project)
+        self.assertFalse((self.root / "dist").exists())
+
+    def test_fill_and_reverted_fix_need_no_note(self):
+        self.generate()
+        self.edit("fix", patched=self.official["fix"], note="")
+        self.edit("fill", patched="补上空缺", note="")
+        self.save()
+        data = load_translation(self.project)
+        self.assertNotIn("fix", {r["descriptor"] for r in data["fixes"]})
+        self.assertEqual(data["fills"][0]["note"], "")
+
     def test_missing_placeholders_block_saving_and_preserve_files(self):
         self.generate()
-        self.edit("variable", patched="漏掉变量了")
+        self.edit("variable", patched="漏掉变量了", note="测试占位符")
         before = self.snapshot()
         with self.assertRaisesRegex(ValueError, "Patches unchanged"):
             self.save()
@@ -219,7 +254,7 @@ class WorksheetTests(unittest.TestCase):
         self.sheet = self.generate()
         self.edit("fix", patched="背包裡的藥品", note="简体意见")
         self.edit("fill", patched="背包里有药品，輕松取用。")
-        self.edit("second", patched="這是繁體中文", reference="简体参考")
+        self.edit("second", patched="這是繁體中文", note="改用繁體字", reference="简体参考")
         before = self.snapshot(), self.snapshot("work")
 
         def warnings(result):
@@ -234,7 +269,7 @@ class WorksheetTests(unittest.TestCase):
         self.assertEqual((self.snapshot(), self.snapshot("work")), before)
         self.assertEqual(warnings(self.save()), found)
         self.edit("fill", patched="背包裡有藥品，輕鬆取用。")
-        self.edit("mature", patched="新增官方譯文")
+        self.edit("mature", patched="新增官方譯文", note="將官方簡體字轉為繁體")
         self.assertFalse(warnings(workflow.check(self.project)))
         self.assertEqual(warnings(inspect_translation(self.project)), found)
         self.save()
@@ -257,7 +292,7 @@ class WorksheetTests(unittest.TestCase):
     def test_opencc_reports_mixed_phrase_in_fix_even_without_other_changes(self):
         project = Project(self.root, "chinese_traditional")
         self.write_vanilla(self.root / "vanilla", {project.locale: {"hint": "輕鬆探索"}})
-        self.write_patch(project.locale, "fix.csv", [("hint", "輕松探索", "")])
+        self.write_patch(project.locale, "fix.csv", [("hint", "輕松探索", "測試混用字形")])
         self.generate(project)
         output = io.StringIO()
         with patch.object(cli, "settings", return_value=project), \
@@ -283,7 +318,7 @@ class WorksheetTests(unittest.TestCase):
 
     def test_failed_second_patch_write_rolls_back_patches_without_touching_work(self):
         self.generate()
-        self.edit("other", patched="未完成保存")
+        self.edit("other", patched="未完成保存", note="核对新术语")
         before = self.snapshot()
         sheet = self.sheet.read_bytes()
         replace = workflow.os.replace
@@ -353,7 +388,7 @@ class WorksheetTests(unittest.TestCase):
 
     def test_check_prints_errors_without_creating_report_files(self):
         self.generate()
-        self.edit("variable", patched="遗漏变量")
+        self.edit("variable", patched="遗漏变量", note="测试占位符")
         before = self.snapshot("work")
         output = io.StringIO()
         with patch.object(cli, "settings", return_value=self.project), \

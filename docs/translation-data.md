@@ -15,7 +15,7 @@ descriptor,source,vanilla,reference,patched,context,note
 
 `source` is English, `vanilla` is the official target text, and `patched` is the
 editable final translation. `context` combines target context, differing English
-context, and character hints. `note` contains opinions. The source, vanilla,
+context, and character hints. `note` records the reason for an override. The source, vanilla,
 descriptor, and context columns provide the editing context; row ordering is editable.
 Reference text is advisory and is ignored when generating patches.
 
@@ -30,8 +30,17 @@ Tracked `patch/<lang>/fix.csv` and `fill.csv` use `descriptor,text,note`.
 Only rows whose patched text differs exactly from vanilla are saved. Nonempty
 official text routes a difference to fix; empty/whitespace official text routes it
 to fill. Empty patch text explicitly clears nonempty official text. Restoring
-official text removes the override. Opinions do not create a difference by themselves.
-Opinions attached to differences are tracked; opinions on unchanged text stay in work.
+official text removes the override.
+
+Each `fix.csv` row requires a `note` explaining the override, including deliberate
+clears and fills retained as fixes after an upstream update. Notes are optional
+in `fill.csv`. Notes alone create no patch and stay in the worksheet when the
+translation matches official text.
+
+Check, patch, build and the local pre-commit hook reject a fix if its trimmed
+note lacks a Unicode letter or merely repeats its descriptor or trimmed patch
+text. The hook reads the staged files. Reviewers verify that the reason explains
+the decision. Generation and sync remain available to repair incomplete data.
 There is no independent review state or review CSV.
 
 Stored roles survive upstream changes. A fix with nonempty official text is
