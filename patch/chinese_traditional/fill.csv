@@ -149,7 +149,7 @@ quest.desc.special_tool_box_located_inside_the.sawmill_forest,特殊工具箱：
 quest.desc.special_tool_box_located_outside_the,特殊工具箱：位於森林的鋸木廠外。,
 quest.desc.rare_vodka_located_in_forest_village,高檔伏特加：位於森林村莊。,
 quest.desc.police_briefcase_located_inside_the,警用公事包：位於森林的警察局內。,
-quest.desc.rare_circuit_located_near_the_radio,稀有電路：位於臨時營地的無線電塔附近。,
+quest.desc.rare_circuit_located_near_the_radio,稀有電路：位於臨時營地的電台塔附近。,沿用「定位電台塔」與「修復電台塔」的地標名稱，讓玩家能從任務目標辨認同一座塔。
 quest.desc.good_condition_car_battery_located,狀況良好的汽車電池：位於臨時營地的汽車旅館附近。,
 quest.desc.motel_briefcase_located_inside_the,汽車旅館公事包：位於臨時營地的汽車旅館內，右下角的房間。,
 quest.desc.special_tool_box_located_near_the_old,特殊工具箱：位於臨時營地的舊火車站附近。,
@@ -285,7 +285,7 @@ crafting.menu.containers,收納盒,
 settings.display_markers_to_help_locating_npc,顯示標記以輔助定位地堡內的NPC,
 settings.gameplay.automatically_close_the_pda_when_hit,在受到攻擊時自動關閉個人終端,
 settings.gameplay.automatically_close_the_inventory_when,在受到攻擊時自動關閉物品欄,
-map.teleport.shooting_range,大型試槍區,
+map.teleport.shooting_range,大型射擊場,傳送目的地與訓練假人說明都指射擊場。保留「大型」以區分基地模組。
 ui.shootingrange.hit_upper,命中,
 ui.shootingrange.glance,擦邊命中,
 general.weapon,武器,
@@ -570,7 +570,7 @@ misc.insert.crystallized,結晶化,
 misc.insert.accept_and_play,接受並遊玩,
 misc.insert.play_without_analytics,拒絕分析並遊玩,
 misc.insert.our_privacy_policy,我們的隱私政策,
-misc.insert.gameanalytics_privacy_policy,GameAnalytics隱私政策,
+misc.insert.gameanalytics_privacy_policy,GameAnalytics 隱私政策,同一品牌的兩個隱私政策入口採用相同字距，在 GameAnalytics 與中文間保留半形空格。
 misc.insert.bandit_b01_armor,匪徒B01護甲,
 misc.insert.bandit_b02_armor,匪徒B02護甲,
 misc.insert.bandit_b03_armor,匪徒B03護甲,
@@ -609,10 +609,10 @@ misc.insert.savedata_conflict,存檔衝突,
 misc.insert.we_did_not_find_savedata_stored_in_the,系統未在雲端找到存檔資料，但在此裝置上找到了本機存檔。\n\n如果選擇刪除本機存檔，該存檔將從設備中永久移除，且不會上傳至雲端。\n\n如果選擇保留本機存檔，它將被上傳至雲端。,
 misc.insert.we_found_local_savedata_that_will_be,系統發現本機存檔即將被雲端的新存檔覆蓋。\n\n如果選擇刪除本機存檔，該存檔將從該裝置中永久移除，且不會上傳至雲端。\n\n如果選擇保留本機存檔，該存檔將被上傳至雲端。,
 ammo.caliber.45,.45 ACP,
-chest.igor_collected_label,伊戈爾搜集的雜物,
+chest.igor_collected_label,伊戈爾收集的物品,與 chest.items_collected_by_igor 顯示同一批物品，原文 items 未限定為雜物。
 item.name.the_guy_who_saved_me_from_that_strange_sentence,救我脫離那個奇怪水晶的人留下了這把鑰匙，也許我應該進一步調查,
 credits.production_babies_header,遊戲開發期間誕生的寶寶：,
-skill.hunter.desc.grenade_range_flashbang_immunity_alt,手雷爆炸範圍增加30%，免疫閃光彈效果，且不會受到自身手雷的傷害。,
+skill.hunter.desc.grenade_range_flashbang_immunity_alt,手榴彈爆炸範圍增加 30%，免疫閃光彈效果，且不會被自己投擲的手榴彈炸傷。,各語言對 range 的解讀不一。依 skills_hunter.json 的 grenadeexpert.damage_radius_multiplier（0.3），採用爆炸範圍。 閃光免疫不限來源，免傷則僅限自己投擲的手榴彈。
 quest.desc.sewers_rotfang_scientists_alt,嘿，獵人！\n還記得那次你去下水道嗎？醫生告訴我，有科學家報告說那裡有奇怪的動靜。\n他們懷疑是從腐牙出沒的區域傳來的。去看看，重點檢查機器之類的東西。\n完成這次任務，你將獲得科學家陣營的聲望。,
 dialogue.horizon_docks_reworded,聽說工業區出現了一個自稱為地平線的新組織。\n他們既不是軍隊，也不是匪徒，而是裝備精良、心懷不軌的企業人員。\n他們封鎖了碼頭，靠近的人要麼拿錢離開...要麼就消失。,
 credits.lead_marketing_artist,行銷美術主管,
@@ -1000,8 +1000,8 @@ npc.bark.bandit.reload_spotted_2,他在換彈，快上！,
 npc.bark.bandit.grenade_out_1,吃我這顆！,原句混用簡體字「颗→顆」，統一為繁體字，保留原句含義與語氣。
 npc.bark.bandit.grenade_out_2,接著，混蛋！,原句混用簡體字「着→著」，統一為繁體字，保留原句含義與語氣。
 npc.bark.bandit.grenade_out_3,送你個禮物！,
-npc.bark.bandit.danger_1,手雷！媽的！,原句混用簡體字「妈→媽」，統一為繁體字，保留原句含義與語氣。
-npc.bark.bandit.danger_2,幹，有手雷！,"原譯「！，有手雷！」缺少咒罵詞，依Fuck, a grenade!補回完整口語。"
+npc.bark.bandit.danger_1,手榴彈！媽的！,原句混用簡體字「妈→媽」，統一為繁體字，保留原句含義與語氣。 沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
+npc.bark.bandit.danger_2,幹，有手榴彈！,"原譯「！，有手雷！」缺少咒罵詞，依Fuck, a grenade!補回完整口語。 沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。"
 npc.bark.bandit.danger_3,快跑，快跑！,
 npc.bark.bandit.flash_1,老子的眼睛！幹！,原譯「老子的眼睛！！！」遺失Fuck對應的咒罵，補回完整喊話。
 npc.bark.bandit.flash_2,啥都看不見了，媽的！,原句混用簡體字「妈→媽」，統一為繁體字，保留原句含義與語氣。
@@ -1058,11 +1058,11 @@ npc.bark.green_army.reload_2,更換彈匣，掩護我！,
 npc.bark.green_army.reload_3,換彈匣！,
 npc.bark.green_army.reload_spotted_1,敵人在換彈，突進！,
 npc.bark.green_army.reload_spotted_2,目標換彈中，壓上去！,
-npc.bark.green_army.grenade_out_1,破片手雷，投擲！,原句混用簡體字「掷→擲」，統一為繁體字，保留原句含義與語氣。
-npc.bark.green_army.grenade_out_2,手雷已投出！,
-npc.bark.green_army.grenade_out_3,投擲手雷！,原句混用簡體字「掷→擲」，統一為繁體字，保留原句含義與語氣。
-npc.bark.green_army.danger_1,手雷！尋找掩護！,
-npc.bark.green_army.danger_2,手雷，散開！,
+npc.bark.green_army.grenade_out_1,破片手榴彈，投擲！,原句混用簡體字「掷→擲」，統一為繁體字，保留原句含義與語氣。 沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
+npc.bark.green_army.grenade_out_2,手榴彈已投出！,沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
+npc.bark.green_army.grenade_out_3,投擲手榴彈！,原句混用簡體字「掷→擲」，統一為繁體字，保留原句含義與語氣。 沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
+npc.bark.green_army.danger_1,手榴彈！尋找掩護！,沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
+npc.bark.green_army.danger_2,手榴彈，散開！,沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
 npc.bark.green_army.flash_1,我看不見了！,
 npc.bark.green_army.flash_2,中閃光彈了，看不見！,原譯「被闪了，無法目视」語氣生硬，改為中閃光彈後的自然喊話。
 npc.bark.green_army.relocate_1,變換陣位！,原句混用簡體字「阵→陣」，統一為繁體字，保留原句含義與語氣。
@@ -1112,11 +1112,11 @@ npc.bark.crimson.covering_fire_2,火力壓制，快上！,
 npc.bark.crimson.covering_fire_3,我拖住他！,
 npc.bark.crimson.reload_spotted_1,他沒子彈了，打他！,
 npc.bark.crimson.reload_spotted_2,他在換彈，上去領錢吧！,原句混用簡體字「领→領」，統一為繁體字，保留原句含義與語氣。
-npc.bark.crimson.grenade_out_1,破片手雷，投擲！,原句混用簡體字「掷→擲」，統一為繁體字，保留原句含義與語氣。
-npc.bark.crimson.grenade_out_2,低頭，手雷扔出去了！,
+npc.bark.crimson.grenade_out_1,破片手榴彈，投擲！,原句混用簡體字「掷→擲」，統一為繁體字，保留原句含義與語氣。 沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
+npc.bark.crimson.grenade_out_2,低頭，手榴彈扔出去了！,沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
 npc.bark.crimson.grenade_out_3,給你送份大禮！,
-npc.bark.crimson.danger_1,手雷！快跑！,原譯「趕緊挪屁股」直譯Move your ass，依手雷落地情境改為急促避險喊話。
-npc.bark.crimson.danger_2,見鬼，手雷！,
+npc.bark.crimson.danger_1,手榴彈！快跑！,原譯「趕緊挪屁股」直譯Move your ass，依手雷落地情境改為急促避險喊話。 沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
+npc.bark.crimson.danger_2,見鬼，手榴彈！,沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
 npc.bark.crimson.flash_1,該死，我看不見了！,
 npc.bark.crimson.flash_2,他媽的，什麼都看不見！,原句混用簡體字「妈→媽」，統一為繁體字，保留原句含義與語氣。
 npc.bark.crimson.relocate_1,轉移位置。,原句混用簡體字「转→轉」，統一為繁體字，保留原句含義與語氣。
@@ -1166,7 +1166,7 @@ npc.bark.hunter.reload_spotted_1,沒子彈了，是吧？,
 npc.bark.hunter.reload_spotted_2,這時候換彈可不妙。,
 npc.bark.hunter.grenade_out_1,接著。,原句混用簡體字「着→著」，統一為繁體字，保留原句含義與語氣。
 npc.bark.hunter.grenade_out_2,來，幫我拿著。,原句混用簡體字「帮→幫」、「着→著」，統一為繁體字，保留原句含義與語氣。
-npc.bark.hunter.danger_1,手雷！,
+npc.bark.hunter.danger_1,手榴彈！,沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
 npc.bark.hunter.danger_2,喔，幹！,"原譯「哦，！！」只剩感嘆詞及標點，依Oh, shit!還原完整咒罵。"
 npc.bark.hunter.flash_1,啊，我的眼睛！,
 npc.bark.hunter.flash_2,看不見了！,
@@ -1202,8 +1202,8 @@ difficulty.menu.npc_loot_backpacks,拿取背包,
 difficulty.menu.tooltip.npc_loot_backpacks,NPC會從歸屬自己的屍體上拿取備用背包。關閉後，背包將留在屍體上。,原句混用簡體字「归→歸」、「属→屬」，統一為繁體字，保留原句含義與語氣。
 difficulty.menu.npc_loot_attachments,拿取武器配件,
 difficulty.menu.tooltip.npc_loot_attachments,NPC會從留在屍體上的武器中拆走瞄準鏡、槍口配件、彈匣和導軌配件。關閉後，這些武器將保留其配件。,
-difficulty.menu.npc_loot_ammo,拿取彈藥和手雷,
-difficulty.menu.tooltip.npc_loot_ammo,NPC會從歸屬自己的屍體上拿取彈藥和手雷。關閉後，兩者都將留在屍體上。,原句混用簡體字「归→歸」、「属→屬」，統一為繁體字，保留原句含義與語氣。
+difficulty.menu.npc_loot_ammo,拿取彈藥和手榴彈,沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
+difficulty.menu.tooltip.npc_loot_ammo,NPC會從歸屬自己的屍體上拿取彈藥和手榴彈。關閉後，兩者都將留在屍體上。,原句混用簡體字「归→歸」、「属→屬」，統一為繁體字，保留原句含義與語氣。 沿用裝備名稱和投擲操作提示的「手榴彈」，避免同一投擲物在不同介面和喊話中另稱手雷。
 difficulty.menu.npc_loot_medical,拿取醫療物品,
 difficulty.menu.tooltip.npc_loot_medical,NPC會從歸屬自己的屍體上拿取藥品和針劑；受傷的NPC還會當場使用醫療包。關閉後，醫療物品將留在屍體上。,原句混用簡體字「归→歸」、「属→屬」、「针→針」、「剂→劑」，統一為繁體字，保留原句含義與語氣。
 difficulty.menu.npc_loot_valuables,拿取貴重物品和補給,原句混用簡體字「补→補」，統一為繁體字，保留原句含義與語氣。
@@ -1298,13 +1298,13 @@ weapon.mod.angled_shift_foregrip,Shift斜角前握把,
 weapon.mod.compact_red_laser,緊湊型紅光雷射指示器,
 weapon.mod.tactical_pek_laser_black,黑色PEK戰術雷射指示器,
 armor.military_afz_r_recon_rig,軍用AFZ-R偵察戰術背心,
-armor.crimson_cpr_r_recon_rig,緋紅CPR-R偵察戰術背心,
+armor.crimson_cpr_r_recon_rig,緋紅 CPR-R 偵察戰術背心,比照緋紅 CPR-0 至 CPR-3 的型號間距，將陣營、型號和裝備名稱分開，方便辨識。
 armor.standard_xtu_r_recon_rig,標準XTU-R偵察戰術背心,
 armor.military_afz_n_hazard_suit,軍用AFZ-N防護服,
-armor.crimson_cpr_n_hazard_suit,緋紅CPR-N防護服,
+armor.crimson_cpr_n_hazard_suit,緋紅 CPR-N 防護服,比照緋紅 CPR-0 至 CPR-3 的型號間距，將陣營、型號和裝備名稱分開，方便辨識。
 armor.scientist_f00k_n_hazard_suit,科學家F00K-N防護服,
 armor.military_afz_h_heavy_plate,軍用AFZ-H重型插板護甲,
-armor.crimson_cpr_h_heavy_plate,緋紅CPR-H重型插板護甲,
+armor.crimson_cpr_h_heavy_plate,緋紅 CPR-H 重型插板護甲,比照緋紅 CPR-0 至 CPR-3 的型號間距，將陣營、型號和裝備名稱分開，方便辨識。
 armor.standard_xtu_h_heavy_plate,標準XTU-H重型插板護甲,
 armor.bandit_b05_scrap_armor,匪徒B05廢料護甲,
 armor.bandit_b06_scrap_armor,匪徒B06廢料護甲,
@@ -1333,7 +1333,7 @@ stats.boss_dvornik,首領：德沃爾尼克,
 weapon.ec_74u_shturm,EC 74U「風暴」,
 weapon.nb_53_dividend,NB 53「分紅」,
 armor.military_afz_k_command_plate,軍用AFZ-K指揮官插板護甲,
-armor.crimson_cpr_x_executive_rig,緋紅CPR-X主管戰術背心,
+armor.crimson_cpr_x_executive_rig,緋紅 CPR-X 主管戰術背心,比照緋紅 CPR-0 至 CPR-3 的型號間距，將陣營、型號和裝備名稱分開，方便辨識。
 npc.korsak,科爾薩克,
 npc.korsak_s_guard,科爾薩克的衛兵,
 npc.kell,克爾,
@@ -1382,8 +1382,8 @@ ui.mods_net_send,傳送,
 ui.mods_ready_check_title,準備確認,
 ui.mods_ready_check_ask,[NAME]詢問大家是否已準備好。,
 ui.mods_ready_check_left,剩餘[N]秒。,
-ui.mods_ready_check_ready,已準備好,
-ui.mods_ready_check_not_ready,尚未準備好,
+ui.mods_ready_check_ready,已就緒,與連線大廳使用同一組就緒狀態，讓玩家在模組檢查畫面能直接辨認誰尚未就緒。
+ui.mods_ready_check_not_ready,未就緒,與連線大廳使用同一組就緒狀態，讓玩家在模組檢查畫面能直接辨認誰尚未就緒。
 ui.mods_report_problem,回報問題,
 ui.mods_report_failed,無法產生報告，請稍候幾秒再試。,
 ui.mods_network_allowed,網路：允許,
@@ -1424,7 +1424,7 @@ trade.barter.nw_graphite,反應爐石墨,
 base.upgrade.building_kit_infirmary_4,建築套件：醫務室 4,
 base.upgrade.building_kit_forge_4,建築套件：鍛造爐 4,
 base.module.desc.medication_l4,可製作更多藥品\n流血機率 -40%\n生命值上限 +15\n每分鐘恢復8點生命值\n每分鐘消除0.3點輻射,
-base.module.desc.scrap_daily_l4,每天提供更多材料、武器和護甲廢料\n可在狩獵時分解物品，但獲得的物品減少25%,
+base.module.desc.scrap_daily_l4,每天提供更多一般廢料、武器廢料與護甲廢料\n可在狩獵時分解物品，但獲得的物品減少 25%,沿用低階模組列出的三種廢料，避免把「材料、武器和護甲廢料」讀成會產出武器。
 ui.coop_hud_view_killfeed,擊殺訊息：[VALUE],
 ui.ux_cant_leave_container,物品欄裡有容器，無法離開。,
 ui.coop_menu_waiting_for_host,等待主機開始遊戲。,

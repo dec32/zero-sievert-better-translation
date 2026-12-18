@@ -1,263 +1,323 @@
 ﻿descriptor,text,note
 difficulty.menu.presents,預設組合,難度選單的 Presets 指預設組合，原譯誤作 Presents（禮物）。
-inventory.menu.inventory,物品欄,
+inventory.menu.inventory,物品欄,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
 npc.networker,中間人,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
 npc.conductor,列車長,對話明示任職扎科夫火車站，與外出教學統一為「列車長」。
 npc.the_networker,中間人,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
-stats.best_survival_streak,最長連續存活次數,
-stats.current_survival_streak,目前連續存活次數,
-stats.total_human_killed,擊殺人類總數,
-stats.bandits,匪徒,
-stats.total_mutants_killed,擊殺變異體總數,
-stats.hidden_stash,隱藏物資點,
+npc.infestation,感染源,任務要求摧毀會冒出食屍鬼的肉塊，沿用編號任務目標「感染源」；「蟲群」會讓人誤以為要殺蟲。
+stats.best_survival_streak,最長連續存活次數,Best streak 計算歷來最長的連續存活次數，以次數區別於存活時長。
+stats.current_survival_streak,目前連續存活次數,Current streak 計算目前連續存活的次數，與歷來最長紀錄區分。
+stats.total_human_killed,擊殺人類總數,Total 統計的是擊殺總數，將擊殺對象放在「總數」前，讓兩項擊殺統計的讀法一致。
+stats.bandits,匪徒,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+stats.total_mutants_killed,擊殺變異體總數,Total 統計的是擊殺總數，將擊殺對象放在「總數」前，讓兩項擊殺統計的讀法一致。
+stats.hidden_stash,隱藏物資點,hidden stash 是野外可搜刮的隱藏物資點，與地堡存放物品的儲藏箱用途不同。
+base.upgrade.building_kit_ammo_1,建築套件：彈藥生產器 1,套件對應「彈藥生產器」，只寫彈藥容易誤認為可以直接使用的彈藥。
+base.upgrade.building_kit_ammo_2,建築套件：彈藥生產器 2,套件對應「彈藥生產器」，只寫彈藥容易誤認為可以直接使用的彈藥。
+base.upgrade.building_kit_forge_1,建築套件：鍛造爐 1,套件建造的是「鍛造爐」，以模組名稱區別於鍛造動作。
+base.upgrade.building_kit_forge_2,建築套件：鍛造爐 2,套件建造的是「鍛造爐」，以模組名稱區別於鍛造動作。
+base.upgrade.building_kit_recycling_1,建築套件：回收中心 1,套件建造的是「回收中心」，以模組名稱區別於回收操作。
+base.upgrade.building_kit_recycling_2,建築套件：回收中心 2,套件建造的是「回收中心」，以模組名稱區別於回收操作。
+base.upgrade.building_kit_storage_1,建築套件：儲藏室 1,基地模組名稱為「儲藏室」，與可開啟的儲藏箱及地圖上的倉庫分開，方便對照升級項目。
+base.upgrade.building_kit_storage_2,建築套件：儲藏室 2,基地模組名稱為「儲藏室」，與可開啟的儲藏箱及地圖上的倉庫分開，方便對照升級項目。
 base.upgrade.building_kit_workshop_1,建築套件：工作台 1,依使用者指定統一基地Workshop相關名稱：原譯「建築套件：工作坊 1」與操作介面的「工作台」不同，改為「建築套件：工作台 1」。建築套件與workshop模組相互對應，不涉及Steam工作坊。
 base.upgrade.building_kit_workshop_2,建築套件：工作台 2,依使用者指定統一基地Workshop相關名稱：原譯「建築套件：工作坊 2」與操作介面的「工作台」不同，改為「建築套件：工作台 2」。建築套件與workshop模組相互對應，不涉及Steam工作坊。
-armor.bandit_leather_armor,匪徒皮甲,
-armor.bandit_3fbby_armor,匪徒 3FBBY 護甲,
-chest.common_weapon_all,一般武器箱,
-chest.novice_bandit,新手匪徒,
-chest.strange_machinery,奇怪機器,
-chest.your_stash,你的儲藏箱,
-trade.barter.scrap_ammo,彈藥廢料,
-trade.barter.scrap_food,食物廢料,
-trade.barter.scrap_material,一般廢料,
-trade.barter.scrap_medicine,藥品廢料,
-trade.barter.scrap_weapon,武器廢料,
-item.consumable.bottle_of_rotten_water,變質的瓶裝水,
-ui.play_without_analytics,不啟用資料分析並開始遊戲,
-ui.not_enough_inventory_space,物品欄空間不足！,
-ui.you_can_only_use_this_item_in_the_bunker,此物品僅能在地堡中使用,
-ui.you_can_not_use_this_item_in_the_bunker,你無法在地堡中使用此物品！,
-ui.you_can_install_modules_only_in_the,模組僅能在地堡中安裝,
-ui.you_can_only_install_modules_in_the,模組僅能在地堡中安裝,
-ui.you_have_been_healed,你已接受治療,
-ui.not_enough_inventory_space_to_scrap,物品欄空間不足，無法分解此物品,
-ui.gamepad_disconnected,遊戲手把已中斷連線,
-ui.not_enough_inventory_space_to_unload,物品欄空間不足，無法卸下此武器彈藥,
-ui.you_can_only_uninstall_modules_in_the,模組僅能在地堡中解除安裝,
-player.interaction.you_can_only_remove_quests_in_the_bunker,任務僅能在地堡中移除,
-npc.interaction.i_have_not_heard_good_things_about_the,我聽到的緋紅公司評價都不太好,
-npc.interaction.i_ve_helped_you_dock,之前是我幫你們靠岸的。,
-npc.interaction.nothing_in_particular_some_days_i_need,沒什麼特別的，有些日子我需要新鮮空氣。\n一直待在地堡裡不容易。,
-npc.interaction.now_that_you_have_killed_several_green,你已經幹掉了好幾名綠軍士兵，他們現在知道你是來真的了。\n我有個提議：去跟阿爾特莫維奇談談，看能不能讓緋紅公司的商人進駐地堡。\n不管我們兩個派系打得多兇，零希沃特地堡始終是安全區。\n這既不是我們上頭的決定，也不是當地政府說了算。地堡的地位有國際協議保障。\n我們要進去就只能硬闖，可裡面有那麼多平民。要是鬧出人命，政治上可不好交代。\n所以，去跟阿爾特莫維奇談個折衷方案吧。要是能在零希沃特做生意，我們也能多賺一筆。,
-npc.interaction.of_course_it_is_no_mutant_or_bandit,當然安全！沒有變異體或匪徒能走進那扇門。,
-npc.interaction.refill_hunger_and_thirst,充飢解渴,
-npc.interaction.yes_no_mutant_or_bandit_has_ever_made,是的，沒有變異體或匪徒能通過那扇門,
-ui.approx_roubles_made,預估收入（盧布）,
-ui.killed_by,擊殺者,
-tutorial.welcome_to_the_bunker_zero_sievert_one,歡迎來到零希沃特地堡，這裡是扎科夫僅存的幾處安全區之一。,
-tutorial.in_this_place_you_ll_be_able_to_accept,在這裡你可以接受新任務、與商人交易、管理裝備。\n外出狩獵前，建議先探索地堡,
-tutorial.in_order_to_leave_the_bunker_and_go_on,要離開地堡外出狩獵，得先找列車長談談。\n他就在地堡外的南側。出發前不妨問他幾個問題，他會告訴你如何從地圖撤離。,
+armor.bandit_leather_armor,匪徒皮甲,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+armor.bandit_3fbby_armor,匪徒 3FBBY 護甲,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+storage.storage_kit,儲藏套件,載入提示稱為「儲藏套件」，沿用同一名稱，保留一次性套件的用途區別。
+chest.common_weapon_all,一般武器箱,這是可搜刮的箱子名稱，補上「箱」說明互動對象，避免將 all 直譯為全部武器。
+chest.novice_bandit,新手匪徒,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+chest.strange_machinery,奇怪機器,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+chest.your_stash,你的儲藏箱,stash 在此指玩家自己的儲藏箱，補上容器名稱以區別儲藏動作。
+trade.barter.lost_backpack_found_in_the_forest,在森林找到的遺失背包,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+trade.barter.lost_backpack_found_in_the_industrial,在工業區找到的遺失背包,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+trade.barter.lost_backpack_found_in_the_makeshift,在臨時營地找到的遺失背包,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+trade.barter.lost_backpack_found_in_the_swamp,在沼澤找到的遺失背包,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+trade.barter.lost_document_found_in_the_forest,在森林找到的遺失文件,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+trade.barter.lost_document_found_in_the_industrial,在工業區找到的遺失文件,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+trade.barter.lost_document_found_in_the_makeshift,在臨時營地找到的遺失文件,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+trade.barter.lost_document_found_in_the_swamp,在沼澤找到的遺失文件,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+trade.barter.repair_kit_for_radio_tower,電台塔修理套件,原文指定修理 radio tower，補上「塔」以對應修復電台塔的任務，避免與基地電台混淆。
+trade.barter.scrap_ammo,彈藥廢料,交易材料 Scrap ammo 統一稱為「彈藥廢料」，與製作配方及模組產出對應，避免誤作廢棄成品。
+trade.barter.scrap_food,食物廢料,交易材料 Scrap food 統一稱為「食物廢料」，與製作配方及模組產出對應，避免誤作廢棄成品。
+trade.barter.scrap_material,一般廢料,交易材料 Scrap material 統一稱為「一般廢料」，與製作配方及模組產出對應，避免誤作廢棄成品。
+trade.barter.scrap_medicine,藥品廢料,交易材料 Scrap medicine 統一稱為「藥品廢料」，與製作配方及模組產出對應，避免誤作廢棄成品。
+trade.barter.scrap_weapon,武器廢料,交易材料 Scrap weapon 統一稱為「武器廢料」，與製作配方及模組產出對應，避免誤作廢棄成品。
+item.consumable.bottle_of_rotten_water,變質的瓶裝水,rotten 修飾的是瓶中水的狀態，「變質的瓶裝水」比「腐水」自然，並統一物品名稱和說明。
+ui.play_without_analytics,不啟用資料分析並開始遊戲,按鈕會在不啟用資料分析的情況下開始遊戲，需同時說明隱私選擇和按下後的動作。
+ui.not_enough_inventory_space,物品欄空間不足！,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
+ui.you_can_only_use_this_item_in_the_bunker,此物品僅能在地堡中使用,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+ui.you_can_not_use_this_item_in_the_bunker,你無法在地堡中使用此物品！,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+ui.you_can_install_modules_only_in_the,模組僅能在地堡中安裝,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+ui.you_can_only_install_modules_in_the,模組僅能在地堡中安裝,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+ui.you_have_been_healed,你已接受治療,healed 是剛接受治療的提示，原譯「癒合」易誤解為傷口已自然痊癒。
+ui.not_enough_inventory_space_to_scrap,物品欄空間不足，無法分解此物品,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
+ui.gamepad_disconnected,遊戲手把已中斷連線,disconnected 指手把與裝置失去連線，補出「中斷連線」讓玩家辨認問題。
+ui.not_enough_inventory_space_to_unload,物品欄空間不足，無法卸下此武器彈藥,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
+ui.you_can_only_uninstall_modules_in_the,模組僅能在地堡中解除安裝,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+ui.storage_module_cannot_be_uninstalled,儲藏室模組無法解除安裝,基地模組名稱為「儲藏室」，與可開啟的儲藏箱及地圖上的倉庫分開，方便對照升級項目。
+player.interaction.you_can_only_remove_quests_in_the_bunker,任務僅能在地堡中移除,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+npc.interaction.crimson_corporation_is_a_multinational,緋紅公司是一家專門從事生物醫學研發的跨國企業，也是業界的領導者。經當地政府許可，我們在扎科夫的舊核電廠設立了一間實驗室，在那裡進行輻射實驗與研究。,補回原文提到的研發領域、業界地位、政府許可、實驗室地點與研究內容。
+npc.interaction.i_have_not_heard_good_things_about_the,我聽到的緋紅公司評價都不太好,not heard good things 是委婉表示聽到的評價不佳，改為自然的中文轉述。
+npc.interaction.i_ve_helped_you_dock,之前是我幫你們靠岸的。,dock 在港口對話中指協助對方靠岸，補出先前幫忙的人與對象。
+npc.interaction.nothing_in_particular_some_days_i_need,沒什麼特別的，有些日子我需要新鮮空氣。\n一直待在地堡裡不容易。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+npc.interaction.now_that_you_have_killed_several_green,你已經幹掉了好幾名綠軍士兵，他們現在知道你是來真的了。\n我有個提議：去跟阿爾特莫維奇談談，看能不能讓緋紅公司的商人進駐地堡。\n不管我們兩個派系打得多兇，零希沃特地堡始終是安全區。\n這既不是我們上頭的決定，也不是當地政府說了算。地堡的地位有國際協議保障。\n我們要進去就只能硬闖，可裡面有那麼多平民。要是鬧出人命，政治上可不好交代。\n所以，去跟阿爾特莫維奇談個折衷方案吧。要是能在零希沃特做生意，我們也能多賺一筆。,釐清玩家已表明決心、說服將軍讓商人進駐的先後關係，並使用地堡專名。
+npc.interaction.of_course_it_is_no_mutant_or_bandit,當然安全！沒有變異體或匪徒能走進那扇門。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+npc.interaction.refill_hunger_and_thirst,充飢解渴,服務會消除飢渴，「補充飢餓與口渴」會把效果方向說反。
+npc.interaction.yes_no_mutant_or_bandit_has_ever_made,是的，沒有變異體或匪徒能通過那扇門,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+ui.approx_roubles_made,預估收入（盧布）,Approx 表示估算，收入是統計項目，將盧布標為單位以區別實際餘額。
+ui.killed_by,擊殺者,Killed by 後接擊殺者名稱，以名詞標籤避免「被…於」的殘句。
+tutorial.welcome_to_the_bunker_zero_sievert_one,歡迎來到零希沃特地堡，這裡是扎科夫僅存的幾處安全區之一。,ZERO Sievert 在此為地堡專名，沿用教學開場的「零希沃特地堡」，讓玩家辨識同一處安全區。
+tutorial.in_this_place_you_ll_be_able_to_accept,在這裡你可以接受新任務、與商人交易、管理裝備。\n外出狩獵前，建議先探索地堡,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+tutorial.in_order_to_leave_the_bunker_and_go_on,要離開地堡外出狩獵，得先找列車長談談。\n他就在地堡外的南側。出發前不妨問他幾個問題，他會告訴你如何從地圖撤離。,明確交代出發前要找列車長，以及他在地堡外南側的位置。
 tutorial.there_is_a_room_in_the_bunker_that_you,地堡內酒保左邊有個房間可當基地。\n你可以用工作台製作物品、用箱子儲物，並建造模組。,原譯「工作站」指向與ui.ux_workbench_title相同的基地製作、改裝或維修設施；依使用者指定統一為介面名稱「工作台」，保留原有操作與條件。
-tutorial.press_tab_to_access_your_inventory_and,按 [TAB] 開啟物品欄並裝備背包。\n若需遊戲機制資訊，按 [ESC] 查看教學。\n祝好運，獵人！,
-faction.bandit,匪徒,
-tips.loading.weapons_can_be_modded_only_in_the_bunker,武器改裝僅能在地堡內進行,
-tips.loading.hunger_and_thirst_do_not_decrease_in,地堡內飢餓與口渴不會下降,
-tips.loading.to_increase_the_number_of_stashes_in,想增加地堡裡的儲藏箱數量，得先製作儲藏套件。,
-tips.loading.press_r_to_rotate_an_item_whilst_in,在物品欄畫面按 R 可旋轉物品,
+tutorial.press_tab_to_access_your_inventory_and,按 [TAB] 開啟物品欄並裝備背包。\n若需遊戲機制資訊，按 [ESC] 查看教學。\n祝好運，獵人！,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
+faction.bandit,匪徒,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+tips.loading.weapons_can_be_modded_only_in_the_bunker,武器改裝僅能在地堡內進行,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+tips.loading.hunger_and_thirst_do_not_decrease_in,地堡內飢餓與口渴不會下降,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+tips.loading.to_increase_the_number_of_stashes_in,想增加地堡裡的儲藏箱數量，得先製作儲藏套件。,區分地堡中的儲藏箱和增加容量所需的儲藏套件，交代製作目的。
+tips.loading.press_r_to_rotate_an_item_whilst_in,在物品欄畫面按 R 可旋轉物品,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
 tips.loading.speak_to_the_networker_in_the_bunker,每天去找地堡內的中間人可獲得額外任務與獎勵,依角色自述的人脈、情報與委託媒合職責，將網路人統一改稱中間人；相關提示同步稱呼。
 tips.you_can_repair_weapons_and_armor_by,如果有工作台模組，你可以自己修理武器與護甲,依使用者指定統一基地Workshop相關名稱：原譯「如果有工作坊模組，你可以自己修理武器與護甲」與操作介面的「工作台」不同，改為「如果有工作台模組，你可以自己修理武器與護甲」。建築套件與workshop模組相互對應，不涉及Steam工作坊。
-tips.in_each_map_there_are_hidden_stashes,每張地圖都有隱藏物資點，裡面什麼都可能有。,
-skill.name.friend_or_the_train_conductor,列車長的朋友,
-skill.desc.increase_the_amount_of_secret_stash_on,增加地圖上的隱藏物資點數量,
-skill.value.desc.10_2_stamina_per_level_nfree_run_under,耐力 +10（每級再 +2）\n負重低於 20 公斤（每級增加 2 公斤）時，奔跑不消耗耐力,
-skill.value.desc.5_0_6_max_carry_weight_per_level,最大負重 +5（每級再 +0.6）,
-skill.value.desc.5_1_stamina_per_level_n_5_1_running,耐力 +5（每級再 +1）\n奔跑速度 +5%（每級再 +1%）\n奔跑耐力消耗 -30%（每級再 -2%）,
-skill.value.desc.30_3_looting_speed_per_level_n20_2,搜刮速度 +30%（每級增加 3%）\n箱內物品數量增加 20%（每級再 +2%）,
-skill.value.desc.10_1_enemies_sight_range_per_level,敵人視野範圍 -10%（每級再 -1%）\n敵人發現你所需的時間為 100%（每級再 +5%）\n未被發現時的傷害 +10%（每級再 +2%）,
-skill.desc.slightly_looting_speed_nenemies_are,略微增加搜刮速度。\n敵人可見時間變長。\n地圖上的隱藏物資點增加。,
-skill.value.desc.10_2_looting_speed_per_level_n20_3,搜刮速度提高 10%（每級再 +2%）\n敵人可見時間延長 20%（每級再 +3%）\n隱藏物資點數量 +30%（每級再 +2%）,
-skill.value.desc.15_2_recoil_per_level_n_5_1_reloading,後座力 -15%（每級再 -2%）\n裝填速度 +5%（每級再 +1%）,
-skill.value.desc.5_1_recoil_per_level_n_20_2_reloading,後座力 -5%（每級再 -1%）\n裝填速度 +20%（每級再 +2%）,
+tips.in_each_map_there_are_hidden_stashes,每張地圖都有隱藏物資點，裡面什麼都可能有。,hidden stash 是野外可搜刮的隱藏物資點，與地堡存放物品的儲藏箱用途不同。
+skill.name.friend_or_the_train_conductor,列車長的朋友,Conductor 與 NPC 名稱「列車長」一致，以免技能名稱指向另一角色。
+skill.desc.increase_the_amount_of_secret_stash_on,增加地圖上的隱藏物資點數量,hidden stash 是野外可搜刮的隱藏物資點，與地堡存放物品的儲藏箱用途不同。
+skill.value.desc.10_2_stamina_per_level_nfree_run_under,耐力 +10（每級再 +2）\n負重低於 20 公斤（每級增加 2 公斤）時，奔跑不消耗耐力,原譯把耐力與奔跑免耗的負重門檻的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.5_0_6_max_carry_weight_per_level,最大負重 +5（每級再 +0.6）,原譯把最大負重的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.5_1_stamina_per_level_n_5_1_running,耐力 +5（每級再 +1）\n奔跑速度 +5%（每級再 +1%）\n奔跑耐力消耗 -30%（每級再 -2%）,原譯把耐力、跑速與奔跑消耗的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.30_3_looting_speed_per_level_n20_2,搜刮速度 +30%（每級增加 3%）\n箱內物品數量增加 20%（每級再 +2%）,原譯把搜刮速度與箱內物品數量的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.10_1_enemies_sight_range_per_level,敵人視野範圍 -10%（每級再 -1%）\n敵人發現你所需的時間為 100%（每級再 +5%）\n未被發現時的傷害 +10%（每級再 +2%）,原譯把敵人視野、發現玩家所需時間及隱匿傷害的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.desc.slightly_looting_speed_nenemies_are,略微增加搜刮速度。\n敵人可見時間變長。\n地圖上的隱藏物資點增加。,hidden stash 是野外可搜刮的隱藏物資點，與地堡存放物品的儲藏箱用途不同。
+skill.value.desc.10_2_looting_speed_per_level_n20_3,搜刮速度提高 10%（每級再 +2%）\n敵人可見時間延長 20%（每級再 +3%）\n隱藏物資點數量 +30%（每級再 +2%）,原譯把搜刮速度、敵人可見時間與隱藏物資點數量的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.15_2_recoil_per_level_n_5_1_reloading,後座力 -15%（每級再 -2%）\n裝填速度 +5%（每級再 +1%）,原譯把後座力減幅與裝填速度加成的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.5_1_recoil_per_level_n_20_2_reloading,後座力 -5%（每級再 -1%）\n裝填速度 +20%（每級再 +2%）,原譯把後座力減幅與裝填速度加成的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
 skill.desc.greatly_increase_ergonomic_while,瞄準時大幅提升手感。瞄準時大幅提升傷害,將 Ergonomics 統一譯為二字屬性名「手感」，並保留瞄準時的手感與傷害效果。
 skill.value.desc.100_10_ergonomic_while_aiming_per,瞄準時手感 +100%（每級再 +10%）。瞄準時傷害 +50%（每級再 +8%）。,將 Ergonomics 統一譯為「手感」，並保留原文的每級加成數值。
-skill.value.desc.traders_have_50_6_roubles_per_level,商人資金 +50%（每級增加 6%）,
-skill.value.desc.traders_have_50_5_more_items_per_level,商人販售的物品數量增加 50%（每級增加 5%）,
-skill.value.desc.30_3_per_level_quest_reward,任務獎勵 +30%（每級增加 3%）,
-skill.value.desc.40_6_medication_usage_time_per_level,藥品使用時間 -40%（每級再 -6%）,
-skill.value.desc.30_5_nutrition_from_your_cooked_meals,自製食物的營養價值 +30%（每級再 +5%）,
-skill.desc.when_you_re_not_starving_or_dehydrated,未處於飢餓難耐或脫水狀態時，生命值與耐力提高。,
-skill.value.desc.10_2_hp_per_level_15_2_stamina_per_level,生命值 +10（每級再 +2）。耐力 +15（每級再 +2）。,
+skill.value.desc.traders_have_50_6_roubles_per_level,商人資金 +50%（每級增加 6%）,原譯把商人持有的資金的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.traders_have_50_5_more_items_per_level,商人販售的物品數量增加 50%（每級增加 5%）,原譯把商人販售的物品數量的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.30_3_per_level_quest_reward,任務獎勵 +30%（每級增加 3%）,原譯把任務獎勵的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.40_6_medication_usage_time_per_level,藥品使用時間 -40%（每級再 -6%）,原譯把藥品使用時間的減幅的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.value.desc.30_5_nutrition_from_your_cooked_meals,自製食物的營養價值 +30%（每級再 +5%）,原譯把自製食物營養加成的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+skill.desc.when_you_re_not_starving_or_dehydrated,未處於飢餓難耐或脫水狀態時，生命值與耐力提高。,將 starving 和 dehydrated 明列為狀態條件，說清楚生命值及耐力加成何時生效。
+skill.value.desc.10_2_hp_per_level_15_2_stamina_per_level,生命值 +10（每級再 +2）。耐力 +15（每級再 +2）。,原譯把生命值與耐力的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
 skill.value.desc.15_3_effectivness_of_mounted_mod_per,已安裝的改裝配件效果 +15%（每級增加 3%）,此處為槍械師專精，mounted mod 指裝在武器上的改裝配件。
-skill.value.desc.20_5_weapons_and_armors_durability,武器與護甲耐久度損耗 -20%（每級再 -5%）,
-base.module.desc.good_nutrition_is_essential_nthis,良好營養至關重要。\n此廚房可將食物廢料烹調成更有益的餐點,
-base.module.desc.nothing_is_wasted_gain_more_materials,物盡其用！分解物品時可獲得更多材料。,
-base.module.desc.15_scrapped_items,分解所得材料 +15%,
-base.module.desc.30_scrapped_items,分解所得材料 +30%,
-base.module.desc.show_interesting_points_and_chests_on,在小地圖上顯示重要地點與箱子,
-base.module.desc.provide_scrap_items_every_day,每天提供廢料,
-base.module.desc.provide_some_scrap_items_every_day,每天提供一些廢料,
-base.module.desc.grows_scrap_food_and_scrap_medicine,種植作物，每天可獲得少量食物廢料與藥品廢料。,
-base.module.desc.20_scrap_food_and_10_scrap_medicine,20 份食物廢料與 10 份藥品廢料,
-base.module.desc.40_scrap_food_and_25_scrap_medicine,40 份食物廢料與 25 份藥品廢料,
-base.module.desc.provide_scrap_ammo_every_day_and,每天提供彈藥廢料，並解鎖彈藥製作功能,
-base.module.desc.30_scrap_ammo_every_day_and_allows_you,每天提供 30 份彈藥廢料，並解鎖彈藥製作功能,
-base.module.desc.50_scrap_ammo_every_day_and_get_30,每天提供 50 份彈藥廢料，製作彈藥時產量增加 30%,
+skill.value.desc.20_5_weapons_and_armors_durability,武器與護甲耐久度損耗 -20%（每級再 -5%）,原譯把武器與護甲耐久度損耗的減幅的兩組數字都放在「每級」後，易混淆基礎效果與每級增量。用括號標出升級部分。
+base.module.desc.good_nutrition_is_essential_nthis,良好營養至關重要。\n此廚房可將食物廢料烹調成更有益的餐點,廚房使用的是交易材料「食物廢料」，原譯「廢棄食物」與材料名稱不符。
+base.module.desc.nothing_is_wasted_gain_more_materials,物盡其用！分解物品時可獲得更多材料。,Nothing is wasted 是強調物盡其用的口號，下句指出分解物品可獲得更多材料。
+base.module.desc.15_scrapped_items,分解所得材料 +15%,百分比修飾分解後取得的材料數量，並非增加被分解的物品數量。
+base.module.desc.30_scrapped_items,分解所得材料 +30%,百分比修飾分解後取得的材料數量，並非增加被分解的物品數量。
+base.module.desc.show_interesting_points_and_chests_on,在小地圖上顯示重要地點與箱子,points 指小地圖標出的重要地點，「有趣」不能說明其導航用途。
+base.module.desc.provide_scrap_items_every_day,每天提供廢料,scrap items 在此指模組每天產出的廢料，避免將 scrap 誤讀為丟棄物品的動作。
+base.module.desc.provide_some_scrap_items_every_day,每天提供一些廢料,scrap items 在此指模組每天產出的廢料，避免將 scrap 誤讀為丟棄物品的動作。
+base.module.desc.grows_scrap_food_and_scrap_medicine,種植作物，每天可獲得少量食物廢料與藥品廢料。,產出物對應「食物廢料」與「藥品廢料」，原譯容易讓人以為會得到變質食品或成品藥物。
+base.module.desc.20_scrap_food_and_10_scrap_medicine,20 份食物廢料與 10 份藥品廢料,產出物對應「食物廢料」與「藥品廢料」，原譯容易讓人以為會得到變質食品或成品藥物。
+base.module.desc.40_scrap_food_and_25_scrap_medicine,40 份食物廢料與 25 份藥品廢料,產出物對應「食物廢料」與「藥品廢料」，原譯容易讓人以為會得到變質食品或成品藥物。
+base.module.desc.provide_scrap_ammo_every_day_and,每天提供彈藥廢料，並解鎖彈藥製作功能,scrap ammo 對應交易清單的「彈藥廢料」，與可裝填的成品彈藥區分。
+base.module.desc.30_scrap_ammo_every_day_and_allows_you,每天提供 30 份彈藥廢料，並解鎖彈藥製作功能,scrap ammo 對應交易清單的「彈藥廢料」，與可裝填的成品彈藥區分。
+base.module.desc.50_scrap_ammo_every_day_and_get_30,每天提供 50 份彈藥廢料，製作彈藥時產量增加 30%,scrap ammo 對應交易清單的「彈藥廢料」，與可裝填的成品彈藥區分。
 base.module.name.workshop,工作台,依使用者指定統一基地Workshop相關名稱：原譯「工作坊」與操作介面的「工作台」不同，改為「工作台」。建築套件與workshop模組相互對應，不涉及Steam工作坊。
-npc.text.ahh_i_am_full_hunter,啊，我飽了，獵人……,
-npc.text.don_t_worry_your_secret_is_safe,放心，我會替你保密。,
-npc.text.finally_that_shithole_is_closed,那個鬼地方總算封起來了。,
-npc.text.fuck_is_that_blood_coming_out_of_my_ears,操！我的耳朵在流血嗎？,
-npc.text.good_job_with_the_cctv_camera,監控攝影機的事辦得不錯！,
-npc.text.good_job_with_the_ghoul_s_lair_hunter,獵人，食屍鬼巢穴那件事幹得好！,
-npc.text.good_luck_with_the_ghoul_s_lair_hunter,獵人，祝你在食屍鬼巢穴裡好運！,
-npc.text.he_s_there,他在那裡嗎？,
-npc.text.i_bet_3000_roubles_that_this_one_doesn,我賭 3000 盧布，這傢伙沒辦法活著回來！,
-npc.text.i_m_close_enough_to_place_the_analyzer,距離夠近了，可以放置分析儀了。,
-npc.text.i_ve_got_one_minute_to_get_my_ass_out,我只有一分鐘能逃出這個鬼地方！,
-npc.text.it_seems_that_the_bandits_have_taken,看來匪徒把東西都拿走了…,
-npc.text.our_money_conbined_with_inventory,我們的現金加上物品欄裡的物品，總價值太高了。,
-npc.text.they_shoot_me,他們在朝我開槍！,
-quest.desc.a_lone_raider_needs_a_job_doing,有個獨行俠想找人幫忙。,
-quest.desc.the_crimson_corporation_got_in_touch,緋紅公司傳來了消息。,
-quest.desc.are_you_ready_for_some_real_action_you,你準備好來點真正的行動了嗎？你必須擊殺森林匪徒領袖拉扎爾。\n他在村莊警察局，也許你在狩獵時已經見過他。\n好好準備，他總是被衛兵包圍。\n殺他不容易，但成功後你就能自由進出警察局拿你想要的東西。,
-quest.desc.bunker_intro_first_job,嘿，陌生人！歡迎來到零希沃特地堡。\n我不知道你是怎麼來的，老實說我也不在乎。\n這不是針對你，只是我們這裡新面孔很多，但回來的不多，所以我暫時不會記你的名字。\n先看看你行不行，我給你個簡單任務：去森林生存。\n祝好運！,
-quest.objective.kill_5_bandits_in_the_forest,在森林擊殺 5 名匪徒,
-quest.desc.are_you_still_alive_fantastic_nlooks,你還活著？太棒了！\n看來你有潛力，但還太早下結論，讓我們看看你戰鬥如何。\n如果你活下來，我就通知綠軍有新獵人來了。我會確保你能進入他們的地堡區。,
-quest.desc.very_good_the_green_army_grants_you,很好！綠軍准許你進入他們的地堡區。你該去跟他們談談，他們能賣你新裝備並給你工作。\n好了，回到我們的事！當匪徒佔領森林村莊時，我的一位老友留下了一件如今非常珍貴的物品。\n物品應該在村莊南邊的一個袋子裡，去那裡拿回來。,此處表示允許進入，動詞用「准許」。
-quest.desc.we_lost_contact_with_a_convoy_carrying,一支替地堡運送補給的車隊和我們失去了聯繫。\n通訊中斷時，車隊還在森林裡。去查查出了什麼事。,
-quest.desc.damn_it_was_it_the_bandits_then_i_m,該死！是匪徒嗎？我不意外，他們總是惹麻煩。\n該復仇了，盡量多殺匪徒，獵人。,
-quest.desc.hey_hunter_ni_have_a_very_simple_but,嘿，獵人！\n我有個很簡單但超無聊的工作。\n住在這裡的混蛋每次吃飽就順手摸走我的餐具。我倒想看看，換他們在這裡開酒吧，能不能不發瘋。\n總之，我需要叉子、刀子和湯匙。\n帶給我。,
-quest.desc.we_lost_contact_with_two_hunters_it,我們與兩名獵人失去聯繫。他們似乎在森林被攻擊。\n從最後傳輸看，一個留在森林，另一個逃向臨時營地。\n總之我懷疑他們還活著，在匪徒到之前搜他們屍體，把裝備帶回來給我。,
-quest.desc.we_detected_movement_in_the_makeshift,我們偵測到臨時營地有匪徒活動，去狩獵清除他們。,
-quest.desc.have_you_been_to_the_mall_yet_in_any,你去過商場了嗎？總之，你一定聽過那個在裡頭晃蕩的傢伙吧？他可不好對付。\n他的護甲品質好得驚人。你要是能幹掉他幾次，我就送你一件。,
-quest.desc.hey_the_bartender_told_me_about_you,嘿！酒保跟我說了你的事。聽起來你有潛力。讓我們看看你行不行。\n不久前，匪徒佔領了森林中間的村莊，他們比一般匪徒更有組織、更強，所以你要小心。\n我要你從村莊屍體上取回一些文件，應該在北邊，一棟房子外面。\n我們不知道確切位置，所以無法標在地圖上，你得自己找。\n祝好運！,
-quest.desc.ok_looks_like_the_sawmill_is_currently,好，看來鋸木廠現在被匪徒佔領。我說明你要做什麼。\n裡面有個保險箱，裡面有 USB 隨身碟，應該有對綠軍有價值的資訊，你只要取回來。\n顯然要殺一些匪徒。小心，獵人，可能很多。,
-quest.desc.hey_hunter_we_are_preparing_for_an,嘿，獵人！我們在準備重要任務，需要所有能拿到的裝備。\n我要你帶些彈藥廢料與武器廢料給我，讓我的人準備好。,
-quest.objective.find_250_scrap_ammo,找到 250 份彈藥廢料,
-quest.desc.if_you_liked_the_last_work_you_will,如果你喜歡上次的任務，你也會喜歡這個。\n這個區域總是需要清除威脅。\n這任務可接可不接，但報酬很高。,
-quest.objective.kill_15_bandits_in_the_forest,在森林擊殺 15 名匪徒,
-quest.name.more_bandits,更多匪徒,
-quest.desc.hey_hunter_nwe_have_started_a_cleaning,嘿，獵人！\n我們開始清理行動，試圖消滅區域內的匪徒。\n我想你可能對這種工作感興趣，敢接嗎？,
-quest.objective.kill_15_bandits_in_the_makeshift_camp,在臨時營地擊殺 15 名匪徒,
-quest.objective.motel_infestation,汽車旅館的感染源,
-quest.desc.bunker_bodies_rescue,你一定注意到地堡入口那些屍體，我們還不知道怎麼回事。\n我們的一些直升機墜落在沼澤附近，沒有求救或故障訊號，就這麼莫名其妙墜毀。\n回收第一批屍體時，我們意識到那區域發生了非常奇怪的事。\n你看到屍體狀況了嗎？我的天，我從沒見過這種事。\n最後一架直升機最近墜毀，救援行動危險，因為在沼澤中間，車輛進不去。\n你得去那裡看看能不能取回直升機的黑盒子，對於機組人員，我覺得沒什麼能救了…,
-quest.desc.helicopter_blackbox_infested,從直升機黑盒子我們發現機組人員在沼澤看到奇怪紫色水晶。\n之後不久，似乎有異常輻射爆發。\n水晶似乎在沼澤村莊，這是壞消息，因為那裡滿是食屍鬼，我們之前封鎖了入口。\n我會試著召集一支小隊清剿村裡的食屍鬼，但需要大量資源。\n現在我們在盡量收集資源。\n你也要盡一份力，獵人。\n哦！別忘了伏特加！,
-quest.desc.here_s_the_plan_hunter_nentering_the,這是計畫，獵人。\n村子裡全是食屍鬼，直接闖進去無異於送死。\n村莊只有一個入口，所以我們用超亮燈光引誘牠們出來，要在晚上進行。\n晚上10點到凌晨3點進入沼澤，我的人會等你。\n建議帶自動武器或大彈匣散彈槍，盡量少裝彈。\n最後一點，戰鬥混亂時別射到我的人，懂嗎？,
-quest.desc.i_don_t_know_how_much_you_have,我不知道你探索了多少，但你可能遇到過奇怪水晶，它們出現在異常附近。\n我們還不知道那是什麼，但似乎是核電廠奇怪輻射的結果。\n拿到一些水晶就太好了，我迫不及待想檢查！\n火焰水晶在森林最常見，從那開始帶給我。,
-quest.objective.find_3_fire_crystal,找到 3 顆火焰水晶,
-quest.desc.good_now_you_need_to_fight_a_bit_nif,很好！這次你可得打一場了。\n要是碰見落單的狼轉身逃跑，牠多半是去找附近的狼群，千萬小心。,
-quest.desc.mall_guy_intro,你一定聽過那個在商場裡晃蕩的傢伙吧？他可不好對付。\n他的護甲品質好得驚人。你要是能幹掉他幾次，我就送你一件。,
-quest.desc.bunker_bodies_green_army,你一定注意到地堡入口那些屍體，我們還不知道怎麼回事。\n綠軍的一些直升機墜落在沼澤附近，沒有求救或故障訊號，就這麼莫名其妙墜毀。\n回收第一批屍體時，我們意識到那區域發生了非常奇怪的事。\n你看到屍體狀況了嗎？我的天，我從沒見過這種事。\n最後一架直升機最近墜毀，如果你趕快去，應該能在綠軍之前到達取回飛行記錄器。,
-quest.desc.good_job_hunter_nnow_we_should_be_able,幹得好，獵人！\n現在我們能接收周邊區域的無線電訊號。\n你在臨時營地時可能注意到舊火車站，它在電廠爆炸後疏散時被綠軍用來運補給到營地。不久後因輻射被迫離開。\n現在火車站被匪徒控制，沒什麼可搶的所以不是大問題，但它是通往工業區和其他地圖的唯一路徑。\n要到那裡你得清除車站。不用全殺，只要除掉奧雷爾，他是那區域的領袖。\n之後我相信他們會每次讓我們通過。\n完成這工作後，我確定綠軍會給你任務，所以記得跟阿爾特莫維奇談談。,
-quest.desc.are_you_in_for_a_hunt_for_electrical,你願意去找些電子零件嗎？\n我們打算升級我的電台，需要一些零件。,
-quest.objective.find_15_scrap_med,找到 15 份藥品廢料,
-quest.objective.find_50_scrap_med,找到 50 份藥品廢料,
-quest.desc.so_you_want_to_do_some_missions_for,所以你要為緋紅公司做任務？\n好，從簡單的開始。如你所知，我們跟綠軍關係不好，所以需要知道他們的意圖。\n從我這買監控攝影機，放在零希沃特地堡的綠軍總部。\n放在書架上，應該沒問題。,
-quest.desc.nice_job_with_the_cctv_camera_hunter,獵人，監控攝影機裝得好！多虧你，我們知道他們在扎科夫的動向。\n現在該清理一下呵呵。\n擊殺 15 名綠軍士兵。士兵巡邏森林與臨時營地，人不多，可惜我們不知道確切位置，你得自己找。\n完成這任務，你就不用付費進入。,
-quest.objective.collect_40_scrap_material,收集 40 份一般廢料,
-quest.desc.one_of_our_hunters_and_my_personal,我們有位獵人是我的老朋友，他接了個特殊任務，要查出一批重要文件的下落。\n他進入臨時營地後就失聯了，好在我們還知道他最後出現的位置。\n去臨時營地看看他出了什麼事。\n希望他還活著……,
-quest.desc.so_he_s_dead_may_he_rest_in_peace_nthe,所以他死了…願他安息。\n好消息是他找到了文件位置，從筆記看在森林村莊的警察局。\n壞消息是你得打進去，如你所知那裡駐守更組織化的匪徒。\n文件應該在保險箱裡，進警察局後四處看看。\n祝好運，獵人！,
-quest.desc.bandits_continue_to_assault_the_train,匪徒繼續在森林區域襲擊火車，阻礙我們到達臨時營地。\n你得消滅一些匪徒和特定目標，這樣我確定他們會安靜一陣子。\n\n完成這任務後，我會給你進入綠軍所在地堡區的權限。我不覺得阿爾特莫維奇現在會給你任務，但你一定能跟他們交易。,
-quest.desc.helicopter_blackbox_loot,從直升機黑盒子我們發現機組人員在沼澤看到奇怪紫色水晶。\n之後不久，似乎有異常輻射爆發。\n水晶似乎在沼澤村莊…有好壞消息，獵人…壞消息是沼澤村莊滿是食屍鬼，我覺得你一個人不行。\n好消息是我聯絡綠軍，他們有興趣清理村莊拿到水晶。\n這是計畫，獵人。\n村子裡全是食屍鬼，直接闖進去無異於送死。\n村莊只有一個入口，所以用超亮燈光引誘牠們出來，要在晚上進行。\n晚上10點到凌晨3點進入沼澤，綠軍士兵會等你。\n建議帶自動武器或大彈匣散彈槍，盡量少裝彈。祝好運，獵人！,
-quest.desc.bunker_intro_alt,嘿，陌生人！歡迎來到零希沃特地堡。\n我不知道你是怎麼來的，老實說我也不在乎。\n這不是針對你，只是我們這裡新面孔很多，但回來的不多，所以我暫時不會記你的名字。\n先看看你行不行…,
-quest.desc.very_good_hunter_i_didn_t_expect_you,太好了，獵人！我沒想到你能活著回來！\n我還有任務給你。當匪徒佔領森林村莊時，我的一位老友留下了一件如今非常珍貴的物品。\n物品應該在村莊南邊的一個袋子裡，去那裡取回來。,
-quest.desc.thanks_to_the_radio_tower_we,多虧電台塔，我們截獲緋紅公司的對話。\n看來他們與當地政府的新協議允許他們進入地堡…\n哈！難以置信！\n我真好奇阿爾特莫維奇聽到這消息時的表情，他盡全力把他們趕走，現在卻得讓他們進來。\n看來緋紅公司要帶船來，想在工業區港口停靠。\n阿爾特莫維奇唯一的希望是他們失敗，我覺得會這樣，因為首批獵人報告那區域有大量食屍鬼。\n現在看你了，獵人，如果你願意可以處理食屍鬼，讓緋紅公司登陸進入地堡。\n你還得在主碼頭放置 GPS 訊號，就是兩艘廢棄船之間的那個。,
-quest.desc.ok_hunter_first_job_for_you_nthe_green,好，獵人！你的第一份工作。\n綠軍還不知道你現在是緋紅公司的一員，我們得利用這機會。\n去他們的地堡區，阿爾特莫維奇在那裡，放置監控攝影機。\n試著藏在書架間。,
-quest.desc.hey_hunter_nlisten_i_have_a_big_favor,嘿，獵人！\n聽著…我有個大忙要請你…\n射我腿的那個綠軍士兵叫博格丹諾夫，那該死的混蛋得付出代價…\n現在我想他在臨時營地，你知道該怎麼做…\n謝謝你，獵人,
-controls.menu.open_close_inventory,開啟/關閉物品欄,
-controls.menu.close_up_of_the_weapon,檢視武器,
-settings.video.black_flashbang,閃光彈黑屏效果,
-settings.gameplay.item_overlay_timer,物品資訊顯示延遲,
-controls.menu.close_up_of_weapon,檢視武器,
-item.name.immediate_use_of_food_and_drink_in_the,在地堡內立即使用食物與飲料（無動畫）,
+npc.text.ahh_i_am_full_hunter,啊，我飽了，獵人……,full 在用餐後表示吃飽，保留獵人稱呼和原句停頓，改成口語回應。
+npc.text.don_t_worry_your_secret_is_safe,放心，我會替你保密。,your secret is safe 是承諾替對方保密，直譯成秘密很安全不自然。
+npc.text.finally_that_shithole_is_closed,那個鬼地方總算封起來了。,closed 指危險地點終於被封起來，保留說話者的嫌惡與鬆一口氣的語氣。
+npc.text.fuck_is_that_blood_coming_out_of_my_ears,操！我的耳朵在流血嗎？,以「耳朵在流血」表達出血部位，保留原句的驚慌疑問。
+npc.text.good_job_with_the_cctv_camera,監控攝影機的事辦得不錯！,這句是在稱讚玩家辦妥監控攝影機的事，明確交代稱讚對象。
+npc.text.good_job_with_the_ghoul_s_lair_hunter,獵人，食屍鬼巢穴那件事幹得好！,Hunter 是對玩家的稱呼，與食屍鬼巢穴任務分開，避免誤讀為巢穴獵人。
+npc.text.good_luck_with_the_ghoul_s_lair_hunter,獵人，祝你在食屍鬼巢穴裡好運！,將祝福對象放在句首，指出是在食屍鬼巢穴執行任務時祝他好運。
+npc.text.he_s_there,他在那裡嗎？,原文是確認某人的位置，補足「那裡」與問句語氣。
+npc.text.i_bet_3000_roubles_that_this_one_doesn,我賭 3000 盧布，這傢伙沒辦法活著回來！,賭的是對方能否活著回來，明確保留否定語意和 3000 盧布的賭注。
+npc.text.i_m_close_enough_to_place_the_analyzer,距離夠近了，可以放置分析儀了。,close enough 指距離已符合放置分析儀的條件，改成玩家當下可採取行動的提示。
+npc.text.i_ve_got_one_minute_to_get_my_ass_out,我只有一分鐘能逃出這個鬼地方！,保留一分鐘的逃離時限，用「鬼地方」傳達粗口語氣，避免逐字翻譯 get my ass out。
+npc.text.it_seems_that_the_bandits_have_taken,看來匪徒把東西都拿走了…,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+npc.text.our_money_conbined_with_inventory,我們的現金加上物品欄裡的物品，總價值太高了。,限制計算的是現金和物品欄內物品的合計價值，並非背包本身的價格。
+npc.text.they_shoot_me,他們在朝我開槍！,shoot me 在交火時表示敵人正在朝我開槍，並未斷言已經中彈。
+quest.desc.a_lone_raider_needs_a_job_doing,有個獨行俠想找人幫忙。,needs a job doing 是委託別人辦事，原譯容易讀成劫匪本人在求職。
+quest.desc.the_crimson_corporation_got_in_touch,緋紅公司傳來了消息。,got in touch 是公司主動傳來消息，讓任務開場交代消息來源。
+quest.desc.are_you_ready_for_some_real_action_you,你準備好來點真正的行動了嗎？你必須擊殺森林匪徒領袖拉扎爾。\n他在村莊警察局，也許你在狩獵時已經見過他。\n好好準備，他總是被衛兵包圍。\n殺他不容易，但成功後你就能自由進出警察局拿你想要的東西。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.bunker_intro_first_job,嘿，陌生人！歡迎來到零希沃特地堡。\n我不知道你是怎麼來的，老實說我也不在乎。\n這不是針對你，只是我們這裡新面孔很多，但回來的不多，所以我暫時不會記你的名字。\n先看看你行不行，我給你個簡單任務：去森林生存。\n祝好運！,ZERO Sievert 在此為地堡專名，沿用教學開場的「零希沃特地堡」，讓玩家辨識同一處安全區。
+quest.objective.kill_5_bandits_in_the_forest,在森林擊殺 5 名匪徒,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.are_you_still_alive_fantastic_nlooks,你還活著？太棒了！\n看來你有潛力，但還太早下結論，讓我們看看你戰鬥如何。\n如果你活下來，我就通知綠軍有新獵人來了。我會確保你能進入他們的地堡區。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.desc.very_good_the_green_army_grants_you,很好！綠軍准許你進入他們的地堡區。你該去跟他們談談，他們能賣你新裝備並給你工作。\n好了，回到我們的事！當匪徒佔領森林村莊時，我的一位老友留下了一件如今非常珍貴的物品。\n物品應該在村莊南邊的一個袋子裡，去那裡拿回來。,此處表示允許進入，動詞用「准許」。 Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.we_lost_contact_with_a_convoy_carrying,一支替地堡運送補給的車隊和我們失去了聯繫。\n通訊中斷時，車隊還在森林裡。去查查出了什麼事。,補清運補車隊、地堡和失聯地點的關係，避免把最後通訊當成目的地。
+quest.desc.damn_it_was_it_the_bandits_then_i_m,該死！是匪徒嗎？我不意外，他們總是惹麻煩。\n該復仇了，盡量多殺匪徒，獵人。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.hey_hunter_ni_have_a_very_simple_but,嘿，獵人！\n我有個很簡單但超無聊的工作。\n住在這裡的混蛋每次吃飽就順手摸走我的餐具。我倒想看看，換他們在這裡開酒吧，能不能不發瘋。\n總之，我需要叉子、刀子和湯匙。\n帶給我。,偷餐具的是在此用餐的人，修正動物代詞並保留委託人抱怨的語氣。
+quest.desc.we_lost_contact_with_two_hunters_it,我們與兩名獵人失去聯繫。他們似乎在森林被攻擊。\n從最後傳輸看，一個留在森林，另一個逃向臨時營地。\n總之我懷疑他們還活著，在匪徒到之前搜他們屍體，把裝備帶回來給我。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.we_detected_movement_in_the_makeshift,我們偵測到臨時營地有匪徒活動，去狩獵清除他們。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.have_you_been_to_the_mall_yet_in_any,你去過商場了嗎？總之，你一定聽過那個在裡頭晃蕩的傢伙吧？他可不好對付。\n他的護甲品質好得驚人。你要是能幹掉他幾次，我就送你一件。,tough 在此指商場裡的敵人難以對付；分開交代敵人的威脅與護甲品質，避免把兩者都說成很硬。
+quest.desc.hey_the_bartender_told_me_about_you,嘿！酒保跟我說了你的事。聽起來你有潛力。讓我們看看你行不行。\n不久前，匪徒佔領了森林中間的村莊，他們比一般匪徒更有組織、更強，所以你要小心。\n我要你從村莊屍體上取回一些文件，應該在北邊，一棟房子外面。\n我們不知道確切位置，所以無法標在地圖上，你得自己找。\n祝好運！,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.ok_looks_like_the_sawmill_is_currently,好，看來鋸木廠現在被匪徒佔領。我說明你要做什麼。\n裡面有個保險箱，裡面有 USB 隨身碟，應該有對綠軍有價值的資訊，你只要取回來。\n顯然要殺一些匪徒。小心，獵人，可能很多。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.hey_hunter_we_are_preparing_for_an,嘿，獵人！我們在準備重要任務，需要所有能拿到的裝備。\n我要你帶些彈藥廢料與武器廢料給我，讓我的人準備好。,委託人要的是彈藥廢料與武器廢料，對齊交易清單以免玩家帶來成品。
+quest.objective.find_250_scrap_ammo,找到 250 份彈藥廢料,scrap ammo 對應交易清單的「彈藥廢料」，與可裝填的成品彈藥區分。
+quest.desc.if_you_liked_the_last_work_you_will,如果你喜歡上次的任務，你也會喜歡這個。\n這個區域總是需要清除威脅。\n這任務可接可不接，但報酬很高。,optional 表示任務可自由決定是否接取，「選修」是課程用語。
+quest.objective.kill_15_bandits_in_the_forest,在森林擊殺 15 名匪徒,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.name.more_bandits,更多匪徒,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.hey_hunter_nwe_have_started_a_cleaning,嘿，獵人！\n我們開始清理行動，試圖消滅區域內的匪徒。\n我想你可能對這種工作感興趣，敢接嗎？,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.objective.kill_15_bandits_in_the_makeshift_camp,在臨時營地擊殺 15 名匪徒,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.objective.motel_infestation,汽車旅館的感染源,infestation 是會生成食屍鬼、可被摧毀的感染源。「蟲害」容易誤導玩家去找昆蟲。
+quest.desc.bunker_bodies_rescue,你一定注意到地堡入口那些屍體，我們還不知道怎麼回事。\n我們的一些直升機墜落在沼澤附近，沒有求救或故障訊號，就這麼莫名其妙墜毀。\n回收第一批屍體時，我們意識到那區域發生了非常奇怪的事。\n你看到屍體狀況了嗎？我的天，我從沒見過這種事。\n最後一架直升機最近墜毀，救援行動危險，因為在沼澤中間，車輛進不去。\n你得去那裡看看能不能取回直升機的黑盒子，對於機組人員，我覺得沒什麼能救了…,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.desc.helicopter_blackbox_infested,從直升機黑盒子我們發現機組人員在沼澤看到奇怪紫色水晶。\n之後不久，似乎有異常輻射爆發。\n水晶似乎在沼澤村莊，這是壞消息，因為那裡滿是食屍鬼，我們之前封鎖了入口。\n我會試著召集一支小隊清剿村裡的食屍鬼，但需要大量資源。\n現在我們在盡量收集資源。\n你也要盡一份力，獵人。\n哦！別忘了伏特加！,交代召集小隊的目的是清剿村內食屍鬼，避免把村莊本身當成消滅目標。
+quest.desc.here_s_the_plan_hunter_nentering_the,這是計畫，獵人。\n村子裡全是食屍鬼，直接闖進去無異於送死。\n村莊只有一個入口，所以我們用超亮燈光引誘牠們出來，要在晚上進行。\n晚上10點到凌晨3點進入沼澤，我的人會等你。\n建議帶自動武器或大彈匣散彈槍，盡量少裝彈。\n最後一點，戰鬥混亂時別射到我的人，懂嗎？,原文指食屍鬼遍布村內，闖進去等於送死。原譯「帶著」容易誤讀為玩家帶牠們進村。
+quest.desc.i_don_t_know_how_much_you_have,我不知道你探索了多少，但你可能遇到過奇怪水晶，它們出現在異常附近。\n我們還不知道那是什麼，但似乎是核電廠奇怪輻射的結果。\n拿到一些水晶就太好了，我迫不及待想檢查！\n火焰水晶在森林最常見，從那開始帶給我。,fire crystal 指火焰水晶，需同時標出屬性與物品種類，讓任務說明和收集目標相符。
+quest.objective.find_3_fire_crystal,找到 3 顆火焰水晶,fire crystal 指火焰水晶，需同時標出屬性與物品種類，讓任務說明和收集目標相符。
+quest.desc.good_now_you_need_to_fight_a_bit_nif,很好！這次你可得打一場了。\n要是碰見落單的狼轉身逃跑，牠多半是去找附近的狼群，千萬小心。,釐清落單的狼逃向狼群的因果關係，保留追擊可能遇到整群狼的警告。
+quest.desc.mall_guy_intro,你一定聽過那個在商場裡晃蕩的傢伙吧？他可不好對付。\n他的護甲品質好得驚人。你要是能幹掉他幾次，我就送你一件。,tough 在此指商場裡的敵人難以對付；分開交代敵人的威脅與護甲品質，避免把兩者都說成很硬。
+quest.desc.bunker_bodies_green_army,你一定注意到地堡入口那些屍體，我們還不知道怎麼回事。\n綠軍的一些直升機墜落在沼澤附近，沒有求救或故障訊號，就這麼莫名其妙墜毀。\n回收第一批屍體時，我們意識到那區域發生了非常奇怪的事。\n你看到屍體狀況了嗎？我的天，我從沒見過這種事。\n最後一架直升機最近墜毀，如果你趕快去，應該能在綠軍之前到達取回飛行記錄器。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.desc.good_job_hunter_nnow_we_should_be_able,幹得好，獵人！\n現在我們能接收周邊區域的無線電訊號。\n你在臨時營地時可能注意到舊火車站，它在核電廠爆炸後疏散時被綠軍用來運補給到營地。不久後因輻射被迫離開。\n現在火車站被匪徒控制，沒什麼可搶的所以不是大問題，但它是通往工業區和其他地圖的唯一路徑。\n要到那裡你得清除車站。不用全殺，只要除掉奧雷爾，他是那區域的領袖。\n之後我相信他們會每次讓我們通過。\n完成這工作後，我確定綠軍會給你任務，所以記得跟阿爾特莫維奇談談。,此處指扎科夫的核電廠，沿用地圖選單的「核電廠」，讓任務地點可直接對照。 Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.hmm_the_key_is_ruined_but_i_think_it,嗯…鑰匙壞了但我想還能用。\n為了安全我會多做幾份備份，如果你弄丟可以向我買回來。好吧，獵人！我覺得你知道該做什麼，我不知道實驗室裡有什麼或你要找什麼，但目標是找到能為我們開啟核電廠道路的資訊。\n目前通往商場的鐵路被淹沒，但以前不是這樣。\n我想是緋紅公司在爆炸後幾天故意淹沒的，顯然他們不想讓更多人到達核電廠周邊，爭取時間組織。\n如我所說，臨時營地的實驗室曾被緋紅公司控制，所以應該有對我們重要的資訊。\n祝好運！,此處指扎科夫的核電廠，沿用地圖選單的「核電廠」，讓任務地點可直接對照。
+quest.desc.radio_station_noticed,你去廣播站時一定注意到那棟建築，也許你還試著進去。\n街頭傳聞那是緋紅公司的舊實驗室。\n入口鎖著，需要鑰匙卡進去，可惜我們這裡沒人有一張。\n所以我派我的手下馬拉特·洛吉諾夫去找鑰匙。他似乎找到損壞的一張，但我們也許能修或複製。\n他現在在工業區行動，在西北邊廢棄車廂間有個小基地。我好幾天沒他的消息，但這不奇怪。\n去工業區找他，把鑰匙帶回來給我。,臨時營地的 radio station 是可進入的「廣播站」，與基地的「電台」模組及站外的電台塔分開。
+quest.desc.it_is_time_to_repair_the_radio_tower,現在該修臨時營地的電台塔了。\n首先，請你檢查廣播站。你可能已經注意到區域內那些奇怪電擊異常。\n好消息是牠們顯然能殺，但現在不關你的事。\n你要做的是找到廣播站的位置，地圖上應該容易發現，是鋪裝區域，並檢查入口。\n看看那些奇怪異常還在不在。,臨時營地的 radio station 是可進入的「廣播站」，與基地的「電台」模組及站外的電台塔分開。
+quest.desc.are_you_in_for_a_hunt_for_electrical,你願意去找些電子零件嗎？\n我們打算升級我的電台，需要一些零件。,hunt for components 是尋找電子零件，與獵殺目標無關。保留升級電台的用途。
+quest.desc.looks_like_those_anomalies_are_still,看來那些異常還在廣播站裡。\n嗯，獵人，你得打進去。\n你要修外面的電台塔，紅白橫條的那個。\n別忘了從我這買修理套件！,臨時營地的 radio station 是可進入的「廣播站」，與基地的「電台」模組及站外的電台塔分開。
+quest.objective.find_15_scrap_med,找到 15 份藥品廢料,scrap med 是製作材料「藥品廢料」，原譯「廢棄醫療箱」會讓玩家收集錯誤物品。
+quest.objective.find_50_scrap_med,找到 50 份藥品廢料,scrap med 是製作材料「藥品廢料」，原譯「廢棄醫療箱」會讓玩家收集錯誤物品。
+quest.desc.so_you_want_to_do_some_missions_for,所以你要為緋紅公司做任務？\n好，從簡單的開始。如你所知，我們跟綠軍關係不好，所以需要知道他們的意圖。\n從我這買監控攝影機，放在零希沃特地堡的綠軍總部。\n放在書架上，應該沒問題。,ZERO Sievert 在此為地堡專名，沿用教學開場的「零希沃特地堡」，讓玩家辨識同一處安全區。
+quest.desc.nice_job_with_the_cctv_camera_hunter,獵人，監控攝影機裝得好！多虧你，我們知道他們在扎科夫的動向。\n現在該清理一下呵呵。\n擊殺 15 名綠軍士兵。士兵巡邏森林與臨時營地，人不多，可惜我們不知道確切位置，你得自己找。\n完成這任務，你就不用付費進入。,此處稱讚玩家安裝監控攝影機，補出安裝動作和取得情報的結果。
+quest.objective.collect_40_scrap_material,收集 40 份一般廢料,任務需求對應「一般廢料」物品，使用材料量詞「份」。
+quest.desc.one_of_our_hunters_and_my_personal,我們有位獵人是我的老朋友，他接了個特殊任務，要查出一批重要文件的下落。\n他進入臨時營地後就失聯了，好在我們還知道他最後出現的位置。\n去臨時營地看看他出了什麼事。\n希望他還活著……,釐清執行任務的獵人也是委託人的朋友，任務目標是追查文件下落。
+quest.desc.so_he_s_dead_may_he_rest_in_peace_nthe,所以他死了…願他安息。\n好消息是他找到了文件位置，從筆記看在森林村莊的警察局。\n壞消息是你得打進去，如你所知那裡駐守更組織化的匪徒。\n文件應該在保險箱裡，進警察局後四處看看。\n祝好運，獵人！,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。 前文已指明是警察局，station 在此指警局而非車站。
+quest.desc.bandits_continue_to_assault_the_train,匪徒繼續在森林區域襲擊火車，阻礙我們到達臨時營地。\n你得消滅一些匪徒和特定目標，這樣我確定他們會安靜一陣子。\n\n完成這任務後，我會給你進入綠軍所在地堡區的權限。我不覺得阿爾特莫維奇現在會給你任務，但你一定能跟他們交易。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。 綠軍所在區域是地堡的一部分，與作戰掩體區分。
+quest.desc.well_done_hunter_nnow_that_we_have,幹得好，獵人！\n現在我們能進入臨時營地，終於能看看舊廣播站是否還在運作。\n我們不知道座標，但在地圖上應該容易找到，是鋪裝區域。\n我只要你去那裡看看情況並回報，如果遇到奇怪異常或變異體，不用交戰。,臨時營地的 radio station 是可進入的「廣播站」，與基地的「電台」模組及站外的電台塔分開。
+quest.desc.helicopter_blackbox_loot,從直升機黑盒子我們發現機組人員在沼澤看到奇怪紫色水晶。\n之後不久，似乎有異常輻射爆發。\n水晶似乎在沼澤村莊…有好壞消息，獵人…壞消息是沼澤村莊滿是食屍鬼，我覺得你一個人不行。\n好消息是我聯絡綠軍，他們有興趣清理村莊拿到水晶。\n這是計畫，獵人。\n村子裡全是食屍鬼，直接闖進去無異於送死。\n村莊只有一個入口，所以用超亮燈光引誘牠們出來，要在晚上進行。\n晚上10點到凌晨3點進入沼澤，綠軍士兵會等你。\n建議帶自動武器或大彈匣散彈槍，盡量少裝彈。祝好運，獵人！,原文指食屍鬼遍布村內，闖進去等於送死。原譯「帶著」容易誤讀為玩家帶牠們進村。
+quest.desc.bunker_intro_alt,嘿，陌生人！歡迎來到零希沃特地堡。\n我不知道你是怎麼來的，老實說我也不在乎。\n這不是針對你，只是我們這裡新面孔很多，但回來的不多，所以我暫時不會記你的名字。\n先看看你行不行…,ZERO Sievert 在此為地堡專名，沿用教學開場的「零希沃特地堡」，讓玩家辨識同一處安全區。
+quest.desc.very_good_hunter_i_didn_t_expect_you,太好了，獵人！我沒想到你能活著回來！\n我還有任務給你。當匪徒佔領森林村莊時，我的一位老友留下了一件如今非常珍貴的物品。\n物品應該在村莊南邊的一個袋子裡，去那裡取回來。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.desc.thanks_to_the_radio_tower_we,多虧電台塔，我們截獲緋紅公司的對話。\n看來他們與當地政府的新協議允許他們進入地堡…\n哈！難以置信！\n我真好奇阿爾特莫維奇聽到這消息時的表情，他盡全力把他們趕走，現在卻得讓他們進來。\n看來緋紅公司要帶船來，想在工業區港口停靠。\n阿爾特莫維奇唯一的希望是他們失敗，我覺得會這樣，因為首批獵人報告那區域有大量食屍鬼。\n現在看你了，獵人，如果你願意可以處理食屍鬼，讓緋紅公司登陸進入地堡。\n你還得在主碼頭放置 GPS 訊號，就是兩艘廢棄船之間的那個。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.desc.ok_hunter_first_job_for_you_nthe_green,好，獵人！你的第一份工作。\n綠軍還不知道你現在是緋紅公司的一員，我們得利用這機會。\n去他們的地堡區，阿爾特莫維奇在那裡，放置監控攝影機。\n試著藏在書架間。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.desc.hey_hunter_nlisten_i_have_a_big_favor,嘿，獵人！\n聽著…我有個大忙要請你…\n射我腿的那個綠軍士兵叫博格丹諾夫，那該死的混蛋得付出代價…\n現在我想他在臨時營地，你知道該怎麼做…\n謝謝你，獵人,任務指名的 Bogdanov 與士兵名牌「格德昂·博格丹諾夫」是同一人，對齊姓氏譯音。
+controls.menu.open_close_inventory,開啟/關閉物品欄,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
+controls.menu.close_up_of_the_weapon,檢視武器,這是操作指令，寫成「檢視武器」直接說明按鍵用途。「武器特寫」像畫面名稱。
+settings.video.black_flashbang,閃光彈黑屏效果,Black Flashbang 調整被閃光彈影響時的畫面效果，並非另一種黑色手榴彈。
+settings.gameplay.item_overlay_timer,物品資訊顯示延遲,計時的是游標移到物品後，詳細資訊出現前的等候時間。原譯「覆蓋計時器」未交代觸發條件。
+controls.menu.close_up_of_weapon,檢視武器,這是操作指令，寫成「檢視武器」直接說明按鍵用途。「武器特寫」像畫面名稱。
+item.name.lost_document_found_in_the_makeshift,在臨時營地找到的遺失文件,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+item.name.immediate_use_of_food_and_drink_in_the,在地堡內立即使用食物與飲料（無動畫）,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+item.name.lost_backpack_found_in_the_makeshift,在臨時營地找到的遺失背包,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
+item.name.lost_document_found_in_the_industrial,在工業區找到的遺失文件,found in 指找到物品的地點，未說明在哪裡遺失；統一交易清單與物品名稱，保留地點和物品種類。
 item.name.take_the_potion_pr,Take The Potion PR,Take The Potion PR 按專名保留原文，與簡中相同。
-item.name.time_required_for_the_overlay_showing,游標移到物品上後，顯示物品詳細資訊前的等候時間。,
-item.name.bottle_of_rotten_water,變質的瓶裝水,
-difficulty.menu.tooltip.npc_service_price_factor,地堡內 NPC 提供每項服務價格的倍率,
-difficulty.menu.tooltip.multiplier_whereby_all_items_sold_by,商人販售的物品數量倍率,
-difficulty.menu.tooltip.upon_death_you_lose_all_the_ammunition,死亡時，你會失去物品欄內所有彈藥。,
-difficulty.menu.tooltip.upon_death_you_lose_all_the_consumable,死亡時，你會失去物品欄內所有消耗品。,
-difficulty.menu.tooltip.upon_death_you_lose_all_the_keys_in,死亡時，你會失去物品欄內所有鑰匙。,
-difficulty.menu.tooltip.upon_death_you_lose_all_the_medication,死亡時，你會失去物品欄內所有藥品。,
+item.name.time_required_for_the_overlay_showing,游標移到物品上後，顯示物品詳細資訊前的等候時間。,計時的是游標移到物品後，詳細資訊出現前的等候時間。原譯「覆蓋計時器」未交代觸發條件。
+item.name.bottle_of_rotten_water,變質的瓶裝水,rotten 修飾的是瓶中水的狀態，「變質的瓶裝水」比「腐水」自然，並統一物品名稱和說明。
+difficulty.menu.tooltip.npc_service_price_factor,地堡內 NPC 提供每項服務價格的倍率,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+difficulty.menu.tooltip.multiplier_whereby_all_items_sold_by,商人販售的物品數量倍率,這個倍率影響商人販售的物品數量，補上數量避免與售價倍率混淆。
+difficulty.menu.tooltip.upon_death_you_lose_all_the_ammunition,死亡時，你會失去物品欄內所有彈藥。,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
+difficulty.menu.tooltip.upon_death_you_lose_all_the_consumable,死亡時，你會失去物品欄內所有消耗品。,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
+difficulty.menu.tooltip.upon_death_you_lose_all_the_keys_in,死亡時，你會失去物品欄內所有鑰匙。,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
+difficulty.menu.tooltip.upon_death_you_lose_all_the_medication,死亡時，你會失去物品欄內所有藥品。,inventory 指角色的物品欄，背包是裝備。原譯會讓人誤以為只涉及背包內的物品。
 inventory.info.accuracy,精度,依簡體中文的二字屬性設計，將「準確度」簡化為「精度」。
-inventory.info.dur_burn,耐久損耗,
+inventory.info.dur_burn,耐久損耗,Dur. Burn 是耐久度損耗，原譯「燃燒」易誤認為火焰傷害。
 inventory.info.recoil,後座,依簡體中文的二字屬性設計，將「後座力」簡化為「後座」。
 inventory.info.ergonomics,手感,將 Ergonomics 統一譯為二字屬性名「手感」，避免使用生硬的「人體工學」。
-credits.production_babies,遊戲開發期間誕生的寶寶,
-credits.pr_influencer_manager,公關與網紅合作經理,
-credits.key_art_by,主視覺設計,
-settings.data.hey_hunter_we_d_like_to_track_your,嘿，獵人，我們希望追蹤你在拾荒與探索殘存世界的進度。我們使用遊戲內分析技術收集裝置與遊戲玩法資料，幫助我們了解你的生存與進展方式，並改善你和其他獵人的體驗。\n\nGameAnalytics 也希望追蹤你並收集資料來改善他們的技術。\n\n如果你同意，請選擇接受並遊玩。如果你不同意，我們不會追蹤任何資料。你可隨時在資料選單更改設定。\n\n地堡見！,
-quest.ok_soldier_some_of_my_trusted_men_were,好，士兵！我的幾名可信手下是運送裝備車隊的一部分。\n他們在沼澤被伏擊，從最後無線電聯繫看似乎是緋紅公司，這很奇怪，因為幾乎沒人知道這車隊…\n希望只是匪徒，否則我得考慮我們隊伍裡有間諜…\n去沼澤，找到車隊查明發生什麼。,
-quest.good_job_hunter_now_my_men_will_take,幹得好，獵人！現在我的人會清理現場並把它變成我們的前哨。\n同時你去處理另一件事。看來綠軍發現了你放在他們地堡區的監控攝影機。\n他們開始搜查士兵，我覺得他們發現了我們潛伏在他們隊伍裡的一名間諜。\n最後已知位置在沼澤，去那裡看看能不能在綠軍之前找到他。,
-quest.good_job_on_that_spy_soldier_nnow_we,間諜處理得很好，士兵！\n現在繼續下一步，去商場內偵察，找個相對空曠的地方就地設立前哨。\n從商場地圖看，超市裝卸區南邊區域是空的。\n去那裡看看是否還是一樣。,
-quest.the_crimson_corporation_attacked_the,緋紅公司攻擊了我們正在建造的前哨，現在我確定有間諜，幸好我派了比他們預期更多的兵力，他們才擊退攻擊。\n那髒老鼠肯定在地堡內放了監控攝影機，去找找看。,
-quest.hey_hunter_nthanks_again_for_clearing,嘿，獵人！\n再次感謝你清掃港口！\n如果你想接任務，我有一個給你，一支運送補給的車隊遲遲沒到。\n最後已知位置在森林，去那裡查明怎麼回事。,
-quest.damn_it_was_it_the_bandits_then_ni_m,該死！是匪徒嗎？\n我不意外，他們給我們的補給造成不少麻煩。\n幫我們解決，獵人，清除匪徒。,
-quest.were_they_all_torn_apart_then_nmost,他們全都被撕碎了嗎？\n很可能是一隻大塊頭，另一隊剛在沼澤發現一隻。\n我不想再冒險派人，所以這任務給你，獵人。,
-quest.mmm_okay_it_seems_that_hunter_had,嗯…看來獵人找到文件了，但之後遇到森林村莊的匪徒領袖拉扎爾。\n我確定他還帶著文件，一定藏在警察局某處。\n去那裡找找…\n哦，順便也殺了拉扎爾。這不是他第一次干擾我們的行動,
-quest.na_hunter_was_working_for_us_near_the,\n一名為我們工作的獵人在森林附近，現在超過 24 小時沒消息，我覺得他已經死了。\n他的任務是查明我們運往地堡的文件發生什麼事。\n最後已知位置在森林村莊北邊區域。\n搜他的屍體，把你找到的帶回來，看看他死前有沒有發現什麼。,
-quest.the_barman_told_me_about_you_you_seem,酒保跟我說了你的事，看來你有潛力。\n森林裡的鋸木廠被匪徒佔領，裡面有個保險箱，我們相信裡面有對我們重要的資訊。\n我要你去那裡取回保險箱內容。\n我想你在地圖上容易找到鋸木廠位置，是鋪裝區域。\n你問保險箱裡有什麼資訊？\n不關你的事，獵人，學會堅守立場並服從命令。,
-quest.objective.find_and_remove_the_cctv_number_1,找到並拆除 1 號監控攝影機,
-quest.objective.find_and_remove_the_cctv_number_2,找到並拆除 2 號監控攝影機,
-quest.objective.find_and_remove_the_cctv_number_3,找到並拆除 3 號監控攝影機,
-quest.objective.destroy_the_infestation_1,摧毀 1 號感染源,
-quest.objective.destroy_the_infestation_2,摧毀 2 號感染源,
-quest.objective.destroy_the_infestation_3,摧毀 3 號感染源,
-quest.objective.eliminate_sergeant_desya_popo,消滅德西亞·波波中士,
-quest.objective.eliminate_the_infestation,清除感染源,
-quest.objective.kill_bogdanov,擊殺博格丹諾夫,
-ui.popup.gun_skills_can_only_be_freely_changed,槍械技能僅能在地堡內自由更換。,
-skill.gun.desc.for_2_5_seconds_after_swapping_to_this,切換至此武器後 2.5 秒內，所有射擊傷害增加 15%。,
+credits.production_babies,遊戲開發期間誕生的寶寶,製作名單中的 Production babies 指開發期間出生的孩子，直譯會誤解為製作項目。
+credits.pr_influencer_manager,公關與網紅合作經理,Influencer Manager 在製作名單中是負責網紅合作的人員，避免生硬直譯為影響者。
+credits.key_art_by,主視覺設計,Key Art 是遊戲宣傳主視覺，按製作名單中的設計職責翻譯。
+settings.data.hey_hunter_we_d_like_to_track_your,嘿，獵人，我們希望追蹤你在拾荒與探索殘存世界的進度。我們使用遊戲內分析技術收集裝置與遊戲玩法資料，幫助我們了解你的生存與進展方式，並改善你和其他獵人的體驗。\n\nGameAnalytics 也希望追蹤你並收集資料來改善他們的技術。\n\n如果你同意，請選擇接受並遊玩。如果你不同意，我們不會追蹤任何資料。你可隨時在資料選單更改設定。\n\n地堡見！,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.ok_soldier_some_of_my_trusted_men_were,好，士兵！我的幾名可信手下是運送裝備車隊的一部分。\n他們在沼澤被伏擊，從最後無線電聯繫看似乎是緋紅公司，這很奇怪，因為幾乎沒人知道這車隊…\n希望只是匪徒，否則我得考慮我們隊伍裡有間諜…\n去沼澤，找到車隊查明發生什麼。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.good_job_hunter_now_my_men_will_take,幹得好，獵人！現在我的人會清理現場並把它變成我們的前哨。\n同時你去處理另一件事。看來綠軍發現了你放在他們地堡區的監控攝影機。\n他們開始搜查士兵，我覺得他們發現了我們潛伏在他們隊伍裡的一名間諜。\n最後已知位置在沼澤，去那裡看看能不能在綠軍之前找到他。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.good_job_on_that_spy_soldier_nnow_we,間諜處理得很好，士兵！\n現在繼續下一步，去商場內偵察，找個相對空曠的地方就地設立前哨。\n從商場地圖看，超市裝卸區南邊區域是空的。\n去那裡看看是否還是一樣。,交代在偵察找到的空地就地設立前哨，修正把地點關係譯成時間關係的原句。
+quest.the_crimson_corporation_attacked_the,緋紅公司攻擊了我們正在建造的前哨，現在我確定有間諜，幸好我派了比他們預期更多的兵力，他們才擊退攻擊。\n那髒老鼠肯定在地堡內放了監控攝影機，去找找看。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.hey_hunter_nthanks_again_for_clearing,嘿，獵人！\n再次感謝你清掃港口！\n如果你想接任務，我有一個給你，一支運送補給的車隊遲遲沒到。\n最後已知位置在森林，去那裡查明怎麼回事。,convoy 是整支運補車隊，並且尚未抵達，避免用單輛車的量詞。
+quest.damn_it_was_it_the_bandits_then_ni_m,該死！是匪徒嗎？\n我不意外，他們給我們的補給造成不少麻煩。\n幫我們解決，獵人，清除匪徒。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.were_they_all_torn_apart_then_nmost,他們全都被撕碎了嗎？\n很可能是一隻大塊頭，另一隊剛在沼澤發現一隻。\n我不想再冒險派人，所以這任務給你，獵人。,Big 是怪物名稱，按敵人名牌譯為「大塊頭」，避免用一般稱呼「傢伙」而無法辨認目標。
+quest.mmm_okay_it_seems_that_hunter_had,嗯…看來獵人找到文件了，但之後遇到森林村莊的匪徒領袖拉扎爾。\n我確定他還帶著文件，一定藏在警察局某處。\n去那裡找找…\n哦，順便也殺了拉扎爾。這不是他第一次干擾我們的行動,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+quest.na_hunter_was_working_for_us_near_the,\n一名為我們工作的獵人在森林附近，現在超過 24 小時沒消息，我覺得他已經死了。\n他的任務是查明我們運往地堡的文件發生什麼事。\n最後已知位置在森林村莊北邊區域。\n搜他的屍體，把你找到的帶回來，看看他死前有沒有發現什麼。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+quest.the_barman_told_me_about_you_you_seem,酒保跟我說了你的事，看來你有潛力。\n森林裡的鋸木廠被匪徒佔領，裡面有個保險箱，我們相信裡面有對我們重要的資訊。\n我要你去那裡取回保險箱內容。\n我想你在地圖上容易找到鋸木廠位置，是鋪裝區域。\n你問保險箱裡有什麼資訊？\n不關你的事，獵人，學會堅守立場並服從命令。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+ui.popup.cannot_upgrade_storage_while_stash_is,儲藏箱開啟時無法升級儲藏室！,基地模組名稱為「儲藏室」，與可開啟的儲藏箱及地圖上的倉庫分開，方便對照升級項目。
+quest.objective.find_and_remove_the_cctv_number_1,找到並拆除 1 號監控攝影機,remove 是拆除指定的監控攝影機。將編號放在設備名稱前，讓玩家能對照三個不同目標。
+quest.objective.find_and_remove_the_cctv_number_2,找到並拆除 2 號監控攝影機,remove 是拆除指定的監控攝影機。將編號放在設備名稱前，讓玩家能對照三個不同目標。
+quest.objective.find_and_remove_the_cctv_number_3,找到並拆除 3 號監控攝影機,remove 是拆除指定的監控攝影機。將編號放在設備名稱前，讓玩家能對照三個不同目標。
+quest.objective.destroy_the_infestation_1,摧毀 1 號感染源,infestation 是會生成食屍鬼、可被摧毀的感染源。「蟲害」容易誤導玩家去找昆蟲。
+quest.objective.destroy_the_infestation_2,摧毀 2 號感染源,infestation 是會生成食屍鬼、可被摧毀的感染源。「蟲害」容易誤導玩家去找昆蟲。
+quest.objective.destroy_the_infestation_3,摧毀 3 號感染源,infestation 是會生成食屍鬼、可被摧毀的感染源。「蟲害」容易誤導玩家去找昆蟲。
+quest.objective.eliminate_sergeant_desya_popo,消滅德西亞·波波中士,用 NPC 名牌的「德西亞·波波」及軍階取代未譯的 Desya Popo，方便辨認目標。
+quest.objective.eliminate_the_infestation,清除感染源,infestation 是會生成食屍鬼、可被摧毀的感染源。「蟲害」容易誤導玩家去找昆蟲。
+quest.objective.kill_bogdanov,擊殺博格丹諾夫,任務指名的 Bogdanov 與士兵名牌「格德昂·博格丹諾夫」是同一人，對齊姓氏譯音。
+ui.popup.gun_skills_can_only_be_freely_changed,槍械技能僅能在地堡內自由更換。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+skill.gun.desc.for_2_5_seconds_after_swapping_to_this,切換至此武器後 2.5 秒內，所有射擊傷害增加 15%。,效果在切換武器後的 2.5 秒內生效，補「內」避免誤讀為 2.5 秒後才開始。
 skill.gun.desc.after_hitting_an_enemy_while_scoped,使用瞄準鏡命中敵人後，準星拖動的手感在2秒內加倍。,將 Ergonomics 統一譯為「手感」，並保留開鏡命中後2秒內提高100%的效果。
-tutorial.ftue.i_think_the_bunker_exit_is_to_the_south,我想地堡出口在南邊。,
-achievement.name.gun_for_hire,僱傭槍手,
-achievement.name.last_orders,最後點單,
-achievement.name.milkrun,牛奶大搬運,
-achievement.desc.defeat_a_big_for_the_first_time,首次擊敗大塊頭,
-achievement.desc.loot_from_10_hidden_stashes,搜刮 10 個隱藏物資點,
-achievement.desc.litter_the_ground_with_1000_bullets_in,在一次突襲中打出 1000 發子彈,
-achievement.desc.heal_bleed_heal_hp_at_10hp_or_less,生命值為 10 或更低時[止血]/[恢復生命值],
-skill.hunter.desc.doubles_the_number_of_hidden_item,隱藏物資點的數量加倍。,
-skill.hunter.desc.allows_free_running_if_the_weight_you,負重低於上限的 50% 時，奔跑不消耗耐力。,
-skill.hunter.desc.once_per_raid_when_something_should,受到致命傷害時，以 50 點生命值存活。每次突襲限觸發一次。,
-quest.desc.mall_guy_good_condition,你一定聽過那個在商場裡晃蕩的傢伙吧？他可不好對付。\n他的護甲品質好得驚人。你要是能幹掉他，我就送你一件狀況良好的。,
-quest.desc.bounty_reward_perk,幹得好，你解決他了。\n現在給你個挑戰：擊殺他 15 次，就能獲得一項獨特天賦。,
-quest.desc.hey_hunter_ni_have_a_new_challenge_for,嘿，獵人！\n我有個新挑戰給你，從每張地圖成功撤離。\n放心，你會得到豐厚報酬。,
-quest.name.health_emergency,醫療物資告急,
-quest.desc.you_are_still_alive_this_is_very,你還活著……這可真是……耐人尋味……\n這一定意味著……嗯，我還不確定……\n我想我們可以繼續了。耐心點，獵人，你的問題很快就會有答案。\n核電廠爆炸前一定發生了什麼事，才引發了這一連串事件。\n我在核電廠認識一個人，他直接參與了水晶的研究。他很聰明，常常質疑研究手段是否合乎道德，也很在意可能造成的後果。\n以我對他的了解，他一定在爆炸前就逃了出來，還帶走了一些文件。\n去城市西北方的辦公室找找那些文件吧。\n也搜一下他家，就在隔開市中心和舊共產時期街區的那棟大型公寓樓的二樓。,
-quest.name.machinery,機器,
-quest.objective.turn_off_the_first_machinery,關閉第一臺機器。,
-quest.objective.turn_off_the_second_machinery,關閉第二臺機器。,
-quest.objective.turn_off_the_third_machinery,關閉第三臺機器。,
-quest.objective.turn_off_the_fourth_machinery,關閉第四臺機器。,
-quest.objective.turn_off_the_fifth_machinery,關閉第五臺機器。,
-quest.objective.turn_off_the_sixth_machinery,關閉第六臺機器。,
-quest.desc.so_the_entrance_is_blocked_huh_nyou,入口被堵住了是吧？\n你得想辦法關掉那些奇怪的機器。\n核電廠爆炸後，綠軍在撤離這座城市前，曾在學校設立急救站。\n很多人在那裡死於輻射……現場恐怕慘不忍睹。\n去學校搜搜那些遺體，看能不能找到文件，弄清楚堵住基地入口的機器是怎麼回事。,
-quest.desc.good_job_hunter_nfrom_the_documents_it,幹得好，獵人！\n文件上說，那些機器似乎可以關掉。\n壞消息是，開關都在觀察者基地的地下，從基地裡面過不去。\n去城市公園找找後門。我敢肯定，食屍鬼在那裡挖了隧道，就跟商場電網的電桿附近一樣。\n沿著隧道進入地下區域，關掉那裡的六個開關。\n祝你好運，獵人！,
-modules_description.gain_15_material_when_you_scrap_an_item,分解所得材料 +15%,
-modules_description.gain_40_material_when_you_scrap_an_item,分解所得材料 +40%,
-modules_description.provide_scrap_medication_and_scrap,每天提供藥品廢料與食物廢料,
-modules_description.provide_scrap_ammo_everyday_ncraft,每天提供彈藥廢料\n可製作更多彈藥類型,
+tutorial.ftue.i_think_the_bunker_exit_is_to_the_south,我想地堡出口在南邊。,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+achievement.name.gun_for_hire,僱傭槍手,Gun for Hire 指受僱的槍手，與遊戲採用的「僱傭」用字一致。
+achievement.name.last_orders,最後點單,Last Orders 使用酒吧最後點單的說法，「訂單」容易被理解為採購文件。
+achievement.name.milkrun,牛奶大搬運,對應成就條件「用牛奶裝滿你的背包」，用搬運呼應攜帶大量牛奶的玩法。
+achievement.desc.defeat_a_big_for_the_first_time,首次擊敗大塊頭,Big 是怪物名稱，按敵人名牌譯為「大塊頭」，避免用一般稱呼「傢伙」而無法辨認目標。
+achievement.desc.loot_from_10_hidden_stashes,搜刮 10 個隱藏物資點,hidden stash 是野外可搜刮的隱藏物資點，與地堡存放物品的儲藏箱用途不同。
+achievement.desc.litter_the_ground_with_1000_bullets_in,在一次突襲中打出 1000 發子彈,成就計算一次突襲中打出的子彈，直譯「撒在地上」易誤導玩家丟棄彈藥。
+achievement.desc.heal_bleed_heal_hp_at_10hp_or_less,生命值為 10 或更低時[止血]/[恢復生命值],明確包含恰好 10 HP 的情況，並區分止血與恢復生命值兩個操作。
+skill.hunter.desc.doubles_the_number_of_hidden_item,隱藏物資點的數量加倍。,hidden stash 是野外可搜刮的隱藏物資點，與地堡存放物品的儲藏箱用途不同。
+skill.hunter.desc.allows_free_running_if_the_weight_you,負重低於上限的 50% 時，奔跑不消耗耐力。,free running 表示奔跑不消耗耐力，補出低於負重上限 50% 的條件。
+skill.hunter.desc.grenade_range,手榴彈爆炸範圍增加 30%。,各語言對 range 的解讀不一。依 skills_hunter.json 的 grenadeexpert.damage_radius_multiplier（0.3），採用爆炸範圍。
+skill.hunter.desc.once_per_raid_when_something_should,受到致命傷害時，以 50 點生命值存活。每次突襲限觸發一次。,將每次突襲限觸發一次單獨說明，避免誤讀致命傷害後保留的 50 點生命值。
+quest.desc.mall_guy_good_condition,你一定聽過那個在商場裡晃蕩的傢伙吧？他可不好對付。\n他的護甲品質好得驚人。你要是能幹掉他，我就送你一件狀況良好的。,tough 在此指商場裡的敵人難以對付；分開交代敵人的威脅與護甲品質，避免把兩者都說成很硬。
+quest.desc.bounty_reward_perk,幹得好，你解決他了。\n現在給你個挑戰：擊殺他 15 次，就能獲得一項獨特天賦。,挑戰是擊殺 15 次後獲得獨特天賦，將次數與獎勵的條件關係說清楚。
+quest.desc.hey_hunter_ni_have_a_new_challenge_for,嘿，獵人！\n我有個新挑戰給你，從每張地圖成功撤離。\n放心，你會得到豐厚報酬。,survive 在本遊戲中要求從地圖成功撤離，補出每張地圖都需完成的條件。
+quest.name.health_emergency,醫療物資告急,任務涉及醫療物資需求，標題以物資告急表明委託內容，避免直譯「健康緊急」。
+quest.desc.you_are_still_alive_this_is_very,你還活著……這可真是……耐人尋味……\n這一定意味著……嗯，我還不確定……\n我想我們可以繼續了。耐心點，獵人，你的問題很快就會有答案。\n核電廠爆炸前一定發生了什麼事，才引發了這一連串事件。\n我在核電廠認識一個人，他直接參與了水晶的研究。他很聰明，常常質疑研究手段是否合乎道德，也很在意可能造成的後果。\n以我對他的了解，他一定在爆炸前就逃了出來，還帶走了一些文件。\n去城市西北方的辦公室找找那些文件吧。\n也搜一下他家，就在隔開市中心和舊共產時期街區的那棟大型公寓樓的二樓。,保留說話者遲疑和停頓的語氣，curious 說的是存活一事耐人尋味，並釐清後文回答問題的主語。
+quest.name.machinery,機器,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+quest.objective.turn_off_the_first_machinery,關閉第一臺機器。,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+quest.objective.turn_off_the_second_machinery,關閉第二臺機器。,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+quest.objective.turn_off_the_third_machinery,關閉第三臺機器。,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+quest.objective.turn_off_the_fourth_machinery,關閉第四臺機器。,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+quest.objective.turn_off_the_fifth_machinery,關閉第五臺機器。,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+quest.objective.turn_off_the_sixth_machinery,關閉第六臺機器。,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+quest.desc.so_the_entrance_is_blocked_huh_nyou,入口被堵住了是吧？\n你得想辦法關掉那些奇怪的機器。\n核電廠爆炸後，綠軍在撤離這座城市前，曾在學校設立急救站。\n很多人在那裡死於輻射……現場恐怕慘不忍睹。\n去學校搜搜那些遺體，看能不能找到文件，弄清楚堵住基地入口的機器是怎麼回事。,將阻塞入口與關閉機器的任務目標連起來，釐清爆炸後綠軍撤離的時間順序。
+quest.desc.good_job_hunter_nfrom_the_documents_it,幹得好，獵人！\n文件上說，那些機器似乎可以關掉。\n壞消息是，開關都在觀察者基地的地下，從基地裡面過不去。\n去城市公園找找後門。我敢肯定，食屍鬼在那裡挖了隧道，就跟商場電網的電桿附近一樣。\n沿著隧道進入地下區域，關掉那裡的六個開關。\n祝你好運，獵人！,文件說明機器可以關閉，且開關位於觀察者基地地下。改正「可能能」並釐清入口限制。
+modules_description.gain_15_material_when_you_scrap_an_item,分解所得材料 +15%,百分比修飾分解後取得的材料數量，並非增加被分解的物品數量。
+modules_description.gain_40_material_when_you_scrap_an_item,分解所得材料 +40%,百分比修飾分解後取得的材料數量，並非增加被分解的物品數量。
+modules_description.provide_scrap_medication_and_scrap,每天提供藥品廢料與食物廢料,產出物對應「食物廢料」與「藥品廢料」，原譯容易讓人以為會得到變質食品或成品藥物。
+modules_description.provide_scrap_ammo_everyday_ncraft,每天提供彈藥廢料\n可製作更多彈藥類型,scrap ammo 對應交易清單的「彈藥廢料」，與可裝填的成品彈藥區分。
 modules_description.you_can_repair_weapons_and_armor_in,你可在工作台修理武器與護甲,原譯「製作台」指向與ui.ux_workbench_title相同的基地製作、改裝或維修設施；依使用者指定統一為介面名稱「工作台」，保留原有操作與條件。
-npc.interaction.repair_armour_below_class_4,我只能修理低於 4 階的護甲。,
-modules_description.provide_scrap_material_and_scrap,每天提供一般廢料與武器廢料,
-base.module.desc.provide_scrap_material_every_day,每天提供一般廢料,
-base.module.desc.scrap_daily,每天提供一般廢料、武器廢料與護甲廢料,
-base.module.desc.scrap_daily_plus_items,每天提供一般廢料、武器廢料與護甲廢料\n可在狩獵時分解物品，但所得材料減少 50%,
-npc.title.bandit,匪徒,
-base.module.desc.medication_bleed_15,允許製作更多藥品\n出血機率 -15%\n每分鐘恢復 2 生命值\n每分鐘降低 0.1 點輻射值,
-base.module.desc.medication_bleed_30,允許製作更多藥品\n出血機率 -30%\n每分鐘恢復 5 生命值\n每分鐘降低 0.2 點輻射值,
-tutorial.ftue.i_think_the_bunker_exit_is_in_the_south,我想地堡出口在南邊,
-quest.desc.bounty_reward_armor,幹得好，你解決他了。\n現在給你個挑戰：擊殺他 15 次，就能獲得他那套護甲的特殊款。,
-base.module.desc.comfortable_bed_that_restores_you_faster,舒適的床能讓你更快恢復體力。,
-quest.dialogue.you_are_still_alive_this_is_very,你還活著……這可真是……耐人尋味……\n這一定意味著……嗯，我還不確定……\n我想我們可以繼續了。耐心點，獵人，你的問題很快就會有答案。\n核電廠爆炸前一定發生了什麼事，才引發了這一連串事件。\n我在核電廠認識一個人，他直接參與了水晶的研究。他很聰明，常常質疑研究手段是否合乎道德，也很在意可能造成的後果。\n以我對他的了解，他一定在爆炸前就逃了出來，還帶走了一些文件。\n去城市西北方的辦公室找找那些文件吧。\n也搜一下他家，就在隔開市中心和舊共產時期街區的那棟大型公寓樓的一樓。,
-dialogue.have_you_reached_me,…你才來到了我面前…,
-dialogue.let_thy_true_desire_be_known,…說出你心底真正的願望…,
-npc.interaction.repair_armour_below_class_5,我只能修理低於 5 階的護甲。,
-settings.choose_if_a_popup_is_displayed_that,選擇是否顯示操作提示視窗。,
-workshop.init_script_is_a_mandatory_file,必須有 init.script 檔案,
-workshop.metadata_ini_is_a_mandatory_file,必須有 metadata.ini 檔案,
-workshop.icon_png_is_required_in_mod_folder,模組資料夾內必須有 icon.png,
-quest.desc.most_of_our_forces_are_focusing_on,我們大部分兵力集中在扎科夫，這讓奧雷爾在臨時營地有空間為所欲為。\n我弄到了一把非常特殊的武器，獵人。如果你好好教訓奧雷爾一頓，它就是你的。\n提醒一下，奧雷爾在臨時營地西邊，舊火車站那裡。\n完成這任務後，我應該也能賣彈藥給你，但你得等下次補貨。,
-npc.text.no_time_get_up_we_ve_got_company,沒時間了，快起來！有客人上門了！,
-npc.text.we_were_running_away_from_bandits,我們正在逃離匪徒…,
-quest.desc.sewers_rotfang_scientists,嘿，獵人！\n還記得你去下水道嗎？醫生告訴我有些科學家報告下面有奇怪活動。\n他們懷疑來自腐牙肆虐的區域。下去看看能找到什麼，你可能得找些機器。\n哦，最後一點，獵人！這任務獲得的所有聲望都會給科學家派系。,
-item.desc.deflect_15,有 15% 機率彈開來襲的子彈。,
-item.desc.deflect_15_heal_25,有 15% 機率彈開來襲的子彈。\n彈開子彈時，恢復相當於所抵銷傷害 25% 的生命值。,
-dialogue.horizon_docks,是啊，消息傳開了。工業區出現新團體。他們自稱地平線。\n不是軍隊，不是匪徒。是企業類型，裝備閃亮且意圖不良。\n他們封鎖碼頭，任何膽敢靠近的人就…消失得無影無蹤。,
+npc.interaction.repair_armour_below_class_4,我只能修理低於 4 階的護甲。,below 不包含標示的階級上限。用「低於」取代可能包含該階級的「以下」，避免誤判修理資格。
+modules_description.provide_scrap_material_and_scrap,每天提供一般廢料與武器廢料,此處同時產出兩種製作材料，分別沿用物品名稱「一般廢料」與「武器廢料」。
+base.module.desc.provide_scrap_material_every_day,每天提供一般廢料,scrap material 是交易清單裡的「一般廢料」，與武器和護甲廢料分開標示。
+base.module.desc.scrap_daily,每天提供一般廢料、武器廢料與護甲廢料,逐項列出一般廢料、武器廢料及護甲廢料，避免把可取得的材料誤當作完整武器或護甲。
+base.module.desc.scrap_daily_plus_items,每天提供一般廢料、武器廢料與護甲廢料\n可在狩獵時分解物品，但所得材料減少 50%,逐項列出一般廢料、武器廢料及護甲廢料，避免把可取得的材料誤當作完整武器或護甲。
+npc.title.bandit,匪徒,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+base.module.desc.medication_bleed_15,允許製作更多藥品\n出血機率 -15%\n每分鐘恢復 2 生命值\n每分鐘降低 0.1 點輻射值,Heal radiation 是降低累積的輻射值，與每分鐘恢復生命值的效果方向相反，需分別表達。
+base.module.desc.medication_bleed_30,允許製作更多藥品\n出血機率 -30%\n每分鐘恢復 5 生命值\n每分鐘降低 0.2 點輻射值,Heal radiation 是降低累積的輻射值，與每分鐘恢復生命值的效果方向相反，需分別表達。
+tutorial.ftue.i_think_the_bunker_exit_is_in_the_south,我想地堡出口在南邊,bunker 指可返回的基地「地堡」，與戰鬥中用來躲避攻擊的「掩體」區分。
+base.upgrade.building_kit_ammo_3,建築套件：彈藥生產器 3,套件對應「彈藥生產器」，只寫彈藥容易誤認為可以直接使用的彈藥。
+base.upgrade.building_kit_ammo_4,建築套件：彈藥生產器 4,套件對應「彈藥生產器」，只寫彈藥容易誤認為可以直接使用的彈藥。
+base.upgrade.building_kit_storage_3,建築套件：儲藏室 3,基地模組名稱為「儲藏室」，與可開啟的儲藏箱及地圖上的倉庫分開，方便對照升級項目。
+base.upgrade.building_kit_storage_4,建築套件：儲藏室 4,基地模組名稱為「儲藏室」，與可開啟的儲藏箱及地圖上的倉庫分開，方便對照升級項目。
+quest.desc.bounty_reward_armor,幹得好，你解決他了。\n現在給你個挑戰：擊殺他 15 次，就能獲得他那套護甲的特殊款。,挑戰獎勵是該角色護甲的特殊款，避免把 variant 誤譯為敵人類別「變異體」。
+base.module.desc.comfortable_bed_that_restores_you_faster,舒適的床能讓你更快恢復體力。,原譯「恢復你」缺少恢復的對象。依床鋪的休息功能補出體力。
+quest.dialogue.you_are_still_alive_this_is_very,你還活著……這可真是……耐人尋味……\n這一定意味著……嗯，我還不確定……\n我想我們可以繼續了。耐心點，獵人，你的問題很快就會有答案。\n核電廠爆炸前一定發生了什麼事，才引發了這一連串事件。\n我在核電廠認識一個人，他直接參與了水晶的研究。他很聰明，常常質疑研究手段是否合乎道德，也很在意可能造成的後果。\n以我對他的了解，他一定在爆炸前就逃了出來，還帶走了一些文件。\n去城市西北方的辦公室找找那些文件吧。\n也搜一下他家，就在隔開市中心和舊共產時期街區的那棟大型公寓樓的一樓。,保留說話者遲疑和停頓的語氣，curious 說的是存活一事耐人尋味，並釐清後文回答問題的主語。
+dialogue.have_you_reached_me,…你才來到了我面前…,在連續對白中表達玩家終於來到說話者面前，保留前後停頓。
+dialogue.let_thy_true_desire_be_known,…說出你心底真正的願望…,這句要玩家說出真正的願望，改為直接祈使句以保留對話語氣。
+npc.interaction.repair_armour_below_class_5,我只能修理低於 5 階的護甲。,below 不包含標示的階級上限。用「低於」取代可能包含該階級的「以下」，避免誤判修理資格。
+settings.choose_if_a_popup_is_displayed_that,選擇是否顯示操作提示視窗。,此設定控制是否顯示操作提示視窗，補出視窗用途並簡化說明。
+workshop.init_script_is_a_mandatory_file,必須有 init.script 檔案,這是缺少必要檔案時的提示。移除原文多出的單引號，保留檔名和副檔名供使用者核對。
+workshop.metadata_ini_is_a_mandatory_file,必須有 metadata.ini 檔案,這是缺少必要檔案時的提示。移除原文多出的單引號，保留檔名和副檔名供使用者核對。
+workshop.icon_png_is_required_in_mod_folder,模組資料夾內必須有 icon.png,這是缺少必要檔案時的提示。移除原文多出的單引號，保留檔名和副檔名供使用者核對。
+quest.desc.most_of_our_forces_are_focusing_on,我們大部分兵力集中在扎科夫，這讓奧雷爾在臨時營地有空間為所欲為。\n我弄到了一把非常特殊的武器，獵人。如果你好好教訓奧雷爾一頓，它就是你的。\n提醒一下，奧雷爾在臨時營地西邊，舊火車站那裡。\n完成這任務後，我應該也能賣彈藥給你，但你得等下次補貨。,put him in his place 是要教訓對方，並非把他送回原來的位置。
+npc.text.no_time_get_up_we_ve_got_company,沒時間了，快起來！有客人上門了！,We've got company 是警告有人靠近，以「有客人上門」保留緊迫的口語暗示。
+npc.text.i_m_viktor_by_the_way,…順便說，我叫維克托…,序章的角色名稱與無線電標示均為「維克托」，統一教學與對話中的譯名，避免誤認為兩人。
+npc.text.we_were_running_away_from_bandits,我們正在逃離匪徒…,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
+tutorial.go_back_to_viktor,回到維克托身邊,序章的角色名稱與無線電標示均為「維克托」，統一教學與對話中的譯名，避免誤認為兩人。
+tutorial.give_medkit_to_viktor,給維克托醫療箱,序章的角色名稱與無線電標示均為「維克托」，統一教學與對話中的譯名，避免誤認為兩人。
+tutorial.trade_with_viktor,與維克托交易,序章的角色名稱與無線電標示均為「維克托」，統一教學與對話中的譯名，避免誤認為兩人。
+skill.hunter.desc.grenade_range_flashbang_immunity,手榴彈爆炸範圍增加 30%，免疫閃光彈效果，且不會被自己投擲的手榴彈炸傷。,各語言對 range 的解讀不一。依 skills_hunter.json 的 grenadeexpert.damage_radius_multiplier（0.3），採用爆炸範圍。 閃光免疫不限來源，免傷則僅限自己投擲的手榴彈。
+quest.desc.sewers_rotfang_scientists,嘿，獵人！\n還記得你去下水道嗎？醫生告訴我有些科學家報告下面有奇怪活動。\n他們懷疑來自腐牙肆虐的區域。下去看看能找到什麼，你可能得找些機器。\n哦，最後一點，獵人！這任務獲得的所有聲望都會給科學家派系。,machinery 在這裡指可逐臺尋找或關閉的具體裝置，用「機器」與任務目標對應。
+item.desc.deflect_15,有 15% 機率彈開來襲的子彈。,補譯殘留的 incoming，明確指出有機率彈開的是來襲子彈。
+item.desc.deflect_15_heal_25,有 15% 機率彈開來襲的子彈。\n彈開子彈時，恢復相當於所抵銷傷害 25% 的生命值。,補譯 incoming 並指明回血量以抵銷的傷害為基準，避免誤認為按生命上限計算。
+dialogue.horizon_docks,是啊，消息傳開了。工業區出現新團體。他們自稱地平線。\n不是軍隊，不是匪徒。是企業類型，裝備閃亮且意圖不良。\n他們封鎖碼頭，任何膽敢靠近的人就…消失得無影無蹤。,Bandit 指同一陣營，統一稱「匪徒」，讓角色稱號、擊殺統計、裝備與任務目標相互對應。
 quest.desc.you_can_upgrade_your_base_by,你可以透過安裝新模組升級基地。\n開啟 PDA，去基地建造頁面，點擊空欄位，\n選擇模組並點擊安裝按鈕，\n然後在工作台製作它的建築套件，\n在背包右鍵點擊套件並使用來放置模組到基地。,原譯「製作台」指向與ui.ux_workbench_title相同的基地製作、改裝或維修設施；依使用者指定統一為介面名稱「工作台」，保留原有操作與條件。
-perk.desc.full_hits_have_an_additional_20_chance,完全命中時，額外有 20% 機率穿透護甲。,
-perk.desc.you_find_5_times_the_amount_of_roubles,搜刮到的盧布數量變為原本的 5 倍。,
+perk.desc.full_hits_have_an_additional_20_chance,完全命中時，額外有 20% 機率穿透護甲。,Full hits 是完全命中時才觸發的額外穿甲機率，明確保留觸發條件。
+perk.desc.you_find_5_times_the_amount_of_roubles,搜刮到的盧布數量變為原本的 5 倍。,5 times 表示最終數量為原來的五倍。「增加五倍」會被理解為原量再加五倍。
+quest.desc.base_building_pda,你可以透過建造模組來改善基地。\n打開PDA，進入基地建設頁面。\n點擊空槽位選擇新模組，或點擊儲藏室進行升級。\n每個模組都會顯示它的作用和所需材料。材料齊全後，點擊「建造」或「升級」。\n我給你的材料足夠升級儲藏室了。,基地模組名稱為「儲藏室」，與可開啟的儲藏箱及地圖上的倉庫分開，方便對照升級項目。
+modules_description.ammo_l1,每天提供一箱彈藥廢料\n可製作更多種類的彈藥,scrap ammo 對應物品及容器的「彈藥廢料」，需明示每日產出的是製作材料，避免誤認為成品彈藥。
+modules_description.ammo_l2,每天提供的彈藥廢料為 1 級的 1.5 倍\n可製作更多種類的彈藥,scrap ammo 對應物品及容器的「彈藥廢料」，需明示每日產出的是製作材料，避免誤認為成品彈藥。
+modules_description.ammo_l3,每天提供的彈藥廢料為 1 級的 2 倍\n可製作更多種類的彈藥,scrap ammo 對應物品及容器的「彈藥廢料」，需明示每日產出的是製作材料，避免誤認為成品彈藥。
+modules_description.ammo_l4,每天提供的彈藥廢料為 1 級的 3 倍\n可製作更多種類的彈藥,scrap ammo 對應物品及容器的「彈藥廢料」，需明示每日產出的是製作材料，避免誤認為成品彈藥。
+modules_description.garden_l2,每天提供一箱食物廢料與藥品廢料，數量為 1 級的 2 倍,花園產出的是「食物廢料」和「藥品廢料」，兩者皆為材料，不能讓玩家誤以為能直接拿到藥品。
+quest.desc.base_building_site,你可以透過建造模組來改善基地。\n酒吧左邊的每塊空地都在地上貼了膠帶，並放著一堆建材。走到建材堆旁互動，就能選擇模組。\n每個模組都會顯示它的作用和所需材料。材料齊全後，點擊「建造」。\n建好的模組前面會有一堆下一級所需的建材：缺少的材料顯示為暗色，材料齊全時會出現一把錘子。使用它並點擊「升級」。\n我給你的材料足夠升級儲藏室了：去用工作台旁邊的那堆。,基地模組名稱為「儲藏室」，與可開啟的儲藏箱及地圖上的倉庫分開，方便對照升級項目。
+quest.name.nw_line_to_the_plant,通往核電廠的鐵路,此處指扎科夫的核電廠，沿用地圖選單的「核電廠」，讓任務地點可直接對照。
+quest.desc.nw_line_to_the_plant,獵人，列車上的人說通往核電廠的舊檢修線又通車了，一直開到圍欄外的一條側線。\n下雪之前有支探險隊上去了，再也沒回來。他們的營地應該還在側線那邊的某個地方。\n找到它，把他們的清單帶回來。要是他們記下了在那邊看到的東西，我要第一個看。\n列車長會送你過去。還有，離圍欄遠點：越靠近核電廠，輻射越強。,此處指扎科夫的核電廠，沿用地圖選單的「核電廠」，讓任務地點可直接對照。
+quest.desc.nw_cold_storage,檢修線上的人總能發現從沒卸下的貨。密封的箱子，就是核電廠以前往外運的那種。\n每次火車上去，總有一個出現在新的地方：側線的車廂上、院子裡，有時就在圍欄底下。\n帶一個回來我就付錢。每次去都帶一個回來，我就一直付。\n我不需要知道裡面是什麼。你也不需要。,此處指扎科夫的核電廠，沿用地圖選單的「核電廠」，讓任務地點可直接對照。
+quest.desc.nw_the_fisherman,"我弟弟帕沙每年冬天都在那個水庫釣魚，不管核電廠在不在。冰一結上他就上去了，再也沒回來。
+他會在冰面上紮營，生一堆火。如果火還燒著，你從岸邊就能看到。
+如果你找到他……他身上總帶著一個鐵皮罐。總是帶著。把它帶給我。裡面的東西原本是他的，現在是我的。",此處指扎科夫的核電廠，沿用地圖選單的「核電廠」，讓任務地點可直接對照。
+quest.desc.nw_naughty_list,"從郊外回來的人都在說山裡的鈴聲，還有那些想拿什麼就拿什麼然後逃走的紅色小東西。
+牠們背後有個大傢伙。獵人們叫牠坎卜斯。如果足跡沒錯，牠的巢穴在西邊山上的岩石裡。
+殺了牠。把牠的鈴鐺帶給我，好讓我知道事情辦完了。報酬豐厚，牠袋子裡的東西歸你。",Outskirts 是地圖「郊外」，「電站外圍」容易與另一地點「外圍防線」混淆。
 npc.text.ux_first_mod,可以在工作台裝上這個。先點製作，再點改裝武器。,原譯「製作台」指向與ui.ux_workbench_title相同的基地製作、改裝或維修設施；依使用者指定統一為介面名稱「工作台」，保留原有操作與條件。
+ui.ux_barman_letter_text,你從死者身上拿到的信是給酒保的。到地堡的酒吧找他，把信交給他。,Bunker 指地圖上的「地堡」，「掩體」另指交火時用來掩護的物體。
 npc.text.ux_first_torch,這是槍用手電筒。可以在工作台裝到槍上。,原譯「製作台」指向與ui.ux_workbench_title相同的基地製作、改裝或維修設施；依使用者指定統一為介面名稱「工作台」，保留原有操作與條件。
+ui.ux_down_reviving,正在救起,顯示正在救起隊友的動作，與合作模式的「正在救起」一致，區別於自己正在被救起。
+ui.coop_hud_act_inventory,物品欄,此處顯示隊友正在操作的介面，沿用 inventory.menu.inventory 的「物品欄」，以免與背包裝備混淆。
+ui.settings_difficulty_desc,變更此存檔的難度。僅限在地堡中。,Bunker 指地圖上的「地堡」，「掩體」另指交火時用來掩護的物體。
