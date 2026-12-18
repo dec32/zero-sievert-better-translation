@@ -54,6 +54,7 @@ ammo.type.9x39mm_bp,9x39mm穿甲弹,
 item.book.read_this_to_gain_1_point_in_cardio,阅读可使健身运动技能提高1点,原译漏掉健身运动技能名，补明增加的技能及1点数值。
 item.book.read_this_book_to_learn_new_barter_and,阅读可解锁新的交易和制作选项,原文是解锁交易和制作选项，不是学习新的技能；并列关系为and。
 item.book.respec_book_gunsmith,枪械工艺专精重置,本轮已纠正skill.name.gunsmith为枪械工艺，普通技能书也用同名，因此重置书可以确定使用该名称。
+chest.novice_bandit,新手匪徒,
 chest.sniper,狙击枪箱,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 trade.barter.coffee,咖啡粉,
 item.consumable.bottle_of_rotten_water,变质瓶装水,rotten指变质，不只是超过保质期；与本批变质食物的命名保持一致。
@@ -68,6 +69,7 @@ ui.the_armor_s_condition_is_too_high_for,护甲耐久过高，无法使用此修
 ui.not_enough_inventory_space_to_scrap,库存空间不足，无法分解该物品,补回分解操作的失败原因范围。
 ui.you_can_not_join_another_faction,无法加入其他阵营,another并不只限对立阵营，避免缩小限制范围。
 ui.not_enough_inventory_space_to_unload,库存空间不足，无法卸下该武器的弹药,unload在此为卸弹，补回具体操作。
+npc.interaction.a_marvel_there_is_a_village_in_the,世外桃源。森林中央有个村庄，村民基本上都是伐木工。\n后来不知是哪个天才在附近建了个该死的锯木厂。\n这是条发财的好路子，但噪音搞得人夜里睡不着觉。\n我们抗议过，那些唯利是图的狗东西根本不在乎。\n核电站事故发生后，一部分人跟着士兵离开了，其余人还是留在那里。\n前阵子村庄被匪徒袭击。我不知道村民们怎么样了，只知道从那以后再也没人来看过我...,
 npc.interaction.after_the_accident_i_never_ventured_so,事故发生后，我就没再冒险去过那么靠北的地方，不知道那里现在是什么样。\n工业区以东以前有片沼泽。,原文说没去过更北边，不是没离开过地堡；保留地理线索和换行。
 npc.interaction.after_the_disaster_those_guys_came_npc,灾难发生后，那些人来了，穿着绿色连体服，看起来像科幻电影里的人。\n他们命令我跟着走，说在某个地堡里找到了安全的地方。\n我一直住在这里，不想离开，就拿步枪威胁他们，让他们滚蛋。\n有个混蛋开枪打中了我的腿，随后他们就把我扔在这里。他叫……哦，对！波格丹诺夫！列兵波格丹诺夫！其他人拦住他时，我听到了这个名字。\n我的腿已经愈合了，但还没好利索，几乎没法再打猎。,补回列兵身份，纠正原译将未完全康复说成一直好不了、几乎不能打猎说成完全不能。
 npc.interaction.ah_dirty_bastards_ni_m_just_a_poor_old,啊，那帮肮脏的混蛋……\n我只是个可怜的老头！\n来吧，猎人！做你该做的事吧！,纠正断裂标点及无依据的没剩几天，保持原文两次换行。
@@ -78,6 +80,7 @@ npc.interaction.i_can_carry_you_wherever_you_want_nyou,你想去哪儿，我都�
 npc.interaction.i_don_t_know_hunter_npc_dialogue,我不知道，猎人！\n我已经派了小队去现场，很快我们就会搭建一个密封结构，以便于对它进行研究。有空就过去看看吧。\n不过我不明白你是怎么活下来的。你这条命太硬了，哈哈哈。,补回定期去现场查看的提示。
 npc.interaction.i_was_a_conductor_of_zakov_s_train,我以前是扎科夫火车站的列车长。\n爆炸后，绿军要求我——准确地说，是命令我——留在扎科夫。\n我当了40年列车长，他们说我熟悉这里的铁路，能派上用场。,保留40年，纠正they said为NPC自我贬低的错误。
 npc.interaction.if_you_continue_to_the_left_you_will,继续往左走，你会看到一间放着箱子和工作台的房间。\n你可以随意使用那里，只要有能力，甚至可以在里面建造东西。\n建议你看看工作台，可以在那里制作狩猎所需的物品。,补明工作台可制作狩猎物品，保留教程功能。
+npc.interaction.in_the_forest_you_will_find_mainly,森林是匪徒和野兽的地盘。林地中央的村庄似乎还有人烟，但几周前遭到匪徒的洗劫，只有少数幸存者来地堡避难。\n还有个废弃的旧锯木厂，同样也被匪徒占据。\n绿军在森林里有前哨站，他们不会一看到你就格杀勿论，但也别去惹他们。,
 npc.interaction.it_was_a_nuclear_power_plant_active,核电站一直运行到2014年，之后当地政府授权跨国企业深红公司进驻，将其改造成秘密实验室。但当地政府不愿承担任何责任。很老套的故事，对吧？\n我们不知道他们在里面搞什么鬼，但从那以后时常发生奇怪的事，比如电子设备连着几个小时瘫痪，或者无线电信号消失。,declined all responsibility的主语为当地政府。
 npc.interaction.it_s_none_of_your_business_ask_my,不关你的事。去问我兄弟亚基姆吧，他一向话最多。,补回兄弟关系。
 npc.interaction.it_s_the_area_where_most_of_the,那片地区的大多数人口都被疏散了。\n如今...基本看不到活人，除了一些零零散散的匪徒。\n那里的辐射水平不算太高，不过看到堆在一起的汽车还是站远点吧，那里的辐射会骤然升高。,补回汽车堆附近辐射骤增的危险提示。
@@ -136,16 +139,26 @@ npc.text.someone_killed_him,有人杀了他！,保留有人杀害的线索，而
 npc.text.there_is_an_engraving,这里刻着字……,补回engraving的铭刻线索。
 npc.text.this_anomaly_should_be_fine,这个异常应该合适。,保留具体判断对象为异常。
 npc.text.ugh_where_is_it,呃！它到底在哪儿……,where is it询问物品位置，不是我在哪。
+quest.desc.are_you_ready_for_some_real_action_you,准备好动真格了吗？你必须杀死森林匪徒的首领拉扎尔。\n他位于村庄的警察局，也许你在狩猎期间已经见过他了。\n做好准备，守卫总是众星捧月似的围着他。\n把他干掉没那么简单，但之后你就可以自由地进入警察局，想要什么拿什么。,
 quest.name.first_steps_p_1,始于足下（第1阶段）,与同系列First steps任务主名一致。
+quest.objective.kill_5_bandits_in_the_forest,在森林里杀死5名匪徒,
 quest.name.first_steps_p_2,始于足下（第2阶段）,与同系列First steps任务主名一致。
-quest.desc.very_good_the_green_army_grants_you,很好！绿军允许你进入他们的地堡了。你应该去和他们谈谈。他们可以卖你新的装备，给你安排任务。\n好了，说回我们这里！所以...当强盗占领了森林村，我有个老朋友落下了一件于现在而言十分贵重的物品。\n它应该在村庄南部的一个包里，过去拿回来吧。,southern part是在村庄内部南部，不是村庄以南。
+quest.desc.very_good_the_green_army_grants_you,很好！绿军允许你进入他们的地堡了。你应该去和他们谈谈。他们可以卖你新的装备，给你安排任务。\n好了，说回我们这里！所以...当匪徒占领了森林村，我有个老朋友落下了一件于现在而言十分贵重的物品。\n它应该在村庄南部的一个包里，过去拿回来吧。,southern part是在村庄内部南部，不是村庄以南。
 quest.objective.find_10_red_cigarette,找到10包红色香烟,补上中文数量单位以明确目标物品。
 quest.objective.find_5_blue_cigarette,找到5包蓝色香烟,补上中文数量单位以明确目标物品。
+quest.desc.damn_it_was_it_the_bandits_then_i_m,可恶！原来是匪徒干的吗？这也正常，他们就喜欢捣乱。\n是时候让他们血债血偿了。杀他们个痛快吧，猎人。,
+quest.desc.we_lost_contact_with_two_hunters_it,我们与两名猎人失去了联系。看来他们是在森林里遭到袭击的。\n根据最新情报，其中一人留在了森林里，另一人逃到了临时营地。\n总之我觉得他们活下来的概率微乎其微。赶在匪徒发现前找到他们的尸体，把他们的装备带给我。,
+quest.desc.we_detected_movement_in_the_makeshift,我们发现临时营地里有匪徒活动。去猎杀他们吧。,
 quest.objective.find_the_missing_group,寻找失踪小队,group在此为派往沼泽的调查小队，与此前失踪车队任务不同。
 quest.desc.have_you_been_to_the_mall_yet_in_any,你去过商场了吗？不管怎样，你一定知道有个很难对付的家伙在那里面徘徊。\n总之他的护甲品质好得惊人。如果你杀他几次，我就给你一件。,原文强调品质，没有声称刀枪不入。
+quest.desc.hey_the_bartender_told_me_about_you,喂！酒保把你的事跟我说了。看来你是支潜力股啊。好吧，那我就要看看你有多大能耐了。\n有伙匪徒不久前占领了森林深处的村庄。他们好像比一般的匪徒更有组织更厉害，你得小心点了。\n我要你做的是从村庄里的一具尸体上取回文件。它应该在村北的某栋房子外面。\n我们不知道确切的位置，没法给你的地图做标记，你得自己去找。\n祝你好运！,
 quest.desc.this_is_more_of_a_personal_favour_than,这与其说是正式任务，不如说是请你帮个私人的忙。\n核电站爆炸后，我们接到命令，疏散周边所有地区。\n抵达森林时，我的人遇到一位老人，我记得他叫伊戈尔。\n那老人不肯离家，还威胁我的人，当时非常愤怒。\n我们有几个人驻扎在森林，我不想让伊戈尔妨碍行动，所以请你处理掉他。应该不难，他现在又老又虚弱。,personal favour不是个人恩怨；删去无依据的破枪和老登，保留处理伊戈尔的命令。
+quest.desc.ok_looks_like_the_sawmill_is_currently,好吧，看来锯木厂目前成了匪徒的地盘。接下来我就解释这次行动。\n厂里面有一个装有U盘的保险箱，U盘装有对绿军有利的信息。你所要做的就是取回它。\n免不了要杀些匪徒，记得小心行事，猎人。也许他们人还不止这些。,
 quest.desc.hey_hunter_we_are_preparing_for_an,嘿，猎人！我们正在为一项重要任务做准备，需要尽可能多的装备。\n请带些弹药废料和枪械废料给我，好让我的手下做好准备。,scrap ammo和scrap weapon是具体废料物品，不是废弃子弹和完整武器。
 quest.objective.find_250_scrap_ammo,找到250份弹药废料,与trade.barter.scrap_ammo的物品名称一致。
+quest.objective.kill_15_bandits_in_the_forest,在森林里杀死15名匪徒,
+quest.desc.hey_hunter_nwe_have_started_a_cleaning,嘿，猎人！\n我们已经开始清理门户了，正在努力消灭这片地区的匪徒。\n你应该会对这样的工作感兴趣，准备好了没有？,
+quest.objective.kill_15_bandits_in_the_makeshift_camp,在临时营地里杀死15名匪徒,
 quest.desc.we_have_noticed_that_there_is_a_fair,我们注意到临时营地里有不少卡车。\n这正符合我们的需要。去临时营地找一辆能用的，它们都在路上。\n找到后放置一个GPS定位器，你可以从我们的商人那里买到。我的手下会负责之后的事。,与所需购买物品GPS Marker的既有译名一致。
 quest.objective.motel_infestation,汽车旅馆感染源,infestation指产出食尸鬼的感染源，与npc.infestation对应，不是笼统灾害。
 quest.desc.bunker_bodies_rescue,你看到地堡入口处的那些尸体了吧，我们还不知道发生了什么事。\n我们有些直升机在沼泽附近坠毁，既没有发出求救，也没有报告故障，只是无缘无故地坠毁了。\n当他们找到第一批尸体时，我们就知道这片地区出现了怪事。\n你看到尸体的情况了吗？天哪，我从来没见过这样的。\n最近一架直升机坠毁在车辆无法进入的沼泽中间。救援行动很危险。\n你得去那里看看能不能取回直升机的飞行记录仪。至于机组人员，我觉得无力回天了...,recover在此是取回记录仪而非修复恢复；未报告故障不等于已知没有故障。
@@ -155,7 +168,7 @@ quest.objective.find_3_fire_crystal,找到3块火焰水晶,沿用物品名称火
 quest.objective.find_5_boar_tusks,找到5根野猪獠牙,沿用物品Boar tusk的獠牙译名。
 quest.desc.good_would_you_be_willing_to_go_into,很好！你愿意进入更高级的区域吗？\n我需要蜘蛛和闪烁的身体部位。工业区就有，但在沼泽更容易找到。,Blink沿用NPC名称闪烁，避免使用未定义的亮爪怪称呼。
 quest.desc.mall_guy_intro,你肯定知道那个在商场里徘徊的家伙，他很难对付。\n他的护甲品质好得惊人。如果你能杀他几次，我就给你一件。,原译漏掉杀死数次后获得护甲的报酬说明。
-quest.desc.good_job_hunter_nnow_we_should_be_able,干得漂亮，猎人！\n现在我们应该能接收到周边区域的无线电信号了。\n你在临时营地时可能注意到了那座旧火车站。核电站爆炸后，绿军疏散期间曾用它运送物资，没多久就因辐射被迫撤离。\n如今火车站落入了强盗手里。那里早被搜刮一空了，本来不用搭理他们，但那是通往工业区和其他地图的唯一要道。\n想过去就得肃清车站，不用赶尽杀绝，干掉那片的地头蛇奥廖尔就行。\n解决他之后，这帮人绝对不敢再拦路。\n完事后绿军估计会派些新任务，记得去找阿尔捷莫维奇谈谈。,修正重复标点和同阵营/人物名称不一致。
+quest.desc.good_job_hunter_nnow_we_should_be_able,干得漂亮，猎人！\n现在我们应该能接收到周边区域的无线电信号了。\n你在临时营地时可能注意到了那座旧火车站。核电站爆炸后，绿军疏散期间曾用它运送物资，没多久就因辐射被迫撤离。\n如今火车站落入了匪徒手里。那里早被搜刮一空了，本来不用搭理他们，但那是通往工业区和其他地图的唯一要道。\n想过去就得肃清车站，不用赶尽杀绝，干掉那片的地头蛇奥廖尔就行。\n解决他之后，这帮人绝对不敢再拦路。\n完事后绿军估计会派些新任务，记得去找阿尔捷莫维奇谈谈。,修正重复标点和同阵营/人物名称不一致。
 quest.desc.strange_electrical_anomalies_you_say,你说奇怪的闪电异常？该死！\n我们必须修复那个无线电塔，猎人，它可以让我们获取周边地区的讯息。\n不要担心异常，我相信只要是会动的东西都可以被杀死。\n咳咳，我会给你准备好修理箱。塔就在西北部的围栏里面。\n祝你好运！,补回任务目标在西北围栏内的位置。
 quest.desc.it_is_time_to_repair_the_radio_tower,是时候修复临时营地的无线电塔了。\n首先，我想请你检查一下无线电台。你可能已经注意到地区里那些奇怪的闪电异常。\n好消息是它们似乎能被杀死，不过你现在先不用管这个。\n你需要做的是找到无线电塔的位置，在地图上应该很容易找到，那是一片铺设好的平整区域，然后检查入口。\n看看那些奇怪的异常是否仍然存在。,补回当前任务不需要处理异常的限定，并沿用异常类型名称。
 quest.objective.find_15_scrap_med,找到15份医疗用品废料,scrap med对应医疗用品废料，不是废弃医疗包。
@@ -163,12 +176,13 @@ quest.objective.find_50_scrap_med,找到50份医疗用品废料,scrap med对应�
 quest.desc.radio_station_offer,你在广播站肯定看到了那边的大楼，甚至试过进去吧。\n有风声说那是深红公司的旧实验室。\n入口是锁着的，你需要用钥匙卡进去。只可惜我们都没有。我也不觉得深红公司会把钥匙卡拱手相送。\n所以我派了手下马拉特·洛吉诺夫去找钥匙。他好像发现了一张坏的，但我们或许能把它修好或是复制出新的。\n他在工业区执行任务，在那边西北部废弃的车厢之间有一个小基地。我已经好几天没有收到他的消息了。这种事时有发生。\n去工业区找到他，然后给我钥匙。,修正本轮局部修改产生的之间里叠用。
 quest.objective.collect_40_scrap_material,搜集40份废料,与scrap material实际物品名废料一致。
 quest.desc.one_of_our_hunters_and_my_personal,我们的一位猎人，也是我的私人朋友，正在执行一项特殊任务，目标是找到贵重文件的位置。\n他进入临时营地后，我们失去了联系，幸运的是我们知道他最后出现的位置。\n去临时营地看看他的情况。\n我希望他还活着...,原文同一个人兼具猎人与朋友身份，不是两个人。
-quest.desc.bandits_continue_to_assault_the_train,森林地区的匪帮一直在袭击列车，让我们无法前往临时营地。\n你得消灭一些匪徒和指定目标，我相信这样会让他们消停一段时间。\n任务完成后，我会让你进入绿军控制的地堡区。阿尔捷莫维奇大概看不上你这样的毛头小子，但至少你可以和他们交易。,原译过于笼统，恢复击杀匪徒及指定目标的要求。
+quest.desc.so_he_s_dead_may_he_rest_in_peace_nthe,原来他死了...愿他安息。\n好消息是他找到了文件的位置，他笔记上写的好像是森林村庄的警察局。\n坏消息是你必须杀一条血路进去。你知道那里驻扎着更有组织的匪徒。\n文件应该在保险箱里。进入警察局后记得找找看。\n祝你好运，猎人！,
+quest.desc.bandits_continue_to_assault_the_train,森林地区的匪徒一直在袭击列车，让我们无法前往临时营地。\n你得消灭一些匪徒和指定目标，我相信这样会让他们消停一段时间。\n任务完成后，我会让你进入绿军控制的地堡区。阿尔捷莫维奇大概看不上你这样的毛头小子，但至少你可以和他们交易。,原译过于笼统，恢复击杀匪徒及指定目标的要求。
 quest.desc.well_done_hunter_nnow_that_we_have,干得好，猎人！\n是时候去确定一下临时营地的旧广播站到底还能不能用了。\n我们不知道它的具体坐标，但在地图上应该很容易找到，是一片铺装区域。\n我要你去那里看看情况，然后回来报告。如果遇到异常或怪物，你不必与它们交战。,补回地图上的铺装区域辨识线索。
 quest.desc.helicopter_blackbox_loot,通过直升机的飞行记录仪，我们得知机组人员在沼泽的村庄里发现了奇怪的紫色水晶。之后他们遭遇了一次异常的辐射爆发。\n好消息和坏消息，猎人...坏消息是村庄里有大量食尸鬼，你一个人根本处理不了。好消息是我联系了绿军，他们对肃清村庄寻找水晶有些兴趣。\n计划是这样的。这个村庄只有一个出入口，所以我们可以在夜间用探照灯把食尸鬼全都引诱出来。\n晚上10点至凌晨3点间前往沼泽，一队绿军士兵会在那里等你，建议带上自动武器或大弹匣霰弹枪，尽量减少换弹次数。\n祝你好运，猎人！,补明夜间行动时间以及武器和弹匣建议。
 quest.desc.bunker_intro_alt,嗨，陌生人，欢迎来到零希沃特地堡。\n不知道你是怎么来到这里，说实话我也不在乎。\n并不是针对你，只是这里出去过太多新面孔，而只有很少一部分能回来，所以我现在就不浪费时间去记住你的长相了。\n先让我们看看你能干点儿什么...,原文询问到达方式而非动机。
 quest.desc.ah_as_i_thought_nthe_railroad_was,和我想的一样...深红公司利用沼泽下水道里的旧排水系统把铁路给淹了，真聪明。\n下水道在小地图上很容易找到。你要做的就是进入下水道，关闭控制阀门。\n祝你好运，猎人！,补回可从小地图辨认下水道的位置提示。
-quest.desc.very_good_hunter_i_didn_t_expect_you,干得好，猎人！我甚至都没想到你能活着回来！\n我有另一项工作给你。匪帮占领森林里的村庄时，我的一个朋友落下了一件非常贵重的物品。\n那玩意儿应该在村庄南部的一个包里，去把它拿回来。,原文为村庄南部包中，官方增添东南院子且漏掉容器。
+quest.desc.very_good_hunter_i_didn_t_expect_you,干得好，猎人！我甚至都没想到你能活着回来！\n我有另一项工作给你。匪徒占领森林里的村庄时，我的一个朋友落下了一件非常贵重的物品。\n那玩意儿应该在村庄南部的一个包里，去把它拿回来。,原文为村庄南部包中，官方增添东南院子且漏掉容器。
 quest.desc.great_hunter_nnow_that_we_have_access,太好了，猎人！\n现在我们可以前往商场，是时候看看那里是什么样了。你得四处侦察，找到一些商店的位置。\n你说什么？这任务听起来很熟悉？\n我不明白怎么会这样。\n算了，回到正事……去商场找出这些商店。,修正被换行割裂的省略号，保留任务地点与对话原意。
 quest.objective.inspect_the_swamp_village,侦察沼泽村庄,原译只剩村庄，遗漏行动和沼泽位置。
 quest.desc.my_leg_is_still_not_fully_healed,我的腿还没完全好。\n凭着经验，我还能勉强在森林里走动。\n能给我带些药吗？那样会好得快些。,原文为勉强行走而非生存，补回带药能加速康复的原因。
@@ -204,8 +218,11 @@ quest.nice_work_hunter_nnow_it_is_only_a,干得好，猎人！\n现在只需等�
 quest.okay_soldier_the_location_you_found,干得好，士兵！你找的地方很不错。\n下一个任务的目标是寻找卡车和发电机。\n前往北侧后出口所在的地下停车场，那里应该有许多卡车。\n发电机在商场内部东北角。\n放置好GPS定位器，我的人会搞定其他事项。,补回北侧方位。
 quest.good_job_hunter_nwe_are_already,干得好，猎人！\n我们得到了一张照片，绿军正驻扎在商场西侧的Keri鞋店附近。\n他们对商场的监控做了手脚，我们必须在鞋店里放置摄像头，这样才能掌握他们的一举一动。,补回west side的方位。
 quest.damn_nthen_it_is_very_likely_that,该死！\n看来我的人里面很可能有间谍，我会查个清楚。\n与此同时，我们正计划报复深红公司。\n履行你的职责，士兵，你必须消灭一些指定目标。,保留很可能的推断语气及消灭指定目标的实际要求。
+quest.damn_it_was_it_the_bandits_then_ni_m,又是该死的匪徒？\n意料之中，那帮家伙一直在袭扰我们的补给线。\n搞定他们，猎人。,
+quest.mmm_okay_it_seems_that_hunter_had,嗯...那个猎人似乎找到了一份什么文件，但不幸地撞见了拉扎尔，占据了森林村庄的匪徒头目。\n他一定把文件藏在警察局里了。\n去把它取回来...\n哦，顺便把拉扎尔也杀了。这不是他第一次干扰我们的行动了。,
 quest.i_sent_some_of_my_men_to_clear_out_the,我派人清理了汽车旅馆的入口，不过停车场里似乎还有一处感染源。任务目标是将其清除，并进入旅馆，从一位已经牺牲的同志身上取回一份文件。尤利·安东诺夫，我的参谋之一，当时驻扎在临时营地。\n我们没想到辐射会扩散那么远。\n他的尸体应该在汽车旅馆的某个房间里。\n我们目前抽调不出人手，所以你有兴趣的话，这活儿就归你了，猎人。,one of the rooms没有指定最里面，避免误导搜索地点。
 quest.na_hunter_was_working_for_us_near_the,\n一名猎人正在森林附近替我们工作，已经超过24小时没有消息了，我想他恐怕死了。\n他的任务是查明我们运往地堡的文件出了什么事。\n他最后的位置在森林村庄的北部。\n寻找他的尸体，把发现的东西带回来，看看他死前有没有查到什么。,补回运送文件的任务背景，删除无原文依据的院子排与自述躲藏。
+quest.the_barman_told_me_about_you_you_seem,酒保跟我说起过你，你很有潜力。\n森林地区的匪徒占据了锯木厂，我要你去那里把保险箱里的东西带回来。地图上的大片平整区域就是锯木厂，很容易找到。\n保险箱里装的是什么？这不关你的事，猎人。搞清楚你的身份，执行命令！,
 npc.dialogue.i_have_already_given_you_the_equipment,我已经给过你装备了。,补回明确对象装备。
 ui.popup.gun_skills_can_only_be_freely_changed,只有在地堡中才能自由更改枪械技能。,补回freely限定，避免笼统声称地堡外完全不能更改。
 skill.gun.desc.a_killing_shot_will_result_in_the,击杀目标的子弹会继续沿原路径飞行，命中其后的目标。,穿透需要击杀第一目标触发，原译遗漏关键条件。
@@ -274,6 +291,7 @@ workshop.missing_author_in_metadata_ini,metadata.ini中缺少“author”字段,
 quest.desc.most_of_our_forces_are_focusing_on,我们大多数人手都投入到了扎科夫，这让奥廖尔有机可乘。他又成了临时营地的土皇帝。\n我搞到了一把大家伙，猎人。如果你能挫挫奥廖尔的锐气，它就是你的了。\n提醒你一下，奥廖尔躲在临时营地西侧的旧火车站那里。\n搞定他之后，我会卖弹药给你，但得等到下一次补货。,人物名沿用奥廖尔，补回旧站位于临时营地西侧。
 npc.text.there_s_a_medkit_in_the_shack_up_north,北边的小屋里有个医疗包。,shack为小屋，不是笼统营地。
 npc.text.i_m_viktor_by_the_way,...顺便说下，我叫维克托...,沿用同名NPC的中文名维克托。
+npc.text.we_were_running_away_from_bandits,我们当时在躲避匪徒...,
 tutorial.go_back_to_viktor,回到维克托身边,与教程角色中文名维克托一致。
 tutorial.give_medkit_to_viktor,把医疗包交给维克托,与教程角色中文名维克托一致。
 tutorial.trade_with_viktor,与维克托交易,与教程角色中文名维克托一致。
@@ -282,10 +300,12 @@ settings.sound.opening_sound_of_the_pda,个人终端开启音效,音量设置应
 settings.sound.general_pda_sounds,个人终端通用音效,补明音量设置含义。
 ammo.name.12x70mm_ap_buckshot,12/70穿甲鹿弹,
 skill.hunter.desc.grenade_range_flashbang_immunity,手雷爆炸范围增加30%，免疫闪光弹效果，且不会受到自身手雷的伤害。,自伤免疫仅指自己的手雷，不应泛指所有自伤。
+dialogue.horizon_docks,是啊，都传开了，工业区来了一帮自称“地平线”的新势力。\n既不是军队也不是匪徒，倒像是一身精良装备且心怀鬼胎的企业武装。\n他们封锁了码头，胆敢靠近的人……全都人间蒸发了。,
 quest.desc.you_can_upgrade_your_base_by,你可以通过安装新模块来升级基地。\n打开个人终端，进入基地建设页面，点击空栏位，\n选择模块并点击“安装”，\n然后在工作台制作对应的建造套件，\n右键点击库存中的套件并使用，将模块放入基地。,步骤必须制作并使用建造套件，原译误为直接制作模块。
 item.name.7_62x25mm_chemical,7.62x25mm化学弹,
 item.name.5_45x39mm_bp,5.45x39mm穿甲弹,
 item.name.5_45x39mm_horizon,5.45x39mm地平线弹,
+quest.desc.rotor_located_inside_the_sewer_in_the,转子：位于沼泽下水道内，匪徒控制的区域。,
 quest.desc.coffee_located_in_zakov_inside,咖啡粉：位于扎科夫，Roundbucks商店内。,此任务咖啡属于交易品，沿用原料与可饮咖啡的区分。
 quest.desc.pasta_located_in_zakov_inside_the,干意面：位于扎科夫，市场内的货架附近。,任务中的Pasta统一为食材名称“干意面”；保留market译作市场，避免与独立Mall地图商场混淆。
 quest.desc.cctv_camera_located_in_zakov_in_the,监控摄像头：位于扎科夫，金融办公楼的休息区。,补回financial以明确城市搜索地点。
@@ -309,10 +329,15 @@ item.name.container_scrap_material,容器：废料,容器名称沿用所收纳�
 item.name.container_scrap_meds,容器：医疗用品废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
 item.name.container_scrap_weapon,容器：枪械废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
 ui.shootingrange.glance,擦边命中,GLANCE在射击判定中为擦边，不是跳弹。
+dialogue.horizon_docks_alt,是啊，都传开了，工业区来了一帮自称“地平线”的新势力。\n既不是军队也不是匪徒，倒像是一身精良装备且心怀鬼胎的企业武装。\n他们封锁了码头，胆敢靠近的人……全都人间蒸发了。,
 npc.text.your_money_conbined_with_inventory,你的现金与库存物品的总价值过高。,保留拒绝装备援助的现金加物品估值条件，不是笼统山穷水尽。
 misc.insert.scrap_armor,护甲废料,与废料物品和对应收纳盒名称一致，非完整废弃护甲。
+misc.insert.bandit_b01_armor,匪徒B01护甲,
+misc.insert.bandit_b02_armor,匪徒B02护甲,
+misc.insert.bandit_b03_armor,匪徒B03护甲,
+misc.insert.bandit_b04_armor,匪徒B04护甲,
 skill.hunter.desc.grenade_range_flashbang_immunity_alt,手雷爆炸范围增加30%，免疫闪光弹效果，且不会受到自身手雷的伤害。,闪光免疫不只限自己的手雷，明确两类免疫范围。
-dialogue.horizon_docks_reworded,听说工业区出现了一个自称为地平线的新组织。\n他们既不是军队，也不是匪帮，而是装备精良、心怀不轨的企业人员。\n他们封锁了码头，靠近的人要么拿钱离开...要么就消失。,bad intentions已明确恶意，不是尚不清楚。
+dialogue.horizon_docks_reworded,听说工业区出现了一个自称为地平线的新组织。\n他们既不是军队，也不是匪徒，而是装备精良、心怀不轨的企业人员。\n他们封锁了码头，靠近的人要么拿钱离开...要么就消失。,bad intentions已明确恶意，不是尚不清楚。
 credits.lockit_qa,Lockit QA,Lockit是鸣谢中的机构名，不应丢失为泛称本地化QA。
 achievement.name.one_man_s_trash,他人眼中的垃圾,One Man’s Trash并非独属一人，恢复垃圾与珍宝主题。
 achievement.desc.fill_any_container_to_1000_of_a_single,在任一收纳盒中存放1000+个同类物品,single item为同一种物品，原译可误解为混合物品总量。
@@ -323,6 +348,7 @@ item.name.cassette_my_home_the_zone,磁带 - 我的家，封锁区,与同曲cred
 trade.barter.expensive_coffee_zakov,珍贵咖啡粉[扎科夫],与任务描述及同类交易原料的咖啡粉名称一致，区别饮品。
 trade.barter.pasta_zakov,干意面[扎科夫],交易标签中的Pasta统一为食材名称“干意面”，与成品“意面”区分。
 ui.death_survival_time,存活时长,死亡界面的该字段显示生存时间，不是是否生还。
+npc.text.prologue_bandit_comment,匪徒真不少，也许我能绕过去。,
 tutorial.clear_weapon_jam,武器卡壳了，快排除故障！,clear jam为排除卡壳，清膛不明确操作目的。
 settings.gameplay.auto_switch_ammo_description,当前弹药不可用时，若物品栏中某种兼容弹药的数量多于当前弹药在武器和物品栏中的总数，则自动装填储备最充足的兼容弹药。,明确比较武器中与物品栏中的当前弹药总数，不误解为必须全部耗尽。
 ammo.type.5_56x45mm_m856a1,5.56x45mm M856A1曳光弹,
@@ -335,5 +361,8 @@ npc.bark.crimson.covering_fire_1,我掩护，快上！,官方“我掩护，快�
 npc.bark.crimson.grenade_out_1,破片手雷已投出！,官方“破片手雷出手！”搭配生硬；保留破片手雷信息，改为自然的投弹通报。
 npc.bark.hunter.ally_down_2,你得付出代价。,官方“拿命来偿吧。”用语生硬；结合队友阵亡后的威胁语境，改为自然的“你得付出代价。”。
 difficulty.menu.npc_loot_unseen_fights,NPC搜刮视野外的尸体,官方“NPC搜刮视野外的战斗”动宾搭配不通；对应说明明确搜刮战败者尸体，改为“NPC搜刮视野外的尸体”。
+armor.bandit_b05_scrap_armor,匪徒B05废弃护甲,
+armor.bandit_b06_scrap_armor,匪徒B06废弃护甲,
+armor.bandit_b07_long_coat,匪徒B07长风衣,
 item.context.ux_collect,存入,
 ui.ux_toast_collect_bunker_only,只能在地堡中自动存入,
