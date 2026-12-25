@@ -67,7 +67,7 @@ def main():
     for name in ("build", "uninstall", "status"):
         commands.add_parser(name)
     install = commands.add_parser("install")
-    install.add_argument("--real-gun-names", action="store_true",
+    install.add_argument("-r", "--real-gun-names", action="store_true",
                          help="Apply optional guns.csv names to local installations only")
     for name, help_text in (("work", "Generate or resume a full translation worksheet"),
                             ("check", "Validate the current worksheet without changing patches"),

@@ -13,7 +13,7 @@ default:
 build:
     {{python}} script/cli.py build
 
-# Install both local copies. Add --real-gun-names to use real weapon names.
+# Install both local copies. Add -r or --real-gun-names to use real weapon names.
 install *options:
     {{python}} script/cli.py install {{options}}
 
