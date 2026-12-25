@@ -1,0 +1,277 @@
+﻿descriptor,text,note
+weapon.mod.tr_15_wm_stock_war_machine,AR-15 WM 개머리판 워 머신,실총 TR-15 → AR-15
+weapon.mod.tr_15_b_mag_magazine_gen_t3_desert,AR-15 B 매그 탄창 GEN T3 데저트,실총 TR-15 → AR-15
+weapon.mod.tr_15_pistol_grip,AR-15 권총 손잡이,실총 TR-15 → AR-15
+weapon.mod.batko_mkm_handguard,TAPCO SKS 총열 덮개,실총 Batko MKM → TAPCO SKS
+weapon.mod.ec_standard_stock,AK 표준 개머리판,실총 EC → AK
+weapon.mod.vs_98_5_round_magazine,SV-98 5 라운드 탄창,실총 VS-98 → SV-98
+weapon.mod.ec_standard_handguard,AK 표준 총열 덮개,실총 EC → AK
+weapon.mod.ec_series_long_barrel,AK 시리즈 롱 총열,실총 EC → AK
+weapon.mod.prk_standard_handguard,RPK 표준 총열 덮개,실총 PRK → RPK
+weapon.mod.f90_attachment_rail,P90 부착 레일,실총 F90 → P90
+weapon.mod.nc_47_long_barrel,Mk 47 롱 총열,실총 NC 47 → Mk 47
+weapon.mod.grusa_double_rail,Groza 더블 레일,실총 Grusa → Groza
+weapon.mod.g76_short_barrel,G36 숏 총열,실총 G76 → G36
+weapon.mod.fanaz_standard_pistol_grip,FAMAS 표준 권총 손잡이,실총 Fanaz → FAMAS
+weapon.mod.sha_12_long_suppressor,ASh-12 롱 소음기,실총 Sha-12 → ASh-12
+weapon.mod.n4o1_standard_stock,M4A1 표준 개머리판,실총 N4o1 → M4A1
+weapon.mod.tr_15_black_handguard,AR-15 블랙 총열 덮개,실총 TR-15 → AR-15
+weapon.mod.zz_vel_magazine,AS Val 탄창,실총 ZZ VEL → AS Val
+weapon.mod.ec_wooden_foregrip_with_rail,AK 레일 목재 손잡이,실총 EC → AK
+weapon.mod.frd_wooden_stock,SVD 목재 개머리판,실총 FRD → SVD
+weapon.mod.ec_b_mag_magazine_gen_t3_desert,AK B 매그 탄창 GEN T3 데저트,실총 EC → AK
+weapon.mod.mkm_handguard,SKS 총열 덮개,실총 MKM → SKS
+weapon.mod.ec_desert_handguard,AK 데저트 총열 덮개,실총 EC → AK
+weapon.mod.skop_standard_handguard,SCAR 표준 총열 덮개,실총 Skop → SCAR
+weapon.mod.boulder_standard_grip,Armsel Protecta 표준 손잡이,실총 Boulder → Armsel Protecta
+weapon.mod.nb5_pistol_grip,MP5 권총 손잡이,실총 NB5 → MP5
+weapon.mod.n1o_standard_stock,M1A 표준 개머리판,실총 N1o → M1A
+weapon.mod.g76_standard_stock,G36 표준 개머리판,실총 G76 → G36
+weapon.mod.fanaz_60_round_magazine,FAMAS 60-라운드 탄창,실총 Fanaz → FAMAS
+weapon.mod.tr_15_tactical_stock_grey,AR-15 전술 개머리판 그레이,실총 TR-15 → AR-15
+weapon.mod.tr_15_standard_magazine,AR-15 표준 탄창,실총 TR-15 → AR-15
+weapon.mod.tr_15_desert_pistol_grip,AR-15 데저트 권총 손잡이,실총 TR-15 → AR-15
+weapon.mod.stv_40_15_round_magazine,SVT-40 15 라운드 탄창,실총 STV-40 → SVT-40
+weapon.mod.vs_98_10_round_magazine,SV-98 10 라운드 탄창,실총 VS-98 → SV-98
+weapon.mod.ec_series_short_barrel,AK 시리즈 숏 총열,실총 EC → AK
+weapon.mod.prk_standard_grip,RPK 표준 손잡이,실총 PRK → RPK
+weapon.mod.nb5_stock,MP5 개머리판,실총 NB5 → MP5
+weapon.mod.nc_47_short_barrel,Mk 47 롱 총열,실총 NC 47 → Mk 47
+weapon.mod.grusa_single_rail,Groza 싱글 레일,실총 Grusa → Groza
+weapon.mod.edl_10_round_magazine,DVL-10 10 라운드 탄창,실총 EDL → DVL-10
+weapon.mod.sha_12_short_suppressor,ASh-12 숏 소음기,실총 Sha-12 → ASh-12
+weapon.mod.tr_15_handguard_lone_moon,AR-15 총열 덮개 론 문,실총 TR-15 → AR-15
+weapon.mod.zz_vel_handguard,AS Val 총열 덮개,실총 ZZ VEL → AS Val
+weapon.mod.ec_wooden_foregrip,AK 목재 손잡이,실총 EC → AK
+weapon.mod.frd_20_round_magazine,SVD 20 라운드 탄창,실총 FRD → SVD
+weapon.mod.ec_standard_magazine,AK 표준 탄창,실총 EC → AK
+weapon.mod.ec_handguard,AK 총열 덮개,실총 EC → AK
+weapon.mod.skop_standard_pistol_grip,SCAR 표준 권총 손잡이,실총 Skop → SCAR
+weapon.mod.bbsh_drum_magazine,PPSh 드럼 탄창,실총 BBsH → PPSh
+weapon.mod.nb153_stock,MP-153 개머리판,실총 NB153 → MP-153
+weapon.mod.g76_long_handguard_desert,G36 롱 총열 덮개 (데저트),실총 G76 → G36
+weapon.mod.fanaz_30_round_magazine,FAMAS 30-라운드 탄창,실총 Fanaz → FAMAS
+weapon.mod.tr_15_tactical_stock_desert,AR-15 전술 개머리판 데저트,실총 TR-15 → AR-15
+weapon.mod.tr_15_iron_sight,AR-15 아이언 사이트,실총 TR-15 → AR-15
+weapon.mod.n4o1_standard_pistol_grip,M4A1 표준 권총 손잡이,실총 N4o1 → M4A1
+weapon.mod.stv_40_10_round_magazine,SVT-40 10 라운드 탄창,실총 STV-40 → SVT-40
+weapon.mod.ec_stock,AK 개머리판,실총 EC → AK
+weapon.mod.stas_12_standard_stock,SPAS-12 표준 개머리판,실총 Stas 12 → SPAS-12
+weapon.mod.ec_101_tactical_magazine,AK-101 전술 탄창,실총 EC → AK
+weapon.mod.renindon_700_extended_magazine,레밍턴 700 확장 탄창,실총 Renindon 700 → 레밍턴 700
+weapon.mod.n1o_skop_magazine_50_round,M1A/SCAR 탄창 50 라운드,실총 N1o/skop → M1A/SCAR
+weapon.mod.grusa_tactical_suppressor,Groza 전술 소음기,실총 Grusa → Groza
+weapon.mod.edl_5_round_magazine,DVL-10 5 라운드 탄창,실총 EDL → DVL-10
+weapon.mod.sha_12_standard_brake,ASh-12 표준 제동기,실총 Sha-12 → ASh-12
+weapon.mod.tr_15_desert_handguard,AR-15 데저트 총열 덮개,실총 TR-15 → AR-15
+weapon.mod.zz_vel_pistol_grip,AS Val 권총 손잡이,실총 ZZ VEL → AS Val
+weapon.mod.ec_74u_handguard,AKS-74U 총열 덮개,실총 EC-74u → AKS-74U
+weapon.mod.frd_10_round_magazine,SVD 10 라운드 탄창,실총 FRD → SVD
+weapon.mod.ec_standard_pistol_grip,AK 표준 권총 손잡이,실총 EC → AK
+weapon.mod.skop_long_barrel,SCAR 롱 총열,실총 Skop → SCAR
+weapon.mod.bbsh_standard_magazine,PPSh 표준 탄창,실총 BBsH → PPSh
+weapon.mod.g76_long_handguard,G36 롱 총열 덮개,실총 G76 → G36
+weapon.mod.fanaz_20_round_magazine,FAMAS 20-라운드 탄창,실총 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_green,AR-15 개머리판 KTR 그린,실총 TR-15 → AR-15
+weapon.mod.tr_15_handguard_tnr_mt16,AR-15 총열 덮개 TNR mt16,실총 TR-15 → AR-15
+weapon.mod.sector_50_rounds_magazine,KRISS 벡터 50 라운드 탄창,실총 Sector → KRISS 벡터
+weapon.mod.tr_15_muzzle_brake,AR-15 총구제동기,실총 TR-15 → AR-15
+weapon.mod.stv_40_handguard,SVT-40 총열 덮개,실총 STV-40 → SVT-40
+weapon.mod.stas_12_attachment_rail,SPAS-12 부착 레일,실총 Stas 12 → SPAS-12
+weapon.mod.ec_101_standard_magazine,AK-101 표준 탄창,실총 EC → AK
+weapon.mod.renindon_700_clip_magazine,레밍턴 700 클립 탄창,실총 Renindon 700 → 레밍턴 700
+weapon.mod.nb5_30_round_magazine,MP5 30 라운드 탄창,실총 NB5 → MP5
+weapon.mod.n1o_skop_magazine_30_round,M1A/SCAR 탄창 30 라운드,실총 N1o/skop → M1A/SCAR
+weapon.mod.grusa_tactical_barrel,Groza 전술 총열,실총 Grusa → Groza
+weapon.mod.edl_pistol_grip,DVL-10 권총 손잡이,실총 EDL → DVL-10
+weapon.mod.sha_12_standard_sight,ASh-12 표준 사이트,실총 Sha-12 → ASh-12
+weapon.mod.tr_15_b_mag_magazine_gen_t3_green,AR-15 B 매그 탄창 GEN T3 그린,실총 TR-15 → AR-15
+weapon.mod.tr_15_lyua_c_handguard,AR-15 LYUA-C 총열 덮개,실총 TR-15 → AR-15
+weapon.mod.frd_advanced_handguard,SVD 고급 총열 덮개,실총 FRD → SVD
+weapon.mod.ec_b_mag_magazine_gen_t3,AK B 매그 탄창 GEN T3,실총 EC → AK
+weapon.mod.skop_short_barrel,SCAR 숏 총열,실총 Skop → SCAR
+weapon.mod.bb_91_30_round_magazine,PP-91 30 라운드 탄창,실총 BB 91 → PP-91
+weapon.mod.nb153_handguard,MP-153 총열 덮개,실총 NB153 → MP-153
+weapon.mod.grusa_50_round_magazine,Groza 50 라운드 탄창,실총 Grusa → Groza
+weapon.mod.g76_short_handguard_desert,G36 숏 총열 덮개 (데저트),실총 G76 → G36
+weapon.mod.fanaz_advanced_rail,FAMAS 고급 레일,실총 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_black,AR-15 개머리판 KTR 블랙,실총 TR-15 → AR-15
+weapon.mod.tr_15_handguard_kv_rail,AR-15 총열 덮개 KV-레일,실총 TR-15 → AR-15
+weapon.mod.sector_21_rounds_magazine,KRISS 벡터 21 라운드 탄창,실총 Sector → KRISS 벡터
+weapon.mod.n4o1_long_barrel,M4A1 롱 총열,실총 N4o1 → M4A1
+weapon.mod.frd_grip_stock,SVD 손잡이 개머리판,실총 FRD → SVD
+weapon.mod.mkm_35_round_magazine,SKS 35 라운드 탄창,실총 MKM → SKS
+weapon.mod.ec_handguard_pentagoon,AK 총열 덮개 펜타군,실총 EC → AK
+weapon.mod.skop_stock,SCAR 개머리판,실총 Skop → SCAR
+weapon.mod.boulder_6_round_magazine,Armsel Protecta 6 라운드 탄창,실총 Boulder → Armsel Protecta
+weapon.mod.nb5_20_round_magazine,MP5 20 라운드 탄창,실총 NB5 → MP5
+weapon.mod.n1o_skop_magazine_20_round,M1A/SCAR 탄창 20 라운드,실총 N1o/skop → M1A/SCAR
+weapon.mod.grusa_short_barrel,Groza 숏 총열,실총 Grusa → Groza
+weapon.mod.sha_12_20_round_magazine,ASh-12 20 라운드 탄창,실총 Sha-12 → ASh-12
+weapon.mod.tr_15_b_mag_magazine_gen_t3,AR-15 B 매그 탄창 GEN T3,실총 TR-15 → AR-15
+weapon.mod.n4o1_standard_handguard,M4A1 표준 총열 덮개,실총 N4o1 → M4A1
+weapon.mod.ec_stock_yuas,AK 개머리판 YUAS,실총 EC → AK
+weapon.mod.frd_polymer_handguard,SVD 고분자 총열 덮개,실총 FRD → SVD
+weapon.mod.ec_60_round_magazine,AK 60 라운드 탄창,실총 EC → AK
+weapon.mod.ec_tacto_savv_pistol_grip_desert,AK Tacto SAVV 권총 손잡이 데저트,실총 EC → AK
+weapon.mod.prk_standard_stock,RPK 표준 개머리판,실총 PRK → RPK
+weapon.mod.bb_91_20_round_magazine,PP-91 20 라운드 탄창,실총 BB 91 → PP-91
+weapon.mod.nozin_modern_stock,모신나강 최신형 개머리판,실총 Nozin → 모신나강
+weapon.mod.grusa_30_round_magazine,Groza 30 라운드 탄창,실총 Grusa → Groza
+weapon.mod.g76_short_handguard,G36 숏 총열 덮개,실총 G76 → G36
+weapon.mod.fanaz_attachment_rail,FAMAS 부착 레일,실총 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_desert,AR-15 개머리판 KTR 데저트,실총 TR-15 → AR-15
+weapon.mod.tr_15_handguard_cak_xru,AR-15 총열 덮개 CAK XRU,실총 TR-15 → AR-15
+weapon.mod.n4o1_short_barrel,M4A1 숏 총열,실총 N4o1 → M4A1
+weapon.mod.frd_modern_stock,SVD 최신형 개머리판,실총 FRD → SVD
+weapon.mod.ec74_iron_sight,AK-74 아이언 사이트,실총 EC74 → AK-74
+weapon.mod.mkm_20_round_magazine,SKS 20 라운드 탄창,실총 MKM → SKS
+weapon.mod.ec_handguard_aggrexxor,AK 총열 덮개 어그레서,실총 EC → AK
+weapon.mod.skop_standard_stock,SCAR 표준 개머리판,실총 Skop → SCAR
+weapon.mod.boulder_12_round_magazine,Armsel Protecta 12 라운드 탄창,실총 Boulder → Armsel Protecta
+weapon.mod.nb5_handguard,MP5 총열 덮개,실총 NB5 → MP5
+weapon.mod.n1o_modern_stock,M1A 최신형 개머리판,실총 N1o → M1A
+weapon.mod.g76_advanced_stock,G36 고급 개머리판,실총 G76 → G36
+weapon.mod.sha_12_10_round_magazine,ASh-12 10 라운드 탄창,실총 Sha-12 → ASh-12
+weapon.mod.tr_15_extended_magazine,AR-15 확장 탄창,실총 TR-15 → AR-15
+weapon.mod.tr_15_green_pistol_grip,AR-15 녹색 권총 손잡이,실총 TR-15 → AR-15
+weapon.mod.frd_wooden_handguard,SVD 목재 총열 덮개,실총 FRD → SVD
+weapon.mod.ec_handguard_thukov_desert,AK 총열 덮개 Thukov 데저트,실총 EC → AK
+weapon.mod.ec_tacto_savv_pistol_grip,AK Tacto SAVV 권총 손잡이,실총 EC → AK
+weapon.mod.prk_drum_magazine,RPK 드럼 탄창,실총 PRK → RPK
+weapon.mod.bb_91_handguard,PP-91 총열 덮개,실총 BB 91 → PP-91
+weapon.mod.nozin_wooden_stock,모신나강 목재 개머리판,실총 Nozin → 모신나강
+weapon.mod.grusa_20_round_magazine,Groza 20 라운드 탄창,실총 Grusa → Groza
+weapon.mod.g76_long_barrel,G36 롱 총열,실총 G76 → G36
+weapon.mod.tr_15_stock,AR-15 개머리판,실총 TR-15 → AR-15
+weapon.mod.tr_15_green_handguard,AR-15 녹색 총열 덮개,실총 TR-15 → AR-15
+weapon.mod.zz_vel_30_round_magazine,AS Val 30 라운드 탄창,실총 ZZ VEL → AS Val
+weapon.mod.ets_stock,APS 개머리판,실총 ETS → APS
+weapon.mod.frd_polymer_stock,SVD 고분자 개머리판,실총 FRD → SVD
+weapon.mod.mkm_10_round_magazine,SKS 10 라운드 탄창,실총 MKM → SKS
+weapon.mod.ec_handguard_thukov,AK 총열 덮개 Thukov,실총 EC → AK
+weapon.mod.skop_long_handguard,SCAR 롱 총열 덮개,실총 Skop → SCAR
+weapon.mod.boulder_attachment_rail,Armsel Protecta 부착 레일,실총 Boulder → Armsel Protecta
+weapon.mod.nb5_standard_handguard,MP5 표준 총열 덮개,실총 NB5 → MP5
+weapon.mod.n1o_archangel_stock,M1A 아크엔젤 개머리판,실총 N1o → M1A
+weapon.ec_101,AK-101,실총 EC 101 → AK-101
+weapon.santa_ec_74,산타 AK-74,실총 EC 74 → AK-74
+weapon.nb5,MP5,실총 NB5 → MP5
+weapon.edl,DVL-10,실총 EDL → DVL-10
+weapon.frd,SVD,실총 FRD → SVD
+weapon.bbsh_41,PPSh-41,실총 BBsH 41 → PPSh-41
+weapon.n4o1,M4A1,실총 N4o1 → M4A1
+weapon.wintar_bk,VSS 빈토레즈,실총 Wintar BK → VSS 빈토레즈
+weapon.ecm,AKM,실총 ECM → AKM
+weapon.skop_l,SCAR-L,실총 Skop L → SCAR-L
+weapon.g_76,G36,실총 G 76 → G36
+weapon.tus_34,TOZ-34,실총 Tus 34 → TOZ-34
+weapon.marauder_700_modern,레밍턴 700 현대형,실총 Marauder 700 → 레밍턴 700
+weapon.nozin_makant,모신나강,실총 Nozin Makant → 모신나강
+weapon.sha_12,ASh-12,실총 Sha-12 → ASh-12
+weapon.stas_12,SPAS-12,실총 Stas 12 → SPAS-12
+weapon.bb_19_moose,PP-19 비존,실총 BB 19 MOOSE → PP-19 비존
+weapon.grusa_4,Groza-4,실총 Grusa 4 → Groza-4
+weapon.vrizz_sector_45_acp,KRISS 벡터 .45 ACP,실총 VRIZZ Sector → KRISS 벡터
+weapon.ec_74,AK-74,실총 EC 74 → AK-74
+weapon.mp_133,MP-133,실총 MP 133 → MP-133
+weapon.fanaz,FAMAS,실총 Fanaz → FAMAS
+weapon.stv_40,SVT-40,실총 STV-40 → SVT-40
+weapon.boulder,Armsel Protecta,실총 Boulder → Armsel Protecta
+weapon.pn_pokarov,마카로프 PM,실총 PN Pokarov → 마카로프 PM
+weapon.ets,APS,실총 ETS → APS
+weapon.spyder,스콜피온,실총 Spyder → 스콜피온
+weapon.f90,P90,실총 F90 → P90
+weapon.vlok_17,글록 17,실총 Vlok 17 → 글록 17
+weapon.pp_kokarev,토카레프 TT-33,실총 PP Kokarev → 토카레프 TT-33
+weapon.prk_16,RPK-16,실총 PRK 16 → RPK-16
+weapon.nb_153,MP-153,실총 NB 153 → MP-153
+weapon.atv_40,AVT-40,실총 ATV-40 → AVT-40
+weapon.vs_98,SV-98,실총 VS-98 → SV-98
+weapon.bb_91_kerr,PP-91 케드르,실총 BB 91 KERR → PP-91 케드르
+weapon.n1o,M1A,실총 N1o → M1A
+weapon.vrizz_sector_9x19mm,KRISS 벡터 9×19 mm,실총 VRIZZ Sector → KRISS 벡터
+weapon.ec_74u,AKS-74U,실총 EC 74U → AKS-74U
+weapon.skop_h,SCAR-H,실총 Skop H → SCAR-H
+weapon.rp_57,FN Five-seveN,실총 RP 57 → FN Five-seveN
+weapon.batko_mkm,TAPCO SKS,실총 Batko MKM → TAPCO SKS
+weapon.marauder_700,레밍턴 700,실총 Marauder 700 → 레밍턴 700
+weapon.nc_47_chimera,Mk 47 키메라,실총 NC 47 → Mk 47
+weapon.zz_vel,AS Val,실총 ZZ VEL → AS Val
+weapon.mkm,SKS,실총 MKM → SKS
+weapon.grusa_1,Groza-1,실총 Grusa 1 → Groza-1
+weapon.vnp,UMP,실총 VNP → UMP
+item.name.n45o1,M45A1,실총 N45O1 → M45A1
+item.name.apar,ADAR,실총 APAR → ADAR
+item.name.ec_12,AK-12,실총 EC 12 → AK-12
+item.name.ec_15,AK-15,실총 EC 15 → AK-15
+item.name.ec_308,AK-308,실총 EC 308 → AK-308
+item.name.cc12,AA-12,실총 CC12 → AA-12
+item.name.pmk,PKM,실총 PMK → PKM
+item.name.cc12_5_round_magazine,AA-12 5 라운드 탄창,실총 CC12 → AA-12
+item.name.cc12_10_round_magazine,AA-12 10 라운드 탄창,실총 CC12 → AA-12
+item.name.cc12_drum_magazine,AA-12 드럼 탄창,실총 CC12 → AA-12
+item.name.apar_wooden_stock,ADAR 목재 개머리판,실총 APAR → ADAR
+item.name.apar_modern_stock,ADAR 최신 개머리판,실총 APAR → ADAR
+item.name.apar_wooden_handguard,ADAR 목재 총열 덮개,실총 APAR → ADAR
+item.name.ec_12_standard_stock,AK-12 표준 개머리판,실총 EC → AK
+item.name.carret_n82,바렛 M82,실총 Carret N82 → 바렛 M82
+item.name.carret_n82_10_round_magazine,바렛 M82 10 라운드 탄창,실총 Carret N82 → 바렛 M82
+item.name.carret_n82_5_round_magazine,바렛 M82 5 라운드 탄창,실총 Carret N82 → 바렛 M82
+weapon.name.paiga_12,Saiga-12,실총 Paiga-12 → Saiga-12
+item.name.paiga_12_5_round_magazine,Saiga-12 5발 탄창,실총 Paiga-12 → Saiga-12
+item.name.paiga_12_10_round_magazine,Saiga-12 10발 탄창,실총 Paiga-12 → Saiga-12
+item.name.paiga_12_20_round_magazine,Saiga-12 20발 탄창,실총 Paiga-12 → Saiga-12
+item.name.paiga_12_polymer_handguard,Saiga-12 폴리머 핸드가드,실총 Paiga-12 → Saiga-12
+item.name.paiga_12_short_handguard,Saiga-12 짧은 핸드가드,실총 Paiga-12 → Saiga-12
+item.name.paiga_12_tactical_handguard,Saiga-12 전술 핸드가드,실총 Paiga-12 → Saiga-12
+item.name.paiga_12_long_handguard,Saiga-12 긴 핸드가드,실총 Paiga-12 → Saiga-12
+weapon.name.oug,AUG,실총 OUG → AUG
+weapon.name.oug_9x19mm,AUG 9×19 mm,실총 OUG → AUG
+item.name.oug_30_round_magazine,AUG 30발 탄창,실총 OUG → AUG
+item.name.oug_30_round_desert_magazine,AUG 30발 사막 탄창,실총 OUG → AUG
+item.name.oug_60_round_magazine,AUG 60발 탄창,실총 OUG → AUG
+item.name.oug_foregrip,AUG 전면 그립,실총 OUG → AUG
+item.name.oug_green_stock,AUG 녹색 스톡,실총 OUG → AUG
+item.name.oug_desert_stock,AUG 사막 스톡,실총 OUG → AUG
+item.name.oug_black_stock,AUG 검정 스톡,실총 OUG → AUG
+item.name.oug_default_handguard,AUG 기본 핸드가드,실총 OUG → AUG
+item.name.oug_handguard,AUG 핸드가드,실총 OUG → AUG
+item.name.oug_scope,AUG 스코프,실총 OUG → AUG
+weapon.name.np9_9x19mm,MP9 9×19 mm,실총 NP9 → MP9
+weapon.name.np9_45acp,MP9 .45 ACP,실총 NP9 → MP9
+item.name.np9_20_round_magazine,MP9 20발 탄창,실총 NP9 → MP9
+item.name.np9_30_round_magazine,MP9 30발 탄창,실총 NP9 → MP9
+item.name.np9_40_round_magazine,MP9 40발 탄창,실총 NP9 → MP9
+item.name.rotking_bbsh,로트킹 PPSh,실총 BBsH → PPSh
+item.name.commander_voss_ec_74,지휘관 보스 AK-74,실총 EC 74 → AK-74
+misc.32.paiga_12_20_round_magazine_item_name,Saiga-12 20발 탄창,실총 Paiga-12 → Saiga-12
+misc.32.paiga_12_tactical_handguard_item_name,Saiga-12 전술 총열 덮개,실총 Paiga-12 → Saiga-12
+misc.insert.rs_25,SR-25,실총 RS 25 → SR-25
+weapon.mod.tr_15_handguard_macpul_n_lok,AR-15 총열 덮개 Macpul N-LOK,실총 TR-15 → AR-15
+weapon.mod.tr_15_stock_macpul_psr,AR-15 개머리판 Macpul PSR,실총 TR-15 → AR-15
+weapon.mod.tr_15_ergo_pistol_grip_desert,AR-15 ergo 권총 손잡이 사막 위장형,실총 TR-15 → AR-15
+weapon.mod.tr_15_b_mag_40_round_magazine_desert,AR-15 B mag 사막 위장 40발 탄창,실총 TR-15 → AR-15
+weapon.rp_2000,FN F2000,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_polymer_stock,FN F2000 고분자 개머리판,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_scope,FN F2000 조준경,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_default_handguard,FN F2000 기본 총열 덮개,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_rail_handguard,FN F2000 레일 총열 덮개,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_desert_tactical_stock,FN F2000 사막 위장 전술 개머리판,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_skeleton_stock,FN F2000 스켈레톤 개머리판,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_exo_shell_stock,FN F2000 엑소-셸 개머리판,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_quad_rail_handguard,FN F2000 쿼드 레일 총열 덮개,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_shroud_handguard,FN F2000 슈라우드 총열 덮개,실총 RP 2000 → FN F2000
+weapon.mod.rp_2000_heat_sink_handguard,FN F2000 히트 싱크 총열 덮개,실총 RP 2000 → FN F2000
+weapon.mod.tr_15_smoked_magazine,AR-15 반투명 탄창,실총 TR-15 → AR-15
+weapon.mod.tr_15_windowed_45_round_magazine,AR-15 잔탄 확인창이 있는 45발 탄창,실총 TR-15 → AR-15
+weapon.9e_91,9A-91,실총 9E-91 → 9A-91
+weapon.ec_9,AK-9,실총 EC 9 → AK-9
+weapon.sp_3nb,SR-3MP,실총 SP-3NB → SR-3MP
+weapon.zz_vel_heavy,AS Val 중량형,실총 ZZ VEL → AS Val
+weapon.mod.9e_91_20_round_magazine,9A-91 20발 탄창,실총 9E-91 → 9A-91
+weapon.mod.zz_vel_heavy_rail_handguard,AS Val 중량형 레일 총열 덮개,실총 ZZ VEL → AS Val
+weapon.mod.9e_91_rail_handguard,9A-91 레일 총열 덮개,실총 9E-91 → 9A-91
+weapon.mod.zz_vel_30_round_polymer_magazine,AS Val 30발 폴리머 탄창,실총 ZZ VEL → AS Val
+weapon.mod.zz_vel_heavy_tactical_handguard,AS Val 중량형 전술 총열 덮개,실총 ZZ VEL → AS Val
+weapon.ec_74u_shturm,AKS-74U Shturm,실총 EC 74U → AKS-74U
