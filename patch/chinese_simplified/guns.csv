@@ -159,7 +159,7 @@ weapon.santa_ec_74,圣诞版 AK-74,原型 EC 74 → AK-74
 weapon.nb5,MP5,原型 NB5 → MP5
 weapon.edl,DVL-10,原型 EDL → DVL-10
 weapon.frd,SVD,原型 FRD → SVD
-weapon.bbsh_41,PPSh-41 波波沙,BBsH 41 对应 PPSh-41，按中文军史资料中型号在前、俗称在后的写法，保留 41 以区别腐王版。实名模式下型号和别称用空格分隔，省略引号。
+weapon.bbsh_41,波波沙,BBsH 41 对应 PPSh-41。简中物品名采用通称波波沙，与波波沙弹鼓、波波沙标准弹匣和腐王波波沙一致。
 weapon.n4o1,M4A1,原型 N4o1 → M4A1
 weapon.wintar_bk,VSS,Wintar BK 对应 VSS。中文 FPS 玩家通常直接用型号，省去存在多种译法的 Vintorez 别名。
 weapon.ecm,AKM,原型 ECM → AKM
