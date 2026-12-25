@@ -1,0 +1,277 @@
+﻿descriptor,text,note
+weapon.mod.tr_15_wm_stock_war_machine,AR-15 WM 槍托戰爭機器,原型 TR-15 → AR-15
+weapon.mod.tr_15_b_mag_magazine_gen_t3_desert,AR-15 B型彈匣 GEN T3 沙漠色,原型 TR-15 → AR-15
+weapon.mod.tr_15_pistol_grip,AR-15 握把,原型 TR-15 → AR-15
+weapon.mod.batko_mkm_handguard,TAPCO SKS 護木,原型 Batko MKM → TAPCO SKS
+weapon.mod.ec_standard_stock,AK 標準槍托,原型 EC → AK
+weapon.mod.vs_98_5_round_magazine,SV-98 5發彈匣,原型 VS-98 → SV-98
+weapon.mod.ec_standard_handguard,AK 標準護木,原型 EC → AK
+weapon.mod.ec_series_long_barrel,AK 系列長槍管,原型 EC → AK
+weapon.mod.prk_standard_handguard,RPK 標準護木,原型 PRK → RPK
+weapon.mod.f90_attachment_rail,P90 配件導軌,原型 F90 → P90
+weapon.mod.nc_47_long_barrel,Mk 47 長槍管,原型 NC 47 → Mk 47
+weapon.mod.grusa_double_rail,雷電雙導軌,原型 Grusa → 雷電
+weapon.mod.g76_short_barrel,G36 短槍管,原型 G76 → G36
+weapon.mod.fanaz_standard_pistol_grip,FAMAS 標準握把,原型 Fanaz → FAMAS
+weapon.mod.sha_12_long_suppressor,ASh-12 長消音器,原型 Sha-12 → ASh-12
+weapon.mod.n4o1_standard_stock,M4A1 標準槍托,原型 N4o1 → M4A1
+weapon.mod.tr_15_black_handguard,AR-15 黑色護木,原型 TR-15 → AR-15
+weapon.mod.zz_vel_magazine,AS Val「巨浪」 彈匣,原型 ZZ VEL → AS Val「巨浪」
+weapon.mod.ec_wooden_foregrip_with_rail,AK 木製前握把帶導軌,原型 EC → AK
+weapon.mod.frd_wooden_stock,SVD 木製槍托,原型 FRD → SVD
+weapon.mod.ec_b_mag_magazine_gen_t3_desert,AK B型彈匣 GEN T3 沙漠色,原型 EC → AK
+weapon.mod.mkm_handguard,SKS 護木,原型 MKM → SKS
+weapon.mod.ec_desert_handguard,AK 沙漠護木,原型 EC → AK
+weapon.mod.skop_standard_handguard,SCAR 標準護木,原型 Skop → SCAR
+weapon.mod.boulder_standard_grip,Armsel Protecta 標準握把,原型 Boulder → Armsel Protecta
+weapon.mod.nb5_pistol_grip,MP5 握把,原型 NB5 → MP5
+weapon.mod.n1o_standard_stock,M1A 標準槍托,原型 N1o → M1A
+weapon.mod.g76_standard_stock,G36 標準槍托,原型 G76 → G36
+weapon.mod.fanaz_60_round_magazine,FAMAS 60發彈匣,原型 Fanaz → FAMAS
+weapon.mod.tr_15_tactical_stock_grey,AR-15 戰術槍托 灰色,原型 TR-15 → AR-15
+weapon.mod.tr_15_standard_magazine,AR-15 標準彈匣,原型 TR-15 → AR-15
+weapon.mod.tr_15_desert_pistol_grip,AR-15 沙漠握把,原型 TR-15 → AR-15
+weapon.mod.stv_40_15_round_magazine,SVT-40 15發彈匣,原型 STV-40 → SVT-40
+weapon.mod.vs_98_10_round_magazine,SV-98 10發彈匣,原型 VS-98 → SV-98
+weapon.mod.ec_series_short_barrel,AK 系列短槍管,原型 EC → AK
+weapon.mod.prk_standard_grip,RPK 標準握把,原型 PRK → RPK
+weapon.mod.nb5_stock,MP5 槍托,原型 NB5 → MP5
+weapon.mod.nc_47_short_barrel,Mk 47 短槍管,原型 NC 47 → Mk 47
+weapon.mod.grusa_single_rail,雷電單導軌,原型 Grusa → 雷電
+weapon.mod.edl_10_round_magazine,DVL-10 10發彈匣,原型 EDL → DVL-10
+weapon.mod.sha_12_short_suppressor,ASh-12 短消音器,原型 Sha-12 → ASh-12
+weapon.mod.tr_15_handguard_lone_moon,AR-15 護木 孤月,原型 TR-15 → AR-15
+weapon.mod.zz_vel_handguard,AS Val「巨浪」 護木,原型 ZZ VEL → AS Val「巨浪」
+weapon.mod.ec_wooden_foregrip,AK 木製前握把,原型 EC → AK
+weapon.mod.frd_20_round_magazine,SVD 20發彈匣,原型 FRD → SVD
+weapon.mod.ec_standard_magazine,AK 標準彈匣,原型 EC → AK
+weapon.mod.ec_handguard,AK 護木,原型 EC → AK
+weapon.mod.skop_standard_pistol_grip,SCAR 標準握把,原型 Skop → SCAR
+weapon.mod.bbsh_drum_magazine,波波沙 鼓形彈匣,原型 BBsH → 波波沙
+weapon.mod.nb153_stock,MP-153 槍托,原型 NB153 → MP-153
+weapon.mod.g76_long_handguard_desert,G36 長護木 (沙漠),原型 G76 → G36
+weapon.mod.fanaz_30_round_magazine,FAMAS 30發彈匣,原型 Fanaz → FAMAS
+weapon.mod.tr_15_tactical_stock_desert,AR-15 戰術槍托 沙漠,原型 TR-15 → AR-15
+weapon.mod.tr_15_iron_sight,AR-15 機械瞄具,原型 TR-15 → AR-15
+weapon.mod.n4o1_standard_pistol_grip,M4A1 標準握把,原型 N4o1 → M4A1
+weapon.mod.stv_40_10_round_magazine,SVT-40 10發彈匣,原型 STV-40 → SVT-40
+weapon.mod.ec_stock,AK 槍托,原型 EC → AK
+weapon.mod.stas_12_standard_stock,SPAS-12 標準槍托,原型 Stas 12 → SPAS-12
+weapon.mod.ec_101_tactical_magazine,AK-101 戰術彈匣,原型 EC → AK
+weapon.mod.renindon_700_extended_magazine,雷明頓 700 延長彈匣,原型 Renindon 700 → 雷明頓 700
+weapon.mod.n1o_skop_magazine_50_round,M1A/SCAR 50發彈匣,原型 N1o/skop → M1A/SCAR
+weapon.mod.grusa_tactical_suppressor,雷電戰術消音器,原型 Grusa → 雷電
+weapon.mod.edl_5_round_magazine,DVL-10 5發彈匣,原型 EDL → DVL-10
+weapon.mod.sha_12_standard_brake,ASh-12 標準制退器,原型 Sha-12 → ASh-12
+weapon.mod.tr_15_desert_handguard,AR-15 沙漠護木,原型 TR-15 → AR-15
+weapon.mod.zz_vel_pistol_grip,AS Val「巨浪」 握把,原型 ZZ VEL → AS Val「巨浪」
+weapon.mod.ec_74u_handguard,AKS-74U 護木,原型 EC-74u → AKS-74U
+weapon.mod.frd_10_round_magazine,SVD 10發彈匣,原型 FRD → SVD
+weapon.mod.ec_standard_pistol_grip,AK 標準握把,原型 EC → AK
+weapon.mod.skop_long_barrel,SCAR 長槍管,原型 Skop → SCAR
+weapon.mod.bbsh_standard_magazine,波波沙標準彈匣,原型 BBsH → 波波沙
+weapon.mod.g76_long_handguard,G36 長護木,原型 G76 → G36
+weapon.mod.fanaz_20_round_magazine,FAMAS 20發彈匣,原型 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_green,AR-15 槍托 KTR 綠色,原型 TR-15 → AR-15
+weapon.mod.tr_15_handguard_tnr_mt16,AR-15 護木 TNR mt16,原型 TR-15 → AR-15
+weapon.mod.sector_50_rounds_magazine,維克托 50發彈匣,原型 Sector → 維克托
+weapon.mod.tr_15_muzzle_brake,AR-15 槍口制退器,原型 TR-15 → AR-15
+weapon.mod.stv_40_handguard,SVT-40 護木,原型 STV-40 → SVT-40
+weapon.mod.stas_12_attachment_rail,SPAS-12 配件導軌,原型 Stas 12 → SPAS-12
+weapon.mod.ec_101_standard_magazine,AK-101 標準彈匣,原型 EC → AK
+weapon.mod.renindon_700_clip_magazine,雷明頓 700 夾式彈匣,原型 Renindon 700 → 雷明頓 700
+weapon.mod.nb5_30_round_magazine,MP5 30發彈匣,原型 NB5 → MP5
+weapon.mod.n1o_skop_magazine_30_round,M1A/SCAR 30發彈匣,原型 N1o/skop → M1A/SCAR
+weapon.mod.grusa_tactical_barrel,雷電戰術槍管,原型 Grusa → 雷電
+weapon.mod.edl_pistol_grip,DVL-10 握把,原型 EDL → DVL-10
+weapon.mod.sha_12_standard_sight,ASh-12 標準瞄具,原型 Sha-12 → ASh-12
+weapon.mod.tr_15_b_mag_magazine_gen_t3_green,AR-15 B型彈匣 GEN T3 綠色,原型 TR-15 → AR-15
+weapon.mod.tr_15_lyua_c_handguard,AR-15 LYUA-C 護木,原型 TR-15 → AR-15
+weapon.mod.frd_advanced_handguard,SVD 高級護木,原型 FRD → SVD
+weapon.mod.ec_b_mag_magazine_gen_t3,AK B型彈匣 GEN T3,原型 EC → AK
+weapon.mod.skop_short_barrel,SCAR 短槍管,原型 Skop → SCAR
+weapon.mod.bb_91_30_round_magazine,PP-91 30發彈匣,原型 BB 91 → PP-91
+weapon.mod.nb153_handguard,MP-153 護木,原型 NB153 → MP-153
+weapon.mod.grusa_50_round_magazine,雷電 50發彈匣,原型 Grusa → 雷電
+weapon.mod.g76_short_handguard_desert,G36 短護木 (沙漠),原型 G76 → G36
+weapon.mod.fanaz_advanced_rail,FAMAS 高級導軌,原型 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_black,AR-15 槍托 KTR 黑色,原型 TR-15 → AR-15
+weapon.mod.tr_15_handguard_kv_rail,AR-15 護木 KV-導軌,原型 TR-15 → AR-15
+weapon.mod.sector_21_rounds_magazine,維克托 21發彈匣,原型 Sector → 維克托
+weapon.mod.n4o1_long_barrel,M4A1 長槍管,原型 N4o1 → M4A1
+weapon.mod.frd_grip_stock,SVD 握把槍托,原型 FRD → SVD
+weapon.mod.mkm_35_round_magazine,SKS 35發彈匣,原型 MKM → SKS
+weapon.mod.ec_handguard_pentagoon,AK 護木 Pentagoon,原型 EC → AK
+weapon.mod.skop_stock,SCAR 槍托,原型 Skop → SCAR
+weapon.mod.boulder_6_round_magazine,Armsel Protecta 6發彈匣,原型 Boulder → Armsel Protecta
+weapon.mod.nb5_20_round_magazine,MP5 20發彈匣,原型 NB5 → MP5
+weapon.mod.n1o_skop_magazine_20_round,M1A/SCAR 20發彈匣,原型 N1o/skop → M1A/SCAR
+weapon.mod.grusa_short_barrel,雷電短槍管,原型 Grusa → 雷電
+weapon.mod.sha_12_20_round_magazine,ASh-12 20發彈匣,原型 Sha-12 → ASh-12
+weapon.mod.tr_15_b_mag_magazine_gen_t3,AR-15 B型彈匣 GEN T3,原型 TR-15 → AR-15
+weapon.mod.n4o1_standard_handguard,M4A1 標準護木,原型 N4o1 → M4A1
+weapon.mod.ec_stock_yuas,AK 槍托 YUAS,原型 EC → AK
+weapon.mod.frd_polymer_handguard,SVD 聚合物護木,原型 FRD → SVD
+weapon.mod.ec_60_round_magazine,AK 60發彈匣,原型 EC → AK
+weapon.mod.ec_tacto_savv_pistol_grip_desert,AK Tacto SAVV 握把 沙漠,原型 EC → AK
+weapon.mod.prk_standard_stock,RPK 標準槍托,原型 PRK → RPK
+weapon.mod.bb_91_20_round_magazine,PP-91 20發彈匣,原型 BB 91 → PP-91
+weapon.mod.nozin_modern_stock,莫辛-納甘現代槍托,原型 Nozin → 莫辛-納甘
+weapon.mod.grusa_30_round_magazine,雷電 30發彈匣,原型 Grusa → 雷電
+weapon.mod.g76_short_handguard,G36 短護木,原型 G76 → G36
+weapon.mod.fanaz_attachment_rail,FAMAS 配件導軌,原型 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_desert,AR-15 槍托 KTR 沙漠,原型 TR-15 → AR-15
+weapon.mod.tr_15_handguard_cak_xru,AR-15 護木 CAK XRU,原型 TR-15 → AR-15
+weapon.mod.n4o1_short_barrel,M4A1 短槍管,原型 N4o1 → M4A1
+weapon.mod.frd_modern_stock,SVD 現代槍托,原型 FRD → SVD
+weapon.mod.ec74_iron_sight,AK-74 機械瞄具,原型 EC74 → AK-74
+weapon.mod.mkm_20_round_magazine,SKS 20發彈匣,原型 MKM → SKS
+weapon.mod.ec_handguard_aggrexxor,AK 護木 Aggrexxor,原型 EC → AK
+weapon.mod.skop_standard_stock,SCAR 標準槍托,原型 Skop → SCAR
+weapon.mod.boulder_12_round_magazine,Armsel Protecta 12發彈匣,原型 Boulder → Armsel Protecta
+weapon.mod.nb5_handguard,MP5 護木,原型 NB5 → MP5
+weapon.mod.n1o_modern_stock,M1A 現代槍托,原型 N1o → M1A
+weapon.mod.g76_advanced_stock,G36 高級槍托,原型 G76 → G36
+weapon.mod.sha_12_10_round_magazine,ASh-12 10發彈匣,原型 Sha-12 → ASh-12
+weapon.mod.tr_15_extended_magazine,AR-15 延長彈匣,原型 TR-15 → AR-15
+weapon.mod.tr_15_green_pistol_grip,AR-15 綠色握把,原型 TR-15 → AR-15
+weapon.mod.frd_wooden_handguard,SVD 木製護木,原型 FRD → SVD
+weapon.mod.ec_handguard_thukov_desert,AK 護木 Thukov 沙漠,原型 EC → AK
+weapon.mod.ec_tacto_savv_pistol_grip,AK Tacto SAVV 握把,原型 EC → AK
+weapon.mod.prk_drum_magazine,RPK 鼓形彈匣,原型 PRK → RPK
+weapon.mod.bb_91_handguard,PP-91 護木,原型 BB 91 → PP-91
+weapon.mod.nozin_wooden_stock,莫辛-納甘木製槍托,原型 Nozin → 莫辛-納甘
+weapon.mod.grusa_20_round_magazine,雷電 20發彈匣,原型 Grusa → 雷電
+weapon.mod.g76_long_barrel,G36 長槍管,原型 G76 → G36
+weapon.mod.tr_15_stock,AR-15 槍托,原型 TR-15 → AR-15
+weapon.mod.tr_15_green_handguard,AR-15 綠色護木,原型 TR-15 → AR-15
+weapon.mod.zz_vel_30_round_magazine,AS Val「巨浪」 30發彈匣,原型 ZZ VEL → AS Val「巨浪」
+weapon.mod.ets_stock,APS 槍托,原型 ETS → APS
+weapon.mod.frd_polymer_stock,SVD 聚合物槍托,原型 FRD → SVD
+weapon.mod.mkm_10_round_magazine,SKS 10發彈匣,原型 MKM → SKS
+weapon.mod.ec_handguard_thukov,AK 護木 Thukov,原型 EC → AK
+weapon.mod.skop_long_handguard,SCAR 長護木,原型 Skop → SCAR
+weapon.mod.boulder_attachment_rail,Armsel Protecta 配件導軌,原型 Boulder → Armsel Protecta
+weapon.mod.nb5_standard_handguard,MP5 標準護木,原型 NB5 → MP5
+weapon.mod.n1o_archangel_stock,M1A 天使槍托,原型 N1o → M1A
+weapon.ec_101,AK-101,原型 EC 101 → AK-101
+weapon.santa_ec_74,聖誕版 AK-74,原型 EC 74 → AK-74
+weapon.nb5,MP5,原型 NB5 → MP5
+weapon.edl,DVL-10,原型 EDL → DVL-10
+weapon.frd,SVD,原型 FRD → SVD
+weapon.bbsh_41,波波沙 PPSh-41,原型 BBsH 41 → 波波沙 PPSh-41
+weapon.n4o1,M4A1,原型 N4o1 → M4A1
+weapon.wintar_bk,VSS「絞絲機」,原型 Wintar BK → VSS「絞絲機」
+weapon.ecm,AKM,原型 ECM → AKM
+weapon.skop_l,SCAR-L,原型 Skop L → SCAR-L
+weapon.g_76,G36,原型 G 76 → G36
+weapon.tus_34,TOZ-34,原型 Tus 34 → TOZ-34
+weapon.marauder_700_modern,雷明頓 700 現代型,原型 Marauder 700 → 雷明頓 700
+weapon.nozin_makant,莫辛-納甘,原型 Nozin Makant → 莫辛-納甘
+weapon.sha_12,ASh-12,原型 Sha-12 → ASh-12
+weapon.stas_12,SPAS-12,原型 Stas 12 → SPAS-12
+weapon.bb_19_moose,PP-19「野牛」,原型 BB 19 MOOSE → PP-19「野牛」
+weapon.grusa_4,雷電-4,原型 Grusa 4 → 雷電-4
+weapon.vrizz_sector_45_acp,維克托 .45 ACP,原型 VRIZZ Sector → 維克托
+weapon.ec_74,AK-74,原型 EC 74 → AK-74
+weapon.mp_133,MP-133,原型 MP 133 → MP-133
+weapon.fanaz,FAMAS,原型 Fanaz → FAMAS
+weapon.stv_40,SVT-40,原型 STV-40 → SVT-40
+weapon.boulder,Armsel Protecta,原型 Boulder → Armsel Protecta
+weapon.pn_pokarov,馬卡洛夫 PM,原型 PN Pokarov → 馬卡洛夫 PM
+weapon.ets,APS,原型 ETS → APS
+weapon.spyder,蠍式,原型 Spyder → 蠍式
+weapon.f90,P90,原型 F90 → P90
+weapon.vlok_17,格洛克 17,原型 Vlok 17 → 格洛克 17
+weapon.pp_kokarev,托卡列夫 TT-33,原型 PP Kokarev → 托卡列夫 TT-33
+weapon.prk_16,RPK-16,原型 PRK 16 → RPK-16
+weapon.nb_153,MP-153,原型 NB 153 → MP-153
+weapon.atv_40,AVT-40,原型 ATV-40 → AVT-40
+weapon.vs_98,SV-98,原型 VS-98 → SV-98
+weapon.bb_91_kerr,PP-91「雪松」,原型 BB 91 KERR → PP-91「雪松」
+weapon.n1o,M1A,原型 N1o → M1A
+weapon.vrizz_sector_9x19mm,維克托 9×19 mm,原型 VRIZZ Sector → 維克托
+weapon.ec_74u,AKS-74U,原型 EC 74U → AKS-74U
+weapon.skop_h,SCAR-H,原型 Skop H → SCAR-H
+weapon.rp_57,FN Five-seveN,原型 RP 57 → FN Five-seveN
+weapon.batko_mkm,TAPCO SKS,原型 Batko MKM → TAPCO SKS
+weapon.marauder_700,雷明頓 700,原型 Marauder 700 → 雷明頓 700
+weapon.nc_47_chimera,Mk 47「奇美拉」,原型 NC 47 → Mk 47
+weapon.zz_vel,AS Val「巨浪」,原型 ZZ VEL → AS Val「巨浪」
+weapon.mkm,SKS,原型 MKM → SKS
+weapon.grusa_1,雷電-1,原型 Grusa 1 → 雷電-1
+weapon.vnp,UMP,原型 VNP → UMP
+item.name.n45o1,M45A1,原型 N45O1 → M45A1
+item.name.apar,ADAR,原型 APAR → ADAR
+item.name.ec_12,AK-12,原型 EC 12 → AK-12
+item.name.ec_15,AK-15,原型 EC 15 → AK-15
+item.name.ec_308,AK-308,原型 EC 308 → AK-308
+item.name.cc12,AA-12,原型 CC12 → AA-12
+item.name.pmk,PKM,原型 PMK → PKM
+item.name.cc12_5_round_magazine,AA-12 5 發彈匣,原型 CC12 → AA-12
+item.name.cc12_10_round_magazine,AA-12 10 發彈匣,原型 CC12 → AA-12
+item.name.cc12_drum_magazine,AA-12 鼓型彈匣,原型 CC12 → AA-12
+item.name.apar_wooden_stock,ADAR 木製槍托,原型 APAR → ADAR
+item.name.apar_modern_stock,ADAR 現代槍托,原型 APAR → ADAR
+item.name.apar_wooden_handguard,ADAR 木製護木,原型 APAR → ADAR
+item.name.ec_12_standard_stock,AK-12 標準槍托,原型 EC → AK
+item.name.carret_n82,巴雷特 M82,原型 Carret N82 → 巴雷特 M82
+item.name.carret_n82_10_round_magazine,巴雷特 M82 10 發彈匣,原型 Carret N82 → 巴雷特 M82
+item.name.carret_n82_5_round_magazine,巴雷特 M82 5 發彈匣,原型 Carret N82 → 巴雷特 M82
+weapon.name.paiga_12,Saiga-12,原型 Paiga-12 → Saiga-12
+item.name.paiga_12_5_round_magazine,Saiga-12 5 發彈匣,原型 Paiga-12 → Saiga-12
+item.name.paiga_12_10_round_magazine,Saiga-12 10 發彈匣,原型 Paiga-12 → Saiga-12
+item.name.paiga_12_20_round_magazine,Saiga-12 20 發彈匣,原型 Paiga-12 → Saiga-12
+item.name.paiga_12_polymer_handguard,Saiga-12 聚合物護木,原型 Paiga-12 → Saiga-12
+item.name.paiga_12_short_handguard,Saiga-12 短護木,原型 Paiga-12 → Saiga-12
+item.name.paiga_12_tactical_handguard,Saiga-12 戰術護木,原型 Paiga-12 → Saiga-12
+item.name.paiga_12_long_handguard,Saiga-12 長護木,原型 Paiga-12 → Saiga-12
+weapon.name.oug,AUG,原型 OUG → AUG
+weapon.name.oug_9x19mm,AUG 9×19 mm,原型 OUG → AUG
+item.name.oug_30_round_magazine,AUG 30 發彈匣,原型 OUG → AUG
+item.name.oug_30_round_desert_magazine,AUG 30 發沙漠彈匣,原型 OUG → AUG
+item.name.oug_60_round_magazine,AUG 60 發彈匣,原型 OUG → AUG
+item.name.oug_foregrip,AUG 前握把,原型 OUG → AUG
+item.name.oug_green_stock,AUG 綠色槍托,原型 OUG → AUG
+item.name.oug_desert_stock,AUG 沙漠槍托,原型 OUG → AUG
+item.name.oug_black_stock,AUG 黑色槍托,原型 OUG → AUG
+item.name.oug_default_handguard,AUG 預設護木,原型 OUG → AUG
+item.name.oug_handguard,AUG 護木,原型 OUG → AUG
+item.name.oug_scope,AUG 瞄準鏡,原型 OUG → AUG
+weapon.name.np9_9x19mm,MP9 9×19 mm,原型 NP9 → MP9
+weapon.name.np9_45acp,MP9 .45 ACP,原型 NP9 → MP9
+item.name.np9_20_round_magazine,MP9 20 發彈匣,原型 NP9 → MP9
+item.name.np9_30_round_magazine,MP9 30 發彈匣,原型 NP9 → MP9
+item.name.np9_40_round_magazine,MP9 40發彈匣,原型 NP9 → MP9
+item.name.rotking_bbsh,腐王波波沙,原型 BBsH → 波波沙
+item.name.commander_voss_ec_74,沃斯指揮官 AK-74,原型 EC 74 → AK-74
+misc.32.paiga_12_20_round_magazine_item_name,Saiga-12的20發彈匣,原型 Paiga-12 → Saiga-12
+misc.32.paiga_12_tactical_handguard_item_name,Saiga-12戰術護木,原型 Paiga-12 → Saiga-12
+misc.insert.rs_25,SR-25,原型 RS 25 → SR-25
+weapon.mod.tr_15_handguard_macpul_n_lok,AR-15 Macpul N-LOK護木,原型 TR-15 → AR-15
+weapon.mod.tr_15_stock_macpul_psr,AR-15 Macpul PSR槍托,原型 TR-15 → AR-15
+weapon.mod.tr_15_ergo_pistol_grip_desert,AR-15沙漠色人體工學握把,原型 TR-15 → AR-15
+weapon.mod.tr_15_b_mag_40_round_magazine_desert,AR-15沙漠色B型40發彈匣,原型 TR-15 → AR-15
+weapon.rp_2000,FN F2000,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_polymer_stock,FN F2000聚合物槍托,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_scope,FN F2000瞄準鏡,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_default_handguard,FN F2000原廠護木,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_rail_handguard,FN F2000導軌護木,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_desert_tactical_stock,FN F2000沙漠色戰術槍托,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_skeleton_stock,FN F2000鏤空槍托,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_exo_shell_stock,FN F2000外殼式槍托,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_quad_rail_handguard,FN F2000四面導軌護木,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_shroud_handguard,FN F2000包覆式護木,原型 RP 2000 → FN F2000
+weapon.mod.rp_2000_heat_sink_handguard,FN F2000散熱護木,原型 RP 2000 → FN F2000
+weapon.mod.tr_15_smoked_magazine,AR-15燻黑彈匣,原型 TR-15 → AR-15
+weapon.mod.tr_15_windowed_45_round_magazine,AR-15開窗式45發彈匣,原型 TR-15 → AR-15
+weapon.9e_91,9A-91,原型 9E-91 → 9A-91
+weapon.ec_9,AK-9,原型 EC 9 → AK-9
+weapon.sp_3nb,SR-3MP,原型 SP-3NB → SR-3MP
+weapon.zz_vel_heavy,AS Val「巨浪」重型版,原型 ZZ VEL → AS Val「巨浪」
+weapon.mod.9e_91_20_round_magazine,9A-91 20發彈匣,原型 9E-91 → 9A-91
+weapon.mod.zz_vel_heavy_rail_handguard,AS Val「巨浪」重型版導軌護木,原型 ZZ VEL → AS Val「巨浪」
+weapon.mod.9e_91_rail_handguard,9A-91導軌護木,原型 9E-91 → 9A-91
+weapon.mod.zz_vel_30_round_polymer_magazine,AS Val「巨浪」 30發聚合物彈匣,原型 ZZ VEL → AS Val「巨浪」
+weapon.mod.zz_vel_heavy_tactical_handguard,AS Val「巨浪」重型版戰術護木,原型 ZZ VEL → AS Val「巨浪」
+weapon.ec_74u_shturm,AKS-74U「風暴」,原型 EC 74U → AKS-74U
