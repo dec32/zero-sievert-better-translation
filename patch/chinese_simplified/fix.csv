@@ -8,10 +8,10 @@ npc.networker,中间人,依据角色自述的人脉、情报与委托撮合职�
 npc.the_networker,中间人,依据角色自述的人脉、情报与委托撮合职责，将联络员统一改称中间人；相关提示同步称呼。
 npc.engineer_volkov,工程师 沃尔科夫,工程师是称谓而非姓名组成部分，去除误用的姓名间隔号。
 item.desc.to_use_this_repair_kit_put_the_weapon,将武器装备到主武器栏位，然后右键点击维修工具并选择使用，即可修理武器。,补明右键点击维修工具，而不是武器；保留主武器栏位的操作条件。
-stats.boss_lazar,首领：拉扎尔,统计页的 Boss 前缀未译，按同组 stats.boss_valentin 的“首领：”统一称谓和标点，保留角色名。
-stats.boss_arman,首领：阿尔曼,统计页的 Boss 前缀未译，按同组 stats.boss_valentin 的“首领：”统一称谓和标点，保留角色名。
-stats.boss_orel,首领：奥廖尔,统计页的 Boss 前缀未译，按同组 stats.boss_valentin 的“首领：”统一称谓和标点，保留角色名。
-stats.boss_kibba,首领：肌霸,统计页的 Boss 前缀未译，按同组 stats.boss_valentin 的“首领：”统一称谓和标点，保留角色名。
+stats.boss_lazar,Boss：拉扎尔,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
+stats.boss_arman,Boss：阿尔曼,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
+stats.boss_orel,Boss：奥廖尔,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
+stats.boss_kibba,Boss：肌霸,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
 stats.total_mutants_killed,猎杀突变体,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
 trade.trader.sniper_rifle_and_dmr,狙击枪和精准步枪,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 base.upgrade.building_kit_ammo_1,建造套件: 制弹机1,此处对应 Ammo producer 模块「制弹机」，用模块名标明制作条件或套件用途，避免与成品弹药混淆。
@@ -267,7 +267,7 @@ achievement.name.cannibal,食人者,Cannibal与舔舐伤口不是同义名称。
 achievement.name.aliens_exist,外星人确实存在,补译原本未本地化的成就标题。
 achievement.name.maxed_out_sniper,登峰造极：狙击枪,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 achievement.desc.kill_50_animals,击杀50只动物,animals不泛指所有变异体，恢复动物类别。
-achievement.desc.defeat_kibba_the_boss_of_the_mall,击杀商场首领肌霸,原译只标注地点，漏掉 the boss of the mall 的首领身份。补为“商场首领”，保留角色名和击杀要求。
+achievement.desc.defeat_kibba_the_boss_of_the_mall,击杀商场 Boss 肌霸,原译只标注地点，补出 the boss of the mall 的身份，按玩家用语写作商场 Boss。
 achievement.desc.heal_bleed_heal_hp_at_10hp_or_less,在生命不超过10时止血或恢复生命,不是使用任意医疗用品都满足条件，应明确治疗出血或生命。
 achievement.desc.hold_less_than_10_roubles_at_once,持有少于10卢布,less than 10不包含10，原译不超过包含边界。
 achievement.desc.reach_maximum_level_for_sniper,狙击枪技能达到等级上限,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
@@ -367,6 +367,9 @@ item.name.container_scrap_material,容器：废料,容器名称沿用所收纳�
 item.name.container_scrap_meds,容器：医疗用品废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
 item.name.container_scrap_weapon,容器：枪械废料,容器名称沿用所收纳废料的实际物品名称，避免误解为完整废弃物。
 ui.shootingrange.glance,擦边命中,GLANCE在射击判定中为擦边，不是跳弹。
+stats.boss_valentin,Boss：瓦伦丁,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
+stats.boss_devil,Boss：恶魔,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
+stats.boss_commander_voss,Boss：沃斯指挥官,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
 dialogue.horizon_docks_alt,是啊，都传开了，工业区来了一帮自称“地平线”的新势力。\n既不是军队也不是匪徒，倒像是一身精良装备且心怀鬼胎的企业武装。\n他们封锁了码头，胆敢靠近的人……全都人间蒸发了。,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 npc.text.your_money_conbined_with_inventory,你的现金与库存物品的总价值过高。,保留拒绝装备援助的现金加物品估值条件，不是笼统山穷水尽。
 misc.insert.scrap_armor,护甲废料,与废料物品和对应收纳盒名称一致，非完整废弃护甲。
@@ -379,7 +382,7 @@ dialogue.horizon_docks_reworded,听说工业区出现了一个自称为地平线
 credits.lockit_qa,Lockit QA,Lockit是鸣谢中的机构名，不应丢失为泛称本地化QA。
 achievement.name.one_man_s_trash,他人眼中的垃圾,One Man’s Trash并非独属一人，恢复垃圾与珍宝主题。
 achievement.desc.fill_any_container_to_1000_of_a_single,在任一收纳盒中存放1000+个同类物品,single item为同一种物品，原译可误解为混合物品总量。
-achievement.desc.own_each_of_the_bosses_unique_armors,集齐所有首领的专属护甲,原译保留了英文 Boss。按 ui.ux_c3_boss 的“首领”统一称谓，“集齐所有”保留 each 的收集要求。
+achievement.desc.own_each_of_the_bosses_unique_armors,集齐所有 Boss 的专属护甲,保留 Boss 并统一中英文间距，用“集齐所有”表达 each 的收集要求。
 item.context.detach_suppressor,卸下消音器,suppressor是消音器，不是所有枪口配件。
 ui.shootingrange.green_is_with_mastery,绿色表示应用枪械精通加成,补明绿色对比线代表枪械精通加成。
 ui.position_already_occupied,该位置已被占用！,某个位置占用不等于所有配件位已满。
@@ -399,6 +402,7 @@ npc.bark.crimson.flank_1,我绕远点包抄。,官方“正在外线包抄。”
 npc.bark.crimson.covering_fire_1,我掩护，快上！,官方“我掩护，快动！”中的“快动”不合中文战斗喊话习惯；结合掩护队友推进语境改为“快上”。
 npc.bark.crimson.grenade_out_1,破片手雷已投出！,官方“破片手雷出手！”搭配生硬；保留破片手雷信息，改为自然的投弹通报。
 npc.bark.hunter.ally_down_2,你得付出代价。,官方“拿命来偿吧。”用语生硬；结合队友阵亡后的威胁语境，改为自然的“你得付出代价。”。
+difficulty.menu.tooltip.difficult_ai,开启后，人类敌人将发挥全部训练水准；关闭后，除 Boss 外的所有人类敌人都会降低两个训练等级（如大师降为专家、老手降为新兵），不仅更难发现和追踪你、听觉变差，反应也更慢，没法迅速抓住你的破绽。仅对更改后新刷出的敌人生效。,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
 difficulty.menu.npc_loot_unseen_fights,NPC搜刮视野外的尸体,官方“NPC搜刮视野外的战斗”动宾搭配不通；对应说明明确搜刮战败者尸体，改为“NPC搜刮视野外的尸体”。
 skill.hunter.desc.thick_skin,被突变体咬中时不再减速，受到的伤害降低25%，且每次被咬都会向突变体反弹其一半的基础伤害。,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
 armor.crimson_cpr_r_recon_rig,深红公司 CPR-R 侦察战术背心,CPR-R/N/H/X 与 CPR-0 至 3 属于同一阵营，沿用旧款护甲的「深红公司」前缀和型号间距，避免把赤红误认成另一阵营。
@@ -407,7 +411,10 @@ armor.crimson_cpr_h_heavy_plate,深红公司 CPR-H 重型插板甲,CPR-R/N/H/X �
 armor.bandit_b05_scrap_armor,匪徒B05废弃护甲,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 armor.bandit_b06_scrap_armor,匪徒B06废弃护甲,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
 armor.bandit_b07_long_coat,匪徒B07长风衣,Bandit 在阵营和击杀统计中称「匪徒」，此处指同一阵营，避免与强盗或匪帮混用。
+stats.boss_dvornik,Boss：德沃尔尼克,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
 armor.crimson_cpr_x_executive_rig,深红公司 CPR-X 高管战术背心,CPR-R/N/H/X 与 CPR-0 至 3 属于同一阵营，沿用旧款护甲的「深红公司」前缀和型号间距，避免把赤红误认成另一阵营。
+stats.boss_korsak,Boss：科尔萨克,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
+stats.boss_kell,Boss：克尔,击杀统计统一用玩家常说的 Boss 和中文全角冒号，消除同页前缀与标点混用，保留角色名。
 modules_description.ammo_l1,每天一箱弹药废料\n可制作更多种类的弹药,scrap ammo 是材料「弹药废料」，模块按箱产出；仅写弹药箱容易被理解为可用弹药。
 modules_description.ammo_l2,每天产出的弹药废料为1级的1.5倍\n可制作更多种类的弹药,scrap ammo 是材料「弹药废料」，模块按箱产出；仅写弹药箱容易被理解为可用弹药。
 modules_description.ammo_l3,每天产出的弹药废料为1级的2倍\n可制作更多种类的弹药,scrap ammo 是材料「弹药废料」，模块按箱产出；仅写弹药箱容易被理解为可用弹药。
@@ -422,6 +429,13 @@ quest.desc.nw_the_fisherman,"我弟弟帕沙每年冬天都在那个水库钓鱼
 quest.desc.nw_naughty_list,"从郊外回来的人都在说山里的铃声，还有那些想拿什么就拿什么然后逃走的红色小东西。
 它们背后有个大家伙。猎人们叫它坎卜斯。如果足迹没错，它的巢穴在西边山上的岩石里。
 杀了它。把它的铃铛带给我，好让我知道事情办完了。报酬丰厚，它袋子里的东西归你。",Outskirts 对应地图「郊外」，电站外围容易与另一地点 The Perimeter（外围防线）混淆。
+ui.ux_diff_health_bars_desc,当敌人血条设置为自动（默认）时，此项决定敌人受到伤害后是否显示血条数秒。该设置的开和关会覆盖此项。Boss 始终显示血条。,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
+ui.ux_boss_bar_desc,突袭中，看到 Boss 后，屏幕底部会显示带有其名字的血条。,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
+ui.saves_kills_bosses_many,[N] 个 Boss,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
+ui.saves_kills_bosses_one,1 个 Boss,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
+ui.ux_boss_bar,Boss 血条,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。“血条”与同页的敌人血条设置统一。
+ui.ux_c3_boss,Boss,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
+ui.ux_c3_bosses_killed,击杀 Boss,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
 quest.desc.nw_liquidators_roll,"同志！当年给核电站善后的清理人都戴着剂量计牌，每个人都有。牌子会记住主人受过的每一次剂量。
 他们死后，同伴把他们葬在墙下的一块墓地里，把每个人的牌子挂在他的墓碑上。从来没人读过那些牌子。你能想象吗？
 给我带三块来。最早挖的那几排受的辐射最重，那些我最想要。绝妙的数据！
@@ -434,6 +448,8 @@ quest.desc.nw_ice_cores,"那座水库以前是核电站的冷却池。2017年核
 明天再来，我还要两根。",这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
 base.module.desc.scrap_daily_l4,每天产出更多普通废料、枪械废料和护甲废料\n可在狩猎期间分解物品，获得的物品减少25%,产出物对应 trade.barter.scrap_weapon 和同名容器的「枪械废料」，避免把武器废料当成另一种材料。
 item.context.ux_collect,存入,Collect 在这里把物品放进储存空间，「领取」会把转移方向说反，按钮和自动存入提示需一致。
+ui.ux_pda_rec_bosses,Boss,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
 ui.ux_pda_rec_mutants,突变体,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
 ui.ux_toast_collect_bunker_only,只能在地堡中自动存入,Collect 在这里把物品放进储存空间，「领取」会把转移方向说反，按钮和自动存入提示需一致。
 map.desc.ux_power_plant,扎科夫变成这样，全是因为核电站出的那件事,这里指 map.area.cnpp 对应的核电站，统一地图与任务中的地点名称，避免将电厂理解为另一处设施。
+ui.ws_pick_why_zs_plus,新增 Boss、突袭事件、卡牌游戏，以及基地里的贵宾区。该模组有单独的安装程序：请按照说明中的步骤操作。,这里指战斗中的特殊敌人，按简中玩家习惯统一称 Boss，与剧情中的阵营首领区分。
