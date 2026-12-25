@@ -1,5 +1,5 @@
 ﻿descriptor,text,note
-weapon.mod.tr_15_wm_stock_war_machine,AR-15「战争机器」枪托,原型 TR-15 → AR-15
+weapon.mod.tr_15_wm_stock_war_machine,AR-15 战争机器枪托,原型 TR-15 → AR-15。实名模式下型号和别称用空格分隔，省略引号。
 weapon.mod.tr_15_b_mag_magazine_gen_t3_desert,AR-15 B 沙色弹匣 GEN T3,原型 TR-15 → AR-15
 weapon.mod.tr_15_pistol_grip,AR-15 手枪式握把,原型 TR-15 → AR-15。pistol grip 指长枪等武器的手枪式握把，补“式”以免误解为手枪配件。
 weapon.mod.batko_mkm_handguard,TAPCO SKS 护木,原型 Batko MKM → TAPCO SKS
@@ -40,7 +40,7 @@ weapon.mod.nc_47_short_barrel,Mk47 短枪管,NC 47 枪管沿用 Mk47 Mutant 的�
 weapon.mod.grusa_single_rail,Groza 单导轨,Grusa 系列配件沿用 Groza-1 和 Groza-4 的共同名称 Groza，原文未限定具体型号。
 weapon.mod.edl_10_round_magazine,DVL-10 10发弹匣,原型 EDL → DVL-10
 weapon.mod.sha_12_short_suppressor,ASh-12 短消音器,原型 Sha-12 → ASh-12
-weapon.mod.tr_15_handguard_lone_moon,AR-15「孤月」 护木,原型 TR-15 → AR-15
+weapon.mod.tr_15_handguard_lone_moon,AR-15 孤月护木,原型 TR-15 → AR-15。实名模式下型号和别称用空格分隔，省略引号。
 weapon.mod.zz_vel_handguard,AS VAL 护木,ZZ VEL 对应 AS VAL“巨浪”。配件用型号 AS VAL，保留重型版或容量等区别。
 weapon.mod.ec_wooden_foregrip,AK 木质前握把,原型 EC → AK
 weapon.mod.frd_20_round_magazine,SVD 20发弹匣,原型 FRD → SVD
@@ -153,13 +153,13 @@ weapon.mod.ec_handguard_thukov,AK Thukov 护木,原型 EC → AK
 weapon.mod.skop_long_handguard,SCAR 长护木,原型 Skop → SCAR
 weapon.mod.boulder_attachment_rail,Protecta 导轨,Boulder 配件在 w_mod.json 中归为 mod_protecta 系列，沿用 Protecta 霰弹枪的型号。
 weapon.mod.nb5_standard_handguard,MP5 标准护木,原型 NB5 → MP5
-weapon.mod.n1o_archangel_stock,M1A「大天使」 枪托,原型 N1o → M1A
+weapon.mod.n1o_archangel_stock,M1A 大天使枪托,原型 N1o → M1A。实名模式下型号和别称用空格分隔，省略引号。
 weapon.ec_101,AK-101,原型 EC 101 → AK-101
 weapon.santa_ec_74,圣诞版 AK-74,原型 EC 74 → AK-74
 weapon.nb5,MP5,原型 NB5 → MP5
 weapon.edl,DVL-10,原型 EDL → DVL-10
 weapon.frd,SVD,原型 FRD → SVD
-weapon.bbsh_41,PPSh-41“波波沙”,BBsH 41 对应 PPSh-41，按中文军史资料中型号在前、俗称在后的写法，保留 41 以区别腐王版。
+weapon.bbsh_41,PPSh-41 波波沙,BBsH 41 对应 PPSh-41，按中文军史资料中型号在前、俗称在后的写法，保留 41 以区别腐王版。实名模式下型号和别称用空格分隔，省略引号。
 weapon.n4o1,M4A1,原型 N4o1 → M4A1
 weapon.wintar_bk,VSS,Wintar BK 对应 VSS。中文 FPS 玩家通常直接用型号，省去存在多种译法的 Vintorez 别名。
 weapon.ecm,AKM,原型 ECM → AKM
@@ -170,7 +170,7 @@ weapon.marauder_700_modern,雷明顿 700 现代型,原型 Marauder 700 → 雷�
 weapon.nozin_makant,莫辛-纳甘,原型 Nozin Makant → 莫辛-纳甘
 weapon.sha_12,ASh-12,原型 Sha-12 → ASh-12
 weapon.stas_12,SPAS-12,原型 Stas 12 → SPAS-12
-weapon.bb_19_moose,PP-19“野牛”,原型 BB 19 MOOSE → PP-19“野牛”
+weapon.bb_19_moose,PP-19 野牛,原型 BB 19 MOOSE → PP-19 野牛。实名模式下型号和别称用空格分隔，省略引号。
 weapon.grusa_4,Groza-4,Grusa 4 对应 Groza-4。中文资料有“闪电”“雷电”等译法，采用玩家熟悉的 Groza 并保留型号数字。
 weapon.vrizz_sector_45_acp,维克托 .45 ACP,原型 VRIZZ Sector → 维克托
 weapon.ec_74,AK-74,原型 EC 74 → AK-74
@@ -188,7 +188,7 @@ weapon.prk_16,RPK-16,原型 PRK 16 → RPK-16
 weapon.nb_153,MP-153,原型 NB 153 → MP-153
 weapon.atv_40,AVT-40,原型 ATV-40 → AVT-40
 weapon.vs_98,SV-98,原型 VS-98 → SV-98
-weapon.bb_91_kerr,PP-91“雪松”,原型 BB 91 KERR → PP-91“雪松”
+weapon.bb_91_kerr,PP-91 雪松,原型 BB 91 KERR → PP-91 雪松。实名模式下型号和别称用空格分隔，省略引号。
 weapon.n1o,M1A,原型 N1o → M1A
 weapon.vrizz_sector_9x19mm,维克托 9×19 mm,原型 VRIZZ Sector → 维克托
 weapon.ec_74u,AKS-74U,原型 EC 74U → AKS-74U
@@ -197,7 +197,7 @@ weapon.rp_57,FN57,RP 57 对应 FN Five-seveN，采用《CS:GO》国服武器页�
 weapon.batko_mkm,TAPCO SKS,原型 Batko MKM → TAPCO SKS
 weapon.marauder_700,雷明顿 700,原型 Marauder 700 → 雷明顿 700
 weapon.nc_47_chimera,Mk47 Mutant,NC 47 CHIMERA 对应 Mk47 Mutant。CHIMERA 是对原型名称的改写，按《绝地求生》中文武器表还原全名。
-weapon.zz_vel,AS VAL“巨浪”,ZZ VEL 对应 AS VAL，本作中文攻略常用“巨浪”。同时保留型号，便于区分 VSS。
+weapon.zz_vel,AS VAL 巨浪,ZZ VEL 对应 AS VAL，本作中文攻略常用“巨浪”。同时保留型号，便于区分 VSS。实名模式下型号和别称用空格分隔，省略引号。
 weapon.mkm,SKS,原型 MKM → SKS
 weapon.grusa_1,Groza-1,Grusa 1 对应 Groza-1。中文资料有“闪电”“雷电”等译法，采用玩家熟悉的 Groza 并保留型号数字。
 weapon.vnp,UMP45,VNP 对应 ump_1，游戏数据指定 .45 ACP。采用中文玩家常用的 UMP45 以明确口径。
@@ -268,10 +268,10 @@ weapon.mod.tr_15_windowed_45_round_magazine,AR-15开窗45发弹匣,原型 TR-15 
 weapon.9e_91,9A-91,原型 9E-91 → 9A-91
 weapon.ec_9,AK-9,原型 EC 9 → AK-9
 weapon.sp_3nb,SR-3MP,原型 SP-3NB → SR-3MP
-weapon.zz_vel_heavy,AS VAL“巨浪”重型版,ZZ VEL Heavy 是游戏中的重型变体，沿用 AS VAL“巨浪”，保留重型版区别。
+weapon.zz_vel_heavy,AS VAL 巨浪重型版,ZZ VEL Heavy 是游戏中的重型变体，沿用 AS VAL 巨浪，保留重型版区别。实名模式下型号和别称用空格分隔，省略引号。
 weapon.mod.9e_91_20_round_magazine,9A-91 20发弹匣,原型 9E-91 → 9A-91
 weapon.mod.zz_vel_heavy_rail_handguard,AS VAL重型版导轨护木,ZZ VEL 对应 AS VAL“巨浪”。配件用型号 AS VAL，保留重型版或容量等区别。
 weapon.mod.9e_91_rail_handguard,9A-91导轨护木,原型 9E-91 → 9A-91
 weapon.mod.zz_vel_30_round_polymer_magazine,AS VAL 30发聚合物弹匣,ZZ VEL 对应 AS VAL“巨浪”。配件用型号 AS VAL，保留重型版或容量等区别。
 weapon.mod.zz_vel_heavy_tactical_handguard,AS VAL重型版战术护木,ZZ VEL 对应 AS VAL“巨浪”。配件用型号 AS VAL，保留重型版或容量等区别。
-weapon.ec_74u_shturm,AKS-74U“风暴”,原型 EC 74U → AKS-74U
+weapon.ec_74u_shturm,AKS-74U 风暴,原型 EC 74U → AKS-74U。实名模式下型号和别称用空格分隔，省略引号。
