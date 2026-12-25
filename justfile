@@ -13,9 +13,9 @@ default:
 build:
     {{python}} script/cli.py build
 
-# Rebuild and install the combined mod into both mods/ and vm/mods/.
-install:
-    {{python}} script/cli.py install
+# Install both local copies. Add --real-gun-names to use real weapon names.
+install *options:
+    {{python}} script/cli.py install {{options}}
 
 # Remove BetterTrans from both local mod directories without rebuilding.
 uninstall:

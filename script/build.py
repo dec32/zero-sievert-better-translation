@@ -9,7 +9,8 @@ import shutil
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from localization import GAME_FIELDS, inspect_translation, load_languages, write_csv
+from localization import (GAME_FIELDS, TRANSLATION_FIELDS, inspect_translation,
+                          load_languages, read_csv, render_rows, write_csv)
 
 
 def mod_id():
@@ -200,9 +201,27 @@ def installation_targets(project):
     return game, targets
 
 
-def install(project):
+def gun_name_overlays(project, translations):
+    for data in translations:
+        locale = data["locale"]
+        path = project.root / "patch" / locale / "guns.csv"
+        if not path.exists():
+            continue
+        overrides = []
+        for row in read_csv(path, TRANSLATION_FIELDS):
+            if not row["text"].strip() or not row["note"].strip():
+                raise ValueError(f"{path}: {row['descriptor']}: missing gun name or mapping note")
+            overrides.append({"Descriptor": row["descriptor"], "Text": row["text"]})
+        rows = render_rows(overrides, data["final"])
+        if locale == "chinese_simplified":
+            rows = format_chinese_rows(rows)
+        yield f"{locale}.csv", rows
+
+
+def install(project, *, real_gun_names=False):
     game, targets = installation_targets(project)
     result = build(project)
+    overlays = dict(gun_name_overlays(project, result["translations"])) if real_gun_names else {}
     stage = Path(tempfile.mkdtemp(prefix=".zsbt-install-", dir=game))
     replacements = []
     try:
@@ -210,6 +229,8 @@ def install(project):
             target.parent.mkdir(parents=True, exist_ok=True)
             source = stage / f"mod-{index}"
             shutil.copytree(result["packages"][0]["target"], source)
+            for filename, rows in overlays.items():
+                write_csv(source / filename, GAME_FIELDS, rows)
             preserve_workshop_metadata(target / "meta.ini", source / "meta.ini")
             replacements.append((source, target))
     except Exception:

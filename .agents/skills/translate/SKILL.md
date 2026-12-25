@@ -5,6 +5,10 @@ description: Translate missing ZERO Sievert game text, proofread existing transl
 
 ## Open the worksheet
 
+Optional real gun names are maintained separately in `patch/<lang>/guns.csv`.
+Keep model mappings in the note column. The worksheet and `just patch` only
+manage base translations. See [installation](../../../docs/build-installation.md#installation-and-recovery).
+
 1. Identify the requested language and scope; use `TARGET_LANG` from `.env` when
    no language is specified. Run `just status` to locate missing text, stale fills,
    and existing worksheets. When translating Chinese or Spanish, read

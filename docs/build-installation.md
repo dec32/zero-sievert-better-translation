@@ -71,6 +71,12 @@ registrations, with spaced arguments, one offset per line, and JSON-escaped stri
 
 ## Installation and recovery
 
+Use `just install --real-gun-names` to apply optional `patch/<lang>/guns.csv`
+overrides to both local installations. These files use `descriptor,text,note`
+and take precedence over base fixes and fills. Languages without a file keep
+their base text. Run `just install` again to restore the default names.
+The worksheet, release tree and ZIP always use the base translations.
+
 `just install` builds once and installs the mod folder into both runtime locations:
 
 - `<GAME_DIR>/mods/BetterTrans/`

@@ -64,8 +64,11 @@ def print_report(project, data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("build", "install", "uninstall", "status"):
+    for name in ("build", "uninstall", "status"):
         commands.add_parser(name)
+    install = commands.add_parser("install")
+    install.add_argument("--real-gun-names", action="store_true",
+                         help="Apply optional guns.csv names to local installations only")
     for name, help_text in (("work", "Generate or resume a full translation worksheet"),
                             ("check", "Validate the current worksheet without changing patches"),
                             ("patch", "Confirm the complete worksheet and save clean fix/fill diffs")):
@@ -104,7 +107,14 @@ def main():
             from steam_metadata import sync as sync_metadata
             sync_metadata(project, "push")
         else:
-            result = release.release(project, args.target) if args.command == "release" else getattr(build, args.command)(project)
+            if args.command == "release":
+                result = release.release(project, args.target)
+            elif args.command == "install":
+                result = build.install(project, real_gun_names=args.real_gun_names)
+                if args.real_gun_names:
+                    print("Installed with real gun names.")
+            else:
+                result = build.build(project)
             for data in result["translations"]:
                 print_report(replace(project, locale=data["locale"]), data)
             print(f"Release: {result['target']}\nArchive: {result['archive']}")

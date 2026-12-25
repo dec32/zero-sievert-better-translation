@@ -373,6 +373,30 @@ class WorksheetTests(unittest.TestCase):
         self.assertFalse((self.root / "patch/japanese").exists())
         self.assertFalse((self.root / "work/japanese/work.csv").exists())
 
+    def test_real_names_only_override_local_installs_when_requested(self):
+        game = self.root / "game"
+        game.mkdir()
+        project = Project(self.root, self.locale, game)
+        metadata = self.root / "metadata"
+        metadata.mkdir()
+        (metadata / "meta.ini").write_text("[mod]\nname=BetterTrans\ndescription=Test\nversion=test\nauthor=Test\n")
+        self.write_patch(self.locale, "guns.csv", [("fix", "G36枪托", "原型 G36")])
+
+        def name(folder):
+            rows = read_csv(folder / f"{self.locale}.csv", GAME_FIELDS)
+            return next(r["Text"] for r in rows if r["Descriptor"] == "fix")
+
+        with patch.object(build, "render_icon", side_effect=lambda source, target: target.write_bytes(b"icon")):
+            result = build.install(project, real_gun_names=True)
+            self.assertEqual(name(result["packages"][0]["target"]), "已有修复")
+            self.assertEqual(list(map(name, result["installed"])), ["G36 枪托"] * 2)
+            self.write_patch(self.locale, "guns.csv", [("unknown", "G36", "原型 G36")])
+            with self.assertRaisesRegex(ValueError, "unknown"):
+                build.install(project, real_gun_names=True)
+            self.assertEqual(list(map(name, result["installed"])), ["G36 枪托"] * 2)
+            build.install(project)
+            self.assertEqual(list(map(name, result["installed"])), ["已有修复"] * 2)
+
     def test_build_ignores_unsaved_worksheet_edits(self):
         self.generate()
         self.edit("other", patched="不应该打包的修改")
