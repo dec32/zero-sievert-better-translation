@@ -14,7 +14,7 @@ and the installed game's Steamworks SDK.
 | [`script/workflow.py`](translation-data.md) | Generate complete worksheets, check them against official data, and save clean patches. |
 | [`script/upstream.py`](upstream-sync.md) | Import official data and its forward-only build lock without modifying work or patches. |
 | [`script/build.py`](build-installation.md) | Package all maintained translations in one BetterTrans Workshop mod and install it with official font settings. |
-| [`script/localization.py`](translation-data.md) | Read and validate translation inputs, merge fix/fill entries, and validate text. |
+| [`script/localization.py`](translation-data.md) | Read and validate translation inputs, merge base translations and validate optional gun names, and validate text. |
 | [`script/release.py`](publishing.md#file-releases) | Publish files to GitHub or Steamworks without changing Workshop page text. |
 | [`script/steam_metadata.py`](publishing.md#steam-page-metadata) | Validate the shared Steam TOML configuration and synchronize localized page text through Steamworks. |
 

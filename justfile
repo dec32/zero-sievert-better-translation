@@ -47,6 +47,6 @@ work lang="" *options:
 check lang="":
     {{python}} script/cli.py check "{{lang}}"
 
-# Confirm the complete worksheet and generate clean fix/fill diffs.
+# Confirm the complete worksheet and generate fix, fill and optional gun name patches.
 patch lang="":
     {{python}} script/cli.py patch "{{lang}}"

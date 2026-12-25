@@ -6,7 +6,7 @@ import tempfile
 
 from localization import (
     TRANSLATION_FIELDS, WORK_FIELDS, csv_bytes, inspect_translation,
-    load_translation, read_csv,
+    is_gun_name, load_translation, read_csv,
 )
 
 REFERENCES = {
@@ -71,7 +71,7 @@ def reference_texts(project):
     path = project.root / "vanilla" / "languages" / locale / f"{locale}.csv"
     if not path.exists():
         return {}
-    return {row["Descriptor"]: row["Text"] for row in load_translation(replace(project, locale=locale))["final"]}
+    return load_translation(replace(project, locale=locale))["editable"]
 
 
 def generate_work(project, refresh=False):
@@ -88,8 +88,9 @@ def generate_work(project, refresh=False):
         previous = read_csv(sheet, WORK_FIELDS)
     opinions = {r["descriptor"]: r["note"] for r in previous}
     references = reference_texts(project)
-    patched = {row["Descriptor"]: row["Text"] for row in data["final"]}
+    patched = data["editable"]
     notes = {row["descriptor"]: row["note"] for row in data["input_fixes"] + data["input_fills"]}
+    notes.update({r["descriptor"]: r["note"] for r in data["guns"]})
     rows = []
     for row in data["official"]:
         key = row["Descriptor"]
@@ -126,14 +127,27 @@ def load_work(project):
 
 def proposed_patches(rows, data):
     by_key = {r["descriptor"]: r for r in rows}
-    fixes, fills = [], []
+    base = {r["descriptor"]: r for r in data["fixes"] + data["fills"]}
+    stale = {r["descriptor"]: r["text"] for r in data["stale"]}
+    fixes, fills, guns = [], [], []
     for original in data["official"]:
-        row = by_key[original["Descriptor"]]
-        if row["patched"] == row["vanilla"]:
-            continue
-        result = {"descriptor": row["descriptor"], "text": row["patched"], "note": row["note"]}
-        (fixes if original["Text"].strip() else fills).append(result)
-    return fixes, fills
+        key = original["Descriptor"]
+        row = by_key[key]
+        result = {"descriptor": key, "text": row["patched"], "note": row["note"]}
+        if is_gun_name(key, data["sources"].get(key, original)["Context"]):
+            # A pre-existing correction or missing translation must remain
+            # available when the player turns real names off.
+            saved = base.get(key)
+            if saved and saved["text"] != row["vanilla"]:
+                (fixes if original["Text"].strip() else fills).append(saved)
+            if row["patched"] == row["vanilla"] or row["patched"] == stale.get(key):
+                continue
+            if saved and row["patched"] == saved["text"]:
+                continue
+            (guns if original["Text"].strip() or saved else fills).append(result)
+        elif row["patched"] != row["vanilla"]:
+            (fixes if original["Text"].strip() else fills).append(result)
+    return fixes, fills, guns
 
 
 def check(project):
@@ -143,15 +157,19 @@ def check(project):
 
 def save_patch(project):
     rows, data = load_work(project)
-    fixes, fills = proposed_patches(rows, data)
-    checked = inspect_translation(project, patch_inputs=(fixes, fills))
+    fixes, fills, guns = proposed_patches(rows, data)
+    checked = inspect_translation(project, patch_inputs=(fixes, fills, guns))
     errors = [i for i in checked["issues"] if i["Severity"] == "error"]
     if errors:
         raise ValueError("Patches unchanged; " + "; ".join(f"{i['Descriptor']}: {i['Message']}" for i in errors))
     # The complete worksheet is the explicit confirmation, including stale fills.
-    replace_files({data["folder"] / "fix.csv": csv_bytes(TRANSLATION_FIELDS, fixes),
-                   data["folder"] / "fill.csv": csv_bytes(TRANSLATION_FIELDS, fills)})
-    print(f"Saved clean patches for {project.locale}: fixed={len(fixes)}, filled={len(fills)}")
+    updates = {data["folder"] / "fix.csv": csv_bytes(TRANSLATION_FIELDS, fixes),
+               data["folder"] / "fill.csv": csv_bytes(TRANSLATION_FIELDS, fills)}
+    gun_path = data["folder"] / "guns.csv"
+    if guns or gun_path.exists():
+        updates[gun_path] = csv_bytes(TRANSLATION_FIELDS, guns)
+    replace_files(updates)
+    print(f"Saved clean patches for {project.locale}: fixed={len(fixes)}, filled={len(fills)}, guns={len(guns)}")
     return checked
 
 
@@ -161,7 +179,7 @@ def progress(project):
     print(f"Upstream Steam build: {lock['steam_build_id'] if lock else 'unlocked; run just sync'}")
     data = load_translation(project)
     print(f"{project.locale}: {len(data['official'])} entries, fixed={len(data['fixes'])}, "
-          f"filled={len(data['fills'])}, stale={len(data['stale'])}, missing={len(data['pending'])}")
+          f"filled={len(data['fills'])}, stale={len(data['stale'])}, missing={len(data['pending'])}, guns={len(data['guns'])}")
     if data["stale"]:
         print("Stale fills retained; compare vanilla and patched in the worksheet before just patch.")
     if data["obsolete"]:

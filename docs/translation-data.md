@@ -14,7 +14,7 @@ descriptor,source,vanilla,reference,patched,context,note
 ```
 
 `source` is English, `vanilla` is the official target text, and `patched` is the
-editable final translation. `context` combines target context, differing English
+editable translation, including any saved real gun name. `context` combines target context, differing English
 context, and character hints. `note` records the reason for an override. The source, vanilla,
 descriptor, and context columns provide the editing context; row ordering is editable.
 Reference text is advisory and is ignored when generating patches.
@@ -51,6 +51,24 @@ is retained but fails saved-patch validation. Neither sync nor reads migrate row
 Removed descriptors remain in their saved file and are excluded from rendering;
 saving the full current worksheet removes those obsolete overrides.
 
+## Optional real gun names
+
+The worksheet uses the same seven columns for all rows. For gun models and
+model-specific parts, a change to a translated name goes to the optional
+`patch/<lang>/guns.csv` with the same `descriptor,text,note` schema. The note
+identifies the mapping. The paired language reference shows its saved real name
+when available. `is_gun_name` uses English weapon contexts and specific descriptor
+families for parts and item names. Generic equipment and UI labels remain ordinary
+translations. Review these families when a game update adds models.
+
+An empty official name needs a default translation first. The first supplied name
+becomes a fill. Later changes go to the optional file. Existing base fixes and
+fills for those descriptors stay in place. Restoring the official or saved base
+text removes the optional name. Optional entries do not count towards coverage.
+Checks compare placeholders, line breaks, capacity and caliber with the base.
+Model numbers can change. Unknown or unrelated descriptors, missing reasons,
+empty names and names identical to the base block the build.
+
 ## Worksheet integrity and saving
 
 The workspace consists of `work.csv` alone. Source, vanilla, and context cells are
@@ -65,8 +83,8 @@ remain advisory even when the other language changes. Saving explicitly confirms
 the complete worksheet as the new patch, including when saved patches changed
 since the worksheet was generated.
 
-Saving validates the complete proposed result before replacing either patch file.
-Both patches are staged with temporary backups. Recoverable I/O failures
+Saving validates the complete proposed result before replacing any patch file.
+All patches are staged with temporary backups. Recoverable I/O failures
 roll back all replacements; failed recovery retains backups and reports their paths.
 Operations are single-writer and not transactional across process crashes.
 

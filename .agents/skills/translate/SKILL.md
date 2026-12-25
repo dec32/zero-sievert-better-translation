@@ -22,6 +22,14 @@ editor or Python's CSV reader/writer so multiline text and quoting survive edits
 For column definitions or patch-format questions, consult
 [the data reference](../../../docs/translation-data.md).
 
+For [real gun names](../../../docs/translation-data.md#optional-real-gun-names),
+use the existing `patched` and `note` columns. Record the fictional name and
+real model in the target language. Verify the mapping against the game's
+`weapon.json` and `w_mod.json` when available. Preserve caliber, capacity and
+special variants. Leave uncertain models unchanged. After switching branches,
+compare the worksheet with saved patches before saving. Preserve unsaved edits
+before refreshing if the worksheet predates the optional names.
+
 For each changed translation:
 
 - Compare English `source`, official `vanilla`, and current `patched` in `context`.
@@ -64,7 +72,7 @@ those rows. Notes on unchanged official text stay in the worksheet.
    [OpenCC review](references/language-variants.md#traditional-chinese-review)
    across the whole worksheet.
 2. Before `just patch <lang>`, account for every new, changed, or removed difference
-   and every stale fill that this **complete worksheet** would save. A stale fill
+   and every optional name and stale fill that this **complete worksheet** would save. A stale fill
    now has official text: compare the two and choose official, retain ours, or revise.
    Set `patched` to `vanilla` to remove an override; an empty `patched` explicitly
    clears nonempty official text. Retain saved translations outside the task's scope.

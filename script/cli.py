@@ -50,7 +50,7 @@ def print_report(project, data):
     errors = sum(item["Severity"] == "error" for item in data["issues"])
     warnings = len(data["issues"]) - errors
     print(f"{project.locale}: {len(data['final'])} entries, fixed={len(data['fixes'])}, "
-          f"filled={len(data['fills'])}, stale={len(data['stale'])}, missing={len(data['pending'])}")
+          f"filled={len(data['fills'])}, stale={len(data['stale'])}, missing={len(data['pending'])}, guns={len(data['guns'])}")
     if not data["source_available"]:
         print("English source unavailable; source comparisons skipped. Run just sync.")
     print(f"Checks: {errors} errors, {warnings} warnings.")
@@ -68,7 +68,7 @@ def main():
         commands.add_parser(name)
     for name, help_text in (("work", "Generate or resume a full translation worksheet"),
                             ("check", "Validate the current worksheet without changing patches"),
-                            ("patch", "Confirm the complete worksheet and save clean fix/fill diffs")):
+                            ("patch", "Confirm the complete worksheet and save fix, fill and optional gun name patches")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("lang", nargs="?", default="", help="Official language ID; defaults to TARGET_LANG")
         if name == "work":

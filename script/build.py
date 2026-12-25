@@ -61,6 +61,25 @@ def format_chinese_rows(rows):
     return [{**row, "Text": format_chinese_text(row["Text"])} for row in rows]
 
 
+def write_gun_names(output, locale, final_rows, guns):
+    """Restore exactly the packaged base text, including any fixes and spacing."""
+    names = {gun["descriptor"]: gun["text"] for gun in guns}
+    original = [{"Descriptor": row["Descriptor"], "Text": row["Text"]}
+                for row in final_rows if row["Descriptor"] in names]
+    real = [{**row, "Text": names[row["Descriptor"]]} for row in original]
+    if locale == "chinese_simplified":
+        real = format_chinese_rows(real)
+    for filename, rows in (("guns.csv", real), ("guns_original.csv", original)):
+        write_csv(output / locale / filename, ["Descriptor", "Text"], rows)
+
+
+def gun_script(locales):
+    template = Path(__file__).with_name("guns.script").read_text(encoding="utf-8")
+    calls = [f'if LanguageAddStrings({json.dumps(locale)}, {json.dumps(locale + "/")} + _file) <= 0 {{ return false }}'
+             for locale in locales]
+    return template.replace("-- LOAD_NAMES", "\n        ".join(calls))
+
+
 def publish(replacements, stage):
     """Replace staged directories with rollback on I/O errors; retain failed recovery."""
     completed = []
@@ -128,7 +147,7 @@ def build(project):
     release = stage / target.name
     output = release / "mods" / mod_id()
     output.mkdir(parents=True)
-    languages, scripts = [], []
+    languages, scripts, gun_locales = [], [], []
     try:
         for data in translations:
             locale = data["locale"]
@@ -138,9 +157,14 @@ def build(project):
                 shutil.copyfile(project.root / "vanilla/languages" / locale / f"{locale}.csv", output / f"{locale}.csv")
             else:
                 write_csv(output / f"{locale}.csv", GAME_FIELDS, final_rows)
+            if data["guns"]:
+                write_gun_names(output, locale, final_rows, data["guns"])
+                gun_locales.append(locale)
             language_name = official["display_name"]
             scripts.append(format_script(locale, language_name, locale, official))
             languages.append({"name": language_name, "locale": locale})
+        if gun_locales:
+            scripts.append(gun_script(gun_locales))
         (output / "init.script").write_text("\n".join(scripts), encoding="utf-8")
         (output / "meta.ini").write_bytes(metadata_bytes)
         render_icon(project.root / "asset/icon.svg", output / "icon.png")

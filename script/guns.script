@@ -1,0 +1,45 @@
+if (ModApiGetVersion() >= 5) {
+    -- Catspeak callbacks can only share mod variables, not enclosing locals.
+    BetterTransApplyNames = func(_enabled) {
+        let _file = if _enabled == 1 { "guns.csv" } else { "guns_original.csv" }
+        -- LOAD_NAMES
+        return true
+    }
+
+    BetterTransRefreshButton = func(_language) {
+        let _enabled = FileDataRead("real_gun_names", 0)
+        let _label = if _enabled == 1 { "Real gun names: On" } else { "Real gun names: Off" }
+        if _language == "chinese_simplified" {
+            _label = if _enabled == 1 { "真实枪名：开" } else { "真实枪名：关" }
+        }
+        if _language == "chinese_traditional" {
+            _label = if _enabled == 1 { "真實槍名：開" } else { "真實槍名：關" }
+        }
+        if _language == "japanese" {
+            _label = if _enabled == 1 { "実銃名：オン" } else { "実銃名：オフ" }
+        }
+        if _language == "korean" {
+            _label = if _enabled == 1 { "실제 총기명 켜짐" } else { "실제 총기명 꺼짐" }
+        }
+        MainMenuButtonAdd("bettertrans_real_guns", _label, func(_id) {
+            let _next = 1 - FileDataRead("real_gun_names", 0)
+            if BetterTransApplyNames(_next) {
+                FileDataWrite("real_gun_names", _next)
+            } else {
+                BetterTransApplyNames(1 - _next)
+                ShowMessage("BetterTrans: Could not load gun names.")
+            }
+            BetterTransRefreshButton(LanguageGetCurrent())
+        })
+    }
+
+    if FileDataRead("real_gun_names", 0) == 1 {
+        if !BetterTransApplyNames(1) {
+            BetterTransApplyNames(0)
+            FileDataWrite("real_gun_names", 0)
+            ShowDebugMessage("BetterTrans: Could not restore gun names.")
+        }
+    }
+    BetterTransRefreshButton(LanguageGetCurrent())
+    EventAssignFunction("language_changed", BetterTransRefreshButton)
+}

@@ -10,6 +10,7 @@ import re
 
 GAME_FIELDS = ["Number", "Descriptor", "Context", "CharLimit", "Text"]
 TRANSLATION_FIELDS = ["descriptor", "text", "note"]
+GUN_QUANTITIES = re.compile(r"\d+(?:\.\d+)?(?=\s*(?:发|發|発|連|발|라운드|rounds?\b|mm\b|ACP\b|[x×]\d))", re.I)
 WORK_FIELDS = ["descriptor", "source", "vanilla", "reference", "patched", "context", "note"]
 PLACEHOLDERS = re.compile(r"\[[A-Z][A-Z0-9_]*\]|%(?:\d+\$)?[-+#0]*\d*(?:\.\d+)?[sdif]|</?[A-Za-z_][A-Za-z0-9_]*(?:=[^<>]*)?>")
 
@@ -103,8 +104,28 @@ def reject_legacy_patch(folder):
         raise ValueError(f"{folder / 'patch.csv'}: legacy input; migrate it to descriptor,text,note fix.csv and fill.csv")
 
 
+# The game also stores models under item.name and misc. Keep generic equipment,
+# weapon types, skill labels and modding UI on the normal translation path.
+GUN_ITEMS = re.compile(
+    r"item\.name\.(?:n45o1|apar|ec_12|ec_15|ec_308|cc12|pmk|carret_n82|paiga_12|oug|np9|"
+    r"rotking_bbsh|commander_voss_ec_74)(?:_|$)"
+)
+GUN_PARTS = re.compile(
+    r"weapon\.mod\.(?:9e_91|batko_mkm|bb_91|bbsh|boulder|ec|ec74|edl|ets|f90|fanaz|frd|g76|"
+    r"grusa|mkm|n1o|n4o1|nb153|nb5|nc_47|nozin|ohotnik_t_12|prk|renindon_700|rp_2000|sector|"
+    r"sha_12|skop|stas_12|stv_40|tr_15|vs_98|zz_vel)_"
+)
+
+
+def is_gun_name(key, context):
+    if key.startswith("weapon.") and context in ("Weapons", "Weapon name"):
+        return key not in ("weapon.santa", "weapon.sawed_off_double_shotgun")
+    return bool(GUN_ITEMS.match(key) or GUN_PARTS.match(key)
+                or key.startswith("misc.32.paiga_12_") or key == "misc.insert.rs_25")
+
+
 def load_translation(project, require_source=False, patch_inputs=None):
-    """Read saved patch roles, or validate a complete proposed pair of patches."""
+    """Read saved patch roles, or validate proposed worksheet patches."""
     locale = project.locale
     folder = project.root / "patch" / locale
     reject_legacy_patch(folder)
@@ -114,7 +135,10 @@ def load_translation(project, require_source=False, patch_inputs=None):
         return read_csv(path, TRANSLATION_FIELDS) if path.exists() else []
 
     stored_fixes, stored_fills = read_patch("fix.csv"), read_patch("fill.csv")
-    input_fixes, input_fills = patch_inputs if patch_inputs is not None else (stored_fixes, stored_fills)
+    if patch_inputs is None:
+        input_fixes, input_fills, guns = stored_fixes, stored_fills, read_patch("guns.csv")
+    else:
+        input_fixes, input_fills, guns = patch_inputs
     stored = input_fixes + input_fills
     known = {row["Descriptor"] for row in official}
     seen = set()
@@ -139,7 +163,12 @@ def load_translation(project, require_source=False, patch_inputs=None):
     translated = {row["Descriptor"]: row["Text"] for row in rendered}
     pending = [row for row in official if not row["Text"].strip()
                and not translated[row["Descriptor"]].strip()]
-    return {"locale": locale, "folder": folder, "work": work, "fixes": fixes, "fills": fills, "official": official,
+    # The worksheet shows the optional translation. The build still uses the
+    # ordinary final rows for the default language and the restore delta.
+    editable = translated.copy()
+    editable.update({row["descriptor"]: row["text"] for row in guns if row["descriptor"] in known})
+    return {"guns": guns, "editable": editable, "locale": locale, "folder": folder, "work": work,
+            "fixes": fixes, "fills": fills, "official": official,
             "stored_fixes": stored_fixes, "stored_fills": stored_fills,
             "input_fixes": input_fixes, "input_fills": input_fills,
             "obsolete": obsolete, "stale": stale, "invalid_fixes": invalid_fixes,
@@ -223,7 +252,7 @@ def inspect_translation(project, patch_inputs=None):
         issues.append({"Severity": "error", "Descriptor": row["descriptor"], "Code": "invalid_fix",
                        "Message": "Official text is empty; fix retained. Resolve in the worksheet and save with just patch."})
 
-    def compare(row, reference, baseline=None):
+    def compare(row, reference, baseline=None, *, gun=False):
         key, text = row["Descriptor"], row["Text"]
         actual = text_features(text)
         expected = text_features(reference) if reference is not None else None
@@ -235,6 +264,10 @@ def inspect_translation(project, patch_inputs=None):
 
         if reference and reference.strip() and not text.strip() and (baseline is None or baseline.strip()):
             issue("warning", "empty", "Text is empty")
+        # Model numbers change by design. Still flag changed capacities and calibers.
+        if gun:
+            for features, value in ((actual, text), (expected, reference)):
+                features["numbers"] = Counter(GUN_QUANTITIES.findall(value))
         for code in ("placeholders", "numbers", "linebreaks"):
             if expected is None or actual[code] == expected[code] or (inherited is not None and actual[code] == inherited[code]):
                 continue
@@ -259,4 +292,22 @@ def inspect_translation(project, patch_inputs=None):
         source = sources.get(key)
         compare(row, source["Text"] if source is not None else None,
                 baseline=original if original.strip() else None)
+    base = {row["Descriptor"]: row for row in data["final"]}
+    variants = []
+    for gun in data["guns"]:
+        key, text = gun["descriptor"], gun["text"]
+        if (key not in base or not is_gun_name(key, sources.get(key, base[key])["Context"])
+                or not base[key]["Text"].strip() or not text.strip() or text == base[key]["Text"]):
+            issues.append({"Severity": "error", "Descriptor": key, "Code": "guns",
+                           "Message": "guns.csv requires a gun descriptor with distinct, nonempty base and real names."})
+            continue
+        note = gun["note"].strip()
+        if not any(c.isalpha() for c in note) or note in (text.strip(), key):
+            issues.append({"Severity": "error", "Descriptor": key, "Code": "gun_reason",
+                           "Message": "Document the weapon mapping in note."})
+        variant = {**base[key], "Text": text}
+        variants.append(variant)
+        compare(variant, base[key]["Text"], gun=True)
+    if locale == "chinese_traditional" and variants:
+        issues.extend(traditional_issues(variants))
     return {**data, "issues": issues}

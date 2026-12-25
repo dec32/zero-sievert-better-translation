@@ -69,6 +69,20 @@ two mods registering the same ID conflict. The current language text can remain 
 reselect the official language after enabling or disabling the mod. init.script contains all
 registrations, with spaced arguments, one offset per line, and JSON-escaped strings.
 
+## Real gun names
+
+For each language with [optional names](translation-data.md#optional-real-gun-names),
+the build writes two `Descriptor,Text` files under the language ID. `guns.csv`
+contains real names and `guns_original.csv` restores the same keys from the
+formatted base translation. Both omit translator notes.
+
+After registering languages, `init.script` uses the Mod API 5 title screen button
+and stores the choice under `real_gun_names` with FileDataWrite. The default is
+off. Turning it on or off loads the matching files for all supported languages
+with LanguageAddStrings. The game reapplies these rows on language changes.
+The language_changed callback refreshes the button label. Older API versions
+skip the button. Mods that overwrite the same descriptors can affect the result.
+
 ## Installation and recovery
 
 `just install` builds once and installs the mod folder into both runtime locations:

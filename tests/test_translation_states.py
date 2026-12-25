@@ -373,6 +373,94 @@ class WorksheetTests(unittest.TestCase):
         self.assertFalse((self.root / "patch/japanese").exists())
         self.assertFalse((self.root / "work/japanese/work.csv").exists())
 
+    def gun_fixture(self):
+        self.write_vanilla(self.root / "vanilla", {self.locale: {
+            **self.official, "weapon.ec_74": "EC 74", "weapon.mod.g76_standard_stock": "G76枪托",
+            "weapon.mod.g76_magazine": "G76 30发弹匣", "item.name.ec_15": "",
+            "weapon.mod.ui.stock": "枪托", "weapon.type.sniper": "狙击枪"}})
+        source = self.root / "vanilla/languages/english/english.csv"
+        rows = read_csv(source, GAME_FIELDS)
+        next(r for r in rows if r["Descriptor"] == "weapon.ec_74")["Context"] = "Weapons"
+        write_csv(source, GAME_FIELDS, rows)
+        self.generate()
+
+    def test_real_names_use_standard_columns_and_do_not_change_base(self):
+        self.gun_fixture()
+        self.assertEqual(WORK_FIELDS, ["descriptor", "source", "vanilla", "reference", "patched", "context", "note"])
+        self.edit("weapon.ec_74", patched="AK-74", note="原型 AK-74")
+        self.edit("weapon.mod.ui.stock", patched="枪托栏", note="这是栏名")
+        self.edit("weapon.type.sniper", patched="狙击步枪", note="类型")
+        self.edit("item.name.ec_15", patched="EC 15")
+        data = self.save()
+        self.assertEqual([r["descriptor"] for r in data["guns"]], ["weapon.ec_74"])
+        self.assertIn("item.name.ec_15", {r["descriptor"] for r in data["fills"]})
+        self.assertTrue({"weapon.mod.ui.stock", "weapon.type.sniper"} <= {r["descriptor"] for r in data["fixes"]})
+        self.edit("item.name.ec_15", patched="AK-15", note="原型 AK-15")
+        self.save()
+        self.sheet.unlink()
+        self.generate()
+        rows = {r["descriptor"]: r for r in read_csv(self.sheet, WORK_FIELDS)}
+        self.assertEqual(rows["weapon.ec_74"]["patched"], "AK-74")
+        self.assertEqual(rows["weapon.ec_74"]["note"], "原型 AK-74")
+        self.assertEqual(rows["item.name.ec_15"]["patched"], "AK-15")
+        self.edit("item.name.ec_15", patched="")
+        self.edit("weapon.ec_74", patched="EC 74")
+        self.save()
+        data = load_translation(self.project)
+        self.assertEqual(data["guns"], [])
+        self.assertEqual(data["editable"]["item.name.ec_15"], "EC 15")
+
+    def test_new_official_name_replaces_stale_base_without_losing_real_name(self):
+        key = "weapon.ec_74"
+        self.write_patch(self.locale, "fill.csv", [(key, "旧补全", "")])
+        self.write_patch(self.locale, "guns.csv", [(key, "AK-74", "原型 AK-74")])
+        self.gun_fixture()
+        result = self.save()
+        self.assertFalse(result["fills"])
+        self.assertEqual(result["editable"][key], "AK-74")
+        self.assertEqual(next(r["Text"] for r in result["final"] if r["Descriptor"] == key), "EC 74")
+
+    def test_invalid_guns_never_replace_saved_patches(self):
+        self.gun_fixture()
+        before = self.snapshot()
+        for text, note in [("AK-74 [NAME]", "多余变量"), ("AK-74", ""), (" ", "空译文")]:
+            with self.subTest(text=text):
+                self.edit("weapon.ec_74", patched=text, note=note)
+                with self.assertRaisesRegex(ValueError, "Patches unchanged"):
+                    self.save()
+                self.assertEqual(before, self.snapshot())
+        self.write_patch(self.locale, "guns.csv", [("removed", "旧名称", "型号"), ("other", "普通", "错误分类")])
+        self.assertEqual(len([i for i in inspect_translation(self.project)["issues"] if i["Code"] == "guns"]), 2)
+
+    def test_gun_model_numbers_can_change_but_capacity_is_checked(self):
+        self.gun_fixture()
+        key = "weapon.mod.g76_magazine"
+        for count, expected in [(30, 0), (20, 1)]:
+            self.edit(key, patched=f"G36 {count}发弹匣", note="现实型号")
+            warnings = [i for i in workflow.check(self.project)["issues"]
+                        if i["Code"] == "numbers" and i["Descriptor"] == key]
+            self.assertEqual(len(warnings), expected)
+
+    def test_gun_package_restores_exact_formatted_base_and_has_no_notes(self):
+        key = "weapon.mod.g76_standard_stock"
+        self.write_patch(self.locale, "fix.csv", [(key, "G76标准枪托", "保留现有配件修正")])
+        self.gun_fixture()
+        self.edit(key, patched="G36标准枪托", note="原型 G36")
+        self.save()
+        metadata = self.root / "metadata"
+        metadata.mkdir()
+        (metadata / "meta.ini").write_text("[mod]\nname=BetterTrans\ndescription=Test\nversion=test\nauthor=Test\n")
+        with patch.object(build, "render_icon", side_effect=lambda source, target: target.write_bytes(b"icon")):
+            folder = build.build(self.project)["packages"][0]["target"]
+        for name, text in [("guns", "G36 标准枪托"), ("guns_original", "G76 标准枪托")]:
+            self.assertEqual(read_csv(folder / self.locale / f"{name}.csv", ["Descriptor", "Text"]),
+                             [{"Descriptor": key, "Text": text}])
+        script = (folder / "init.script").read_text(encoding="utf-8")
+        self.assertIn("ModApiGetVersion() >= 5", script)
+        self.assertIn('LanguageAddStrings("chinese_simplified", "chinese_simplified/" + _file)', script)
+        self.assertIn('EventAssignFunction("language_changed"', script)
+        self.assertNotIn("-- LOAD_NAMES", script)
+
     def test_build_ignores_unsaved_worksheet_edits(self):
         self.generate()
         self.edit("other", patched="不应该打包的修改")

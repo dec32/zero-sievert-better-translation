@@ -101,6 +101,16 @@ class Repository(unittest.TestCase):
         self.git("rm", JA)
         self.git("commit", "-m", TITLE)
 
+    def test_guns_may_overlap_base_but_not_each_other(self):
+        self.stage(JA, HEADER + "a,base,fix typo\n")
+        guns = "patch/japanese/guns.csv"
+        self.stage(guns, HEADER + "a,optional,model name\n")
+        self.git("commit", "-m", TITLE)
+        self.stage(guns, HEADER + "a,optional,model name\na,other,model name\n")
+        self.reject(TITLE, "duplicate")
+        self.stage(guns, HEADER + "a,optional,\n")
+        self.reject(TITLE, "weapon mapping")
+
     def test_fix_reason_uses_staged_bytes(self):
         for note in ("", "  ", "\u200b", "...", "123", "one", "key"):
             with self.subTest(note=note):

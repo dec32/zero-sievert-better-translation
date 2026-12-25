@@ -27,9 +27,9 @@ def staged_language():
         raise ValueError("Commit patch/ translations separately from other files.")
     languages = set()
     for path in patches:
-        match = re.fullmatch(r"patch/([^/]+)/(fix|fill)\.csv", path)
+        match = re.fullmatch(r"patch/([^/]+)/(fix|fill|guns)\.csv", path)
         if not match or match[1] not in LANGUAGES:
-            raise ValueError(f"Expected patch/<official_language_id>/fix.csv or fill.csv, got {path!r}")
+            raise ValueError(f"Expected patch/<official_language_id>/fix.csv, fill.csv or guns.csv, got {path!r}")
         languages.add(match[1])
     if len(languages) != 1:
         raise ValueError("Commit each language separately: " + ", ".join(sorted(languages)))
@@ -40,7 +40,7 @@ def check_csv(path, data, seen):
     rows = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
     if next(rows, None) != ["descriptor", "text", "note"]:
         raise ValueError(f"{path}: expected descriptor,text,note header")
-    is_fix = path.endswith("/fix.csv")
+    is_gun = path.endswith("/guns.csv")
     try:
         for row in rows:
             where = f"{path}:{rows.line_num}"
@@ -50,10 +50,13 @@ def check_csv(path, data, seen):
             if key in seen:
                 raise ValueError(f"{where}: duplicate {key!r}, first seen at {seen[key]}")
             seen[key] = where
-            if is_fix:
+            if is_gun and not row[1].strip():
+                raise ValueError(f"{where}: {key}: empty real gun name")
+            if is_gun or path.endswith("/fix.csv"):
                 text, note = row[1], row[2].strip()
                 if not any(c.isalpha() for c in note) or note in (text.strip(), key):
-                    raise ValueError(f"{where}: {key}: explain the fix in note")
+                    reason = "weapon mapping" if is_gun else "fix"
+                    raise ValueError(f"{where}: {key}: explain the {reason} in note")
     except csv.Error as error:
         raise ValueError(f"{path}:{rows.line_num}: {error}") from error
 
@@ -64,7 +67,7 @@ def check_index():
         return
     seen = {}
     folder = f"patch/{language}/"
-    for entry in git("ls-files", "--stage", "-z", "--", folder+"fix.csv", folder+"fill.csv").split(b"\0"):
+    for entry in git("ls-files", "--stage", "-z", "--", folder+"fix.csv", folder+"fill.csv", folder+"guns.csv").split(b"\0"):
         if not entry:
             continue
         info, name = entry.split(b"\t", 1)
@@ -72,7 +75,7 @@ def check_index():
         path = name.decode()
         if mode not in (b"100644", b"100755") or stage != b"0":
             raise ValueError(f"{path}: expected a regular file without conflicts")
-        check_csv(path, git("cat-file", "blob", oid.decode()), seen)
+        check_csv(path, git("cat-file", "blob", oid.decode()), {} if path.endswith("/guns.csv") else seen)
 
 
 if __name__ == "__main__":
