@@ -58,11 +58,11 @@ then `python3`. The checks use the Python standard library and work without a ga
 installation. Run `python3 .githooks/test_hooks.py` to test them in temporary repositories.
 
 `pre-commit` checks the Git index, including both paths of a rename. A patch commit
-may change only `fix.csv` and `fill.csv` for a single official language. The list
+may change only `fix.csv`, `fill.csv` and `guns.csv` for a single official language. The list
 in [pre_commit.py](.githooks/pre_commit.py) includes Traditional Chinese and must
 be updated when the game adds a language. The hook checks the staged CSV header,
-row structure, descriptor uniqueness across both files and a required reason
-in `note` for each `fix.csv` row. Notes on fills are optional. See the
+row structure, descriptor uniqueness across the base files and separately within
+`guns.csv`, and a reason in `note` for each fix and optional name. Notes on fills are optional. See the
 [translation data reference](docs/translation-data.md) for empty text semantics.
 
 `commit-msg` requires the translation scope to match the staged patch language.
