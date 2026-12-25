@@ -1,0 +1,277 @@
+﻿descriptor,text,note
+weapon.mod.tr_15_wm_stock_war_machine,AR-15 WM ストックウォーマシン,実銃 TR-15 → AR-15
+weapon.mod.tr_15_b_mag_magazine_gen_t3_desert,AR-15 B mag マガジン GEN T3（デザート）,実銃 TR-15 → AR-15
+weapon.mod.tr_15_pistol_grip,AR-15 ピストルグリップ,実銃 TR-15 → AR-15
+weapon.mod.batko_mkm_handguard,TAPCO SKS ハンドガード,実銃 Batko MKM → TAPCO SKS
+weapon.mod.ec_standard_stock,AK スタンダードストック,実銃 EC → AK
+weapon.mod.vs_98_5_round_magazine,SV-98 5連マガジン,実銃 VS-98 → SV-98
+weapon.mod.ec_standard_handguard,AK スタンダードハンドガード,実銃 EC → AK
+weapon.mod.ec_series_long_barrel,AKシリーズロングバレル,実銃 EC → AK
+weapon.mod.prk_standard_handguard,RPK スタンダードハンドガード,実銃 PRK → RPK
+weapon.mod.f90_attachment_rail,P90 アタッチメントレイル,実銃 F90 → P90
+weapon.mod.nc_47_long_barrel,Mk 47 ロングバレル,実銃 NC 47 → Mk 47
+weapon.mod.grusa_double_rail,Groza ダブルレイル,実銃 Grusa → Groza
+weapon.mod.g76_short_barrel,G36 ショートバレル,実銃 G76 → G36
+weapon.mod.fanaz_standard_pistol_grip,FAMAS スタンダードピストルグリップ,実銃 Fanaz → FAMAS
+weapon.mod.sha_12_long_suppressor,ASh-12 ロングサプレッサー,実銃 Sha-12 → ASh-12
+weapon.mod.n4o1_standard_stock,M4A1 スタンダードストック,実銃 N4o1 → M4A1
+weapon.mod.tr_15_black_handguard,AR-15 ブラックハンドガード,実銃 TR-15 → AR-15
+weapon.mod.zz_vel_magazine,AS Val マガジン,実銃 ZZ VEL → AS Val
+weapon.mod.ec_wooden_foregrip_with_rail,AK レイル付き木製フォアグリップ,実銃 EC → AK
+weapon.mod.frd_wooden_stock,SVD 木製ストック,実銃 FRD → SVD
+weapon.mod.ec_b_mag_magazine_gen_t3_desert,AK B mag マガジン GEN T3（デザート）,実銃 EC → AK
+weapon.mod.mkm_handguard,SKS ハンドガード,実銃 MKM → SKS
+weapon.mod.ec_desert_handguard,AK ハンドガード（デザート）,実銃 EC → AK
+weapon.mod.skop_standard_handguard,SCAR スタンダードハンドガード,実銃 Skop → SCAR
+weapon.mod.boulder_standard_grip,Armsel Protecta スタンダードグリップ,実銃 Boulder → Armsel Protecta
+weapon.mod.nb5_pistol_grip,MP5 ピストルグリップ,実銃 NB5 → MP5
+weapon.mod.n1o_standard_stock,M1A スタンダードストック,実銃 N1o → M1A
+weapon.mod.g76_standard_stock,G36 スタンダードストック,実銃 G76 → G36
+weapon.mod.fanaz_60_round_magazine,FAMAS 60連マガジン,実銃 Fanaz → FAMAS
+weapon.mod.tr_15_tactical_stock_grey,AR-15 タクティカルストック（グレー）,実銃 TR-15 → AR-15
+weapon.mod.tr_15_standard_magazine,AR-15 スタンダードマガジン,実銃 TR-15 → AR-15
+weapon.mod.tr_15_desert_pistol_grip,AR-15 ピストルグリップ（デザート）,実銃 TR-15 → AR-15
+weapon.mod.stv_40_15_round_magazine,SVT-40 15連マガジン,実銃 STV-40 → SVT-40
+weapon.mod.vs_98_10_round_magazine,SV-98 10連マガジン,実銃 VS-98 → SV-98
+weapon.mod.ec_series_short_barrel,AK シリーズショートバレル,実銃 EC → AK
+weapon.mod.prk_standard_grip,RPK スタンダードグリップ,実銃 PRK → RPK
+weapon.mod.nb5_stock,MP5 ストック,実銃 NB5 → MP5
+weapon.mod.nc_47_short_barrel,Mk 47 ショートバレル,実銃 NC 47 → Mk 47
+weapon.mod.grusa_single_rail,Groza シングルレイル,実銃 Grusa → Groza
+weapon.mod.edl_10_round_magazine,DVL-10 10連マガジン,実銃 EDL → DVL-10
+weapon.mod.sha_12_short_suppressor,ASh-12 ショートサプレッサー,実銃 Sha-12 → ASh-12
+weapon.mod.tr_15_handguard_lone_moon,AR-15 ハンドガード Lone Moon,実銃 TR-15 → AR-15
+weapon.mod.zz_vel_handguard,AS Val ハンドガード,実銃 ZZ VEL → AS Val
+weapon.mod.ec_wooden_foregrip,AK 木製フォアグリップ,実銃 EC → AK
+weapon.mod.frd_20_round_magazine,SVD 20連マガジン,実銃 FRD → SVD
+weapon.mod.ec_standard_magazine,AK スタンダードマガジン,実銃 EC → AK
+weapon.mod.ec_handguard,AK ハンドガード,実銃 EC → AK
+weapon.mod.skop_standard_pistol_grip,SCAR スタンダードピストルグリップ,実銃 Skop → SCAR
+weapon.mod.bbsh_drum_magazine,PPSh ドラムマガジン,実銃 BBsH → PPSh
+weapon.mod.nb153_stock,MP-153 ストック,実銃 NB153 → MP-153
+weapon.mod.g76_long_handguard_desert,G36 ロングハンドガード（デザート）,実銃 G76 → G36
+weapon.mod.fanaz_30_round_magazine,FAMAS 30連マガジン,実銃 Fanaz → FAMAS
+weapon.mod.tr_15_tactical_stock_desert,AR-15 タクティカルストック（デザート）,実銃 TR-15 → AR-15
+weapon.mod.tr_15_iron_sight,AR-15 アイアンサイト,実銃 TR-15 → AR-15
+weapon.mod.n4o1_standard_pistol_grip,M4A1 スタンダードピストルグリップ,実銃 N4o1 → M4A1
+weapon.mod.stv_40_10_round_magazine,SVT-40 10連マガジン,実銃 STV-40 → SVT-40
+weapon.mod.ec_stock,AK ストック,実銃 EC → AK
+weapon.mod.stas_12_standard_stock,SPAS-12 スタンダードストック,実銃 Stas 12 → SPAS-12
+weapon.mod.ec_101_tactical_magazine,AK-101 タクティカルマガジン,実銃 EC → AK
+weapon.mod.renindon_700_extended_magazine,レミントン 700 拡張マガジン,実銃 Renindon 700 → レミントン 700
+weapon.mod.n1o_skop_magazine_50_round,M1A/SCAR マガジン 50連,実銃 N1o/skop → M1A/SCAR
+weapon.mod.grusa_tactical_suppressor,Groza タクティカルサプレッサー,実銃 Grusa → Groza
+weapon.mod.edl_5_round_magazine,DVL-10 5連マガジン,実銃 EDL → DVL-10
+weapon.mod.sha_12_standard_brake,ASh-12 スタンダードブレーキ,実銃 Sha-12 → ASh-12
+weapon.mod.tr_15_desert_handguard,AR-15 ハンドガード（デザート）,実銃 TR-15 → AR-15
+weapon.mod.zz_vel_pistol_grip,AS Val ピストルグリップ,実銃 ZZ VEL → AS Val
+weapon.mod.ec_74u_handguard,AKS-74U ハンドガード,実銃 EC-74u → AKS-74U
+weapon.mod.frd_10_round_magazine,SVD 10連マガジン,実銃 FRD → SVD
+weapon.mod.ec_standard_pistol_grip,AK スタンダードピストルグリップ,実銃 EC → AK
+weapon.mod.skop_long_barrel,SCAR ロングバレル,実銃 Skop → SCAR
+weapon.mod.bbsh_standard_magazine,PPSh スタンダードマガジン,実銃 BBsH → PPSh
+weapon.mod.g76_long_handguard,G36 ロングハンドガード,実銃 G76 → G36
+weapon.mod.fanaz_20_round_magazine,FAMAS 20連マガジン,実銃 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_green,AR-15 ストック KTR（グリーン）,実銃 TR-15 → AR-15
+weapon.mod.tr_15_handguard_tnr_mt16,AR-15 ハンドガード TNR mt16,実銃 TR-15 → AR-15
+weapon.mod.sector_50_rounds_magazine,クリス ベクター 50連マガジン,実銃 Sector → クリス ベクター
+weapon.mod.tr_15_muzzle_brake,AR-15 マズルブレーキ,実銃 TR-15 → AR-15
+weapon.mod.stv_40_handguard,SVT-40 ハンドガード,実銃 STV-40 → SVT-40
+weapon.mod.stas_12_attachment_rail,SPAS-12 アタッチメントレイル,実銃 Stas 12 → SPAS-12
+weapon.mod.ec_101_standard_magazine,AK-101 スタンダードマガジン,実銃 EC → AK
+weapon.mod.renindon_700_clip_magazine,レミントン 700 クリップマガジン,実銃 Renindon 700 → レミントン 700
+weapon.mod.nb5_30_round_magazine,MP5 30連マガジン,実銃 NB5 → MP5
+weapon.mod.n1o_skop_magazine_30_round,M1A/SCAR マガジン 30連,実銃 N1o/skop → M1A/SCAR
+weapon.mod.grusa_tactical_barrel,Groza タクティカルバレル,実銃 Grusa → Groza
+weapon.mod.edl_pistol_grip,DVL-10 ピストルグリップ,実銃 EDL → DVL-10
+weapon.mod.sha_12_standard_sight,ASh-12 スタンダードサイト,実銃 Sha-12 → ASh-12
+weapon.mod.tr_15_b_mag_magazine_gen_t3_green,AR-15 B マグマガジン GEN T3（グリーン）,実銃 TR-15 → AR-15
+weapon.mod.tr_15_lyua_c_handguard,AR-15 LYUA-C ハンドガード,実銃 TR-15 → AR-15
+weapon.mod.frd_advanced_handguard,SVD アドバンスドハンドガード,実銃 FRD → SVD
+weapon.mod.ec_b_mag_magazine_gen_t3,AK B mag マガジン GEN T3,実銃 EC → AK
+weapon.mod.skop_short_barrel,SCAR ショートバレル,実銃 Skop → SCAR
+weapon.mod.bb_91_30_round_magazine,PP-91 30連マガジン,実銃 BB 91 → PP-91
+weapon.mod.nb153_handguard,MP-153 ハンドガード,実銃 NB153 → MP-153
+weapon.mod.grusa_50_round_magazine,Groza 50連マガジン,実銃 Grusa → Groza
+weapon.mod.g76_short_handguard_desert,G36 ショートハンドガード（デザート）,実銃 G76 → G36
+weapon.mod.fanaz_advanced_rail,FAMAS アドバンスドレイル,実銃 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_black,AR-15 ストック KTR（ブラック）,実銃 TR-15 → AR-15
+weapon.mod.tr_15_handguard_kv_rail,AR-15 ハンドガード KV-レイル,実銃 TR-15 → AR-15
+weapon.mod.sector_21_rounds_magazine,クリス ベクター 21連マガジン,実銃 Sector → クリス ベクター
+weapon.mod.n4o1_long_barrel,M4A1 ロングバレル,実銃 N4o1 → M4A1
+weapon.mod.frd_grip_stock,SVD グリップストック,実銃 FRD → SVD
+weapon.mod.mkm_35_round_magazine,SKS 35連マガジン,実銃 MKM → SKS
+weapon.mod.ec_handguard_pentagoon,AK ハンドガード Pentagoon,実銃 EC → AK
+weapon.mod.skop_stock,SCAR ストック,実銃 Skop → SCAR
+weapon.mod.boulder_6_round_magazine,Armsel Protecta 6連マガジン,実銃 Boulder → Armsel Protecta
+weapon.mod.nb5_20_round_magazine,MP5 20連マガジン,実銃 NB5 → MP5
+weapon.mod.n1o_skop_magazine_20_round,M1A/SCAR マガジン 20連,実銃 N1o/skop → M1A/SCAR
+weapon.mod.grusa_short_barrel,Groza ショートバレル,実銃 Grusa → Groza
+weapon.mod.sha_12_20_round_magazine,ASh-12 20連マガジン,実銃 Sha-12 → ASh-12
+weapon.mod.tr_15_b_mag_magazine_gen_t3,AR-15 B mag マガジン GEN T3,実銃 TR-15 → AR-15
+weapon.mod.n4o1_standard_handguard,M4A1 スタンダードハンドガード,実銃 N4o1 → M4A1
+weapon.mod.ec_stock_yuas,AK ストック YUAS,実銃 EC → AK
+weapon.mod.frd_polymer_handguard,SVD ポリマーハンドガード,実銃 FRD → SVD
+weapon.mod.ec_60_round_magazine,AK 60連マガジン,実銃 EC → AK
+weapon.mod.ec_tacto_savv_pistol_grip_desert,AK Tacto SAVV ピストルグリップ（デザート）,実銃 EC → AK
+weapon.mod.prk_standard_stock,RPK スタンダードストック,実銃 PRK → RPK
+weapon.mod.bb_91_20_round_magazine,PP-91 20連マガジン,実銃 BB 91 → PP-91
+weapon.mod.nozin_modern_stock,モシン・ナガン モダンストック,実銃 Nozin → モシン・ナガン
+weapon.mod.grusa_30_round_magazine,Groza 30連マガジン,実銃 Grusa → Groza
+weapon.mod.g76_short_handguard,G36 ショートハンドガード,実銃 G76 → G36
+weapon.mod.fanaz_attachment_rail,FAMAS アタッチメントレイル,実銃 Fanaz → FAMAS
+weapon.mod.tr_15_stock_ktr_desert,AR-15 ストック KTR（デザート）,実銃 TR-15 → AR-15
+weapon.mod.tr_15_handguard_cak_xru,AR-15 ハンドガード CAK XRU,実銃 TR-15 → AR-15
+weapon.mod.n4o1_short_barrel,M4A1 ショートバレル,実銃 N4o1 → M4A1
+weapon.mod.frd_modern_stock,SVD モダンストック,実銃 FRD → SVD
+weapon.mod.ec74_iron_sight,AK-74 アイアンサイト,実銃 EC74 → AK-74
+weapon.mod.mkm_20_round_magazine,SKS 20連マガジン,実銃 MKM → SKS
+weapon.mod.ec_handguard_aggrexxor,AK ハンドガード Aggrexxor,実銃 EC → AK
+weapon.mod.skop_standard_stock,SCAR スタンダードストック,実銃 Skop → SCAR
+weapon.mod.boulder_12_round_magazine,Armsel Protecta 12連マガジン,実銃 Boulder → Armsel Protecta
+weapon.mod.nb5_handguard,MP5 ハンドガード,実銃 NB5 → MP5
+weapon.mod.n1o_modern_stock,M1A モダンストック,実銃 N1o → M1A
+weapon.mod.g76_advanced_stock,G36 アドバンスドストック,実銃 G76 → G36
+weapon.mod.sha_12_10_round_magazine,ASh-12 10連マガジン,実銃 Sha-12 → ASh-12
+weapon.mod.tr_15_extended_magazine,AR-15 拡張マガジン,実銃 TR-15 → AR-15
+weapon.mod.tr_15_green_pistol_grip,AR-15 ピストルグリップ（グリーン）,実銃 TR-15 → AR-15
+weapon.mod.frd_wooden_handguard,SVD 木製ハンドガード,実銃 FRD → SVD
+weapon.mod.ec_handguard_thukov_desert,AK ハンドガード Thukov（デザート）,実銃 EC → AK
+weapon.mod.ec_tacto_savv_pistol_grip,AK Tacto SAVV ピストルグリップ,実銃 EC → AK
+weapon.mod.prk_drum_magazine,RPK ドラムマガジン,実銃 PRK → RPK
+weapon.mod.bb_91_handguard,PP-91 ハンドガード,実銃 BB 91 → PP-91
+weapon.mod.nozin_wooden_stock,モシン・ナガン 木製ストック,実銃 Nozin → モシン・ナガン
+weapon.mod.grusa_20_round_magazine,Groza 20連マガジン,実銃 Grusa → Groza
+weapon.mod.g76_long_barrel,G36 ロングバレル,実銃 G76 → G36
+weapon.mod.tr_15_stock,AR-15 ストック,実銃 TR-15 → AR-15
+weapon.mod.tr_15_green_handguard,AR-15 ハンドガード（グリーン）,実銃 TR-15 → AR-15
+weapon.mod.zz_vel_30_round_magazine,AS Val 30連マガジン,実銃 ZZ VEL → AS Val
+weapon.mod.ets_stock,APS ストック,実銃 ETS → APS
+weapon.mod.frd_polymer_stock,SVD ポリマーストック,実銃 FRD → SVD
+weapon.mod.mkm_10_round_magazine,SKS 10連マガジン,実銃 MKM → SKS
+weapon.mod.ec_handguard_thukov,AK ハンドガード Thukov,実銃 EC → AK
+weapon.mod.skop_long_handguard,SCAR ロングハンドガード,実銃 Skop → SCAR
+weapon.mod.boulder_attachment_rail,Armsel Protecta アタッチメントレイル,実銃 Boulder → Armsel Protecta
+weapon.mod.nb5_standard_handguard,MP5 スタンダードハンドガード,実銃 NB5 → MP5
+weapon.mod.n1o_archangel_stock,M1A archangel ストック,実銃 N1o → M1A
+weapon.ec_101,AK-101,実銃 EC 101 → AK-101
+weapon.santa_ec_74,サンタ AK-74,実銃 EC 74 → AK-74
+weapon.nb5,MP5,実銃 NB5 → MP5
+weapon.edl,DVL-10,実銃 EDL → DVL-10
+weapon.frd,SVD,実銃 FRD → SVD
+weapon.bbsh_41,PPSh-41,実銃 BBsH 41 → PPSh-41
+weapon.n4o1,M4A1,実銃 N4o1 → M4A1
+weapon.wintar_bk,VSS ヴィントレス,実銃 Wintar BK → VSS ヴィントレス
+weapon.ecm,AKM,実銃 ECM → AKM
+weapon.skop_l,SCAR-L,実銃 Skop L → SCAR-L
+weapon.g_76,G36,実銃 G 76 → G36
+weapon.tus_34,TOZ-34,実銃 Tus 34 → TOZ-34
+weapon.marauder_700_modern,レミントン 700 モダン,実銃 Marauder 700 → レミントン 700
+weapon.nozin_makant,モシン・ナガン,実銃 Nozin Makant → モシン・ナガン
+weapon.sha_12,ASh-12,実銃 Sha-12 → ASh-12
+weapon.stas_12,SPAS-12,実銃 Stas 12 → SPAS-12
+weapon.bb_19_moose,PP-19 ビゾン,実銃 BB 19 MOOSE → PP-19 ビゾン
+weapon.grusa_4,Groza-4,実銃 Grusa 4 → Groza-4
+weapon.vrizz_sector_45_acp,クリス ベクター .45 ACP,実銃 VRIZZ Sector → クリス ベクター
+weapon.ec_74,AK-74,実銃 EC 74 → AK-74
+weapon.mp_133,MP-133,実銃 MP 133 → MP-133
+weapon.fanaz,FAMAS,実銃 Fanaz → FAMAS
+weapon.stv_40,SVT-40,実銃 STV-40 → SVT-40
+weapon.boulder,Armsel Protecta,実銃 Boulder → Armsel Protecta
+weapon.pn_pokarov,マカロフ PM,実銃 PN Pokarov → マカロフ PM
+weapon.ets,APS,実銃 ETS → APS
+weapon.spyder,スコーピオン,実銃 Spyder → スコーピオン
+weapon.f90,P90,実銃 F90 → P90
+weapon.vlok_17,グロック 17,実銃 Vlok 17 → グロック 17
+weapon.pp_kokarev,トカレフ TT-33,実銃 PP Kokarev → トカレフ TT-33
+weapon.prk_16,RPK-16,実銃 PRK 16 → RPK-16
+weapon.nb_153,MP-153,実銃 NB 153 → MP-153
+weapon.atv_40,AVT-40,実銃 ATV-40 → AVT-40
+weapon.vs_98,SV-98,実銃 VS-98 → SV-98
+weapon.bb_91_kerr,PP-91 ケドル,実銃 BB 91 KERR → PP-91 ケドル
+weapon.n1o,M1A,実銃 N1o → M1A
+weapon.vrizz_sector_9x19mm,クリス ベクター 9×19 mm,実銃 VRIZZ Sector → クリス ベクター
+weapon.ec_74u,AKS-74U,実銃 EC 74U → AKS-74U
+weapon.skop_h,SCAR-H,実銃 Skop H → SCAR-H
+weapon.rp_57,FN Five-seveN,実銃 RP 57 → FN Five-seveN
+weapon.batko_mkm,TAPCO SKS,実銃 Batko MKM → TAPCO SKS
+weapon.marauder_700,レミントン 700,実銃 Marauder 700 → レミントン 700
+weapon.nc_47_chimera,Mk 47 キメラ,実銃 NC 47 → Mk 47
+weapon.zz_vel,AS Val,実銃 ZZ VEL → AS Val
+weapon.mkm,SKS,実銃 MKM → SKS
+weapon.grusa_1,Groza-1,実銃 Grusa 1 → Groza-1
+weapon.vnp,UMP,実銃 VNP → UMP
+item.name.n45o1,M45A1,実銃 N45O1 → M45A1
+item.name.apar,ADAR,実銃 APAR → ADAR
+item.name.ec_12,AK-12,実銃 EC 12 → AK-12
+item.name.ec_15,AK-15,実銃 EC 15 → AK-15
+item.name.ec_308,AK-308,実銃 EC 308 → AK-308
+item.name.cc12,AA-12,実銃 CC12 → AA-12
+item.name.pmk,PKM,実銃 PMK → PKM
+item.name.cc12_5_round_magazine,AA-12 5連マガジン,実銃 CC12 → AA-12
+item.name.cc12_10_round_magazine,AA-12 10連マガジン,実銃 CC12 → AA-12
+item.name.cc12_drum_magazine,AA-12 ドラムマガジン,実銃 CC12 → AA-12
+item.name.apar_wooden_stock,ADAR 木製ストック,実銃 APAR → ADAR
+item.name.apar_modern_stock,ADAR モダンストック,実銃 APAR → ADAR
+item.name.apar_wooden_handguard,ADAR 木製ハンドガード,実銃 APAR → ADAR
+item.name.ec_12_standard_stock,AK-12 スタンダードストック,実銃 EC → AK
+item.name.carret_n82,バレット M82,実銃 Carret N82 → バレット M82
+item.name.carret_n82_10_round_magazine,バレット M82 10連マガジン,実銃 Carret N82 → バレット M82
+item.name.carret_n82_5_round_magazine,バレット M82 5連マガジン,実銃 Carret N82 → バレット M82
+weapon.name.paiga_12,Saiga-12,実銃 Paiga-12 → Saiga-12
+item.name.paiga_12_5_round_magazine,Saiga-12 5発マガジン,実銃 Paiga-12 → Saiga-12
+item.name.paiga_12_10_round_magazine,Saiga-12 10発マガジン,実銃 Paiga-12 → Saiga-12
+item.name.paiga_12_20_round_magazine,Saiga-12 20発マガジン,実銃 Paiga-12 → Saiga-12
+item.name.paiga_12_polymer_handguard,Saiga-12 樹脂ハンドガード,実銃 Paiga-12 → Saiga-12
+item.name.paiga_12_short_handguard,Saiga-12 短いハンドガード,実銃 Paiga-12 → Saiga-12
+item.name.paiga_12_tactical_handguard,Saiga-12 タクティカルHG,実銃 Paiga-12 → Saiga-12
+item.name.paiga_12_long_handguard,Saiga-12 長いハンドガード,実銃 Paiga-12 → Saiga-12
+weapon.name.oug,AUG,実銃 OUG → AUG
+weapon.name.oug_9x19mm,AUG 9×19 mm,実銃 OUG → AUG
+item.name.oug_30_round_magazine,AUG 30発マガジン,実銃 OUG → AUG
+item.name.oug_30_round_desert_magazine,AUG 30発砂漠用マガジン,実銃 OUG → AUG
+item.name.oug_60_round_magazine,AUG 60発マガジン,実銃 OUG → AUG
+item.name.oug_foregrip,AUG フォアグリップ,実銃 OUG → AUG
+item.name.oug_green_stock,AUG 緑ストック,実銃 OUG → AUG
+item.name.oug_desert_stock,AUG 砂漠ストック,実銃 OUG → AUG
+item.name.oug_black_stock,AUG 黒ストック,実銃 OUG → AUG
+item.name.oug_default_handguard,AUG デフォルトHG,実銃 OUG → AUG
+item.name.oug_handguard,AUG ハンドガード,実銃 OUG → AUG
+item.name.oug_scope,AUG スコープ,実銃 OUG → AUG
+weapon.name.np9_9x19mm,MP9 9×19 mm,実銃 NP9 → MP9
+weapon.name.np9_45acp,MP9 .45 ACP,実銃 NP9 → MP9
+item.name.np9_20_round_magazine,MP9 20発マガジン,実銃 NP9 → MP9
+item.name.np9_30_round_magazine,MP9 30発マガジン,実銃 NP9 → MP9
+item.name.np9_40_round_magazine,MP9 40発マガジン,実銃 NP9 → MP9
+item.name.rotking_bbsh,ロットキング PPSh,実銃 BBsH → PPSh
+item.name.commander_voss_ec_74,コマンダー・ヴォスAK-74,実銃 EC 74 → AK-74
+misc.32.paiga_12_20_round_magazine_item_name,Saiga-12 20発マガジン,実銃 Paiga-12 → Saiga-12
+misc.32.paiga_12_tactical_handguard_item_name,Saiga-12 タクティカルハンドガード,実銃 Paiga-12 → Saiga-12
+misc.insert.rs_25,SR-25,実銃 RS 25 → SR-25
+weapon.mod.tr_15_handguard_macpul_n_lok,AR-15 ハンドガード Macpul N-LOK,実銃 TR-15 → AR-15
+weapon.mod.tr_15_stock_macpul_psr,AR-15 ストック Macpul PSR,実銃 TR-15 → AR-15
+weapon.mod.tr_15_ergo_pistol_grip_desert,AR-15 エルゴ ピストルグリップ（砂漠）,実銃 TR-15 → AR-15
+weapon.mod.tr_15_b_mag_40_round_magazine_desert,AR-15 B mag 40発マガジン（砂漠）,実銃 TR-15 → AR-15
+weapon.rp_2000,FN F2000,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_polymer_stock,FN F2000 ポリマーストック,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_scope,FN F2000 スコープ,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_default_handguard,FN F2000 デフォルトハンドガード,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_rail_handguard,FN F2000 レイルハンドガード,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_desert_tactical_stock,FN F2000 タクティカルストック（砂漠）,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_skeleton_stock,FN F2000 スケルトンストック,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_exo_shell_stock,FN F2000 外付けシェルストック,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_quad_rail_handguard,FN F2000 クアッドレイルハンドガード,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_shroud_handguard,FN F2000 シュラウドハンドガード,実銃 RP 2000 → FN F2000
+weapon.mod.rp_2000_heat_sink_handguard,FN F2000 ヒートシンクハンドガード,実銃 RP 2000 → FN F2000
+weapon.mod.tr_15_smoked_magazine,AR-15 スモーク付きマガジン,実銃 TR-15 → AR-15
+weapon.mod.tr_15_windowed_45_round_magazine,AR-15 チャフ付き45発マガジン,実銃 TR-15 → AR-15
+weapon.9e_91,9A-91,実銃 9E-91 → 9A-91
+weapon.ec_9,AK-9,実銃 EC 9 → AK-9
+weapon.sp_3nb,SR-3MP,実銃 SP-3NB → SR-3MP
+weapon.zz_vel_heavy,AS Val（重）,実銃 ZZ VEL → AS Val
+weapon.mod.9e_91_20_round_magazine,9A-91 20発マガジン,実銃 9E-91 → 9A-91
+weapon.mod.zz_vel_heavy_rail_handguard,AS Val （重）レイルハンドガード,実銃 ZZ VEL → AS Val
+weapon.mod.9e_91_rail_handguard,9A-91 レイルハンドガード,実銃 9E-91 → 9A-91
+weapon.mod.zz_vel_30_round_polymer_magazine,AS Val 30発ポリマーマガジン,実銃 ZZ VEL → AS Val
+weapon.mod.zz_vel_heavy_tactical_handguard,AS Val （重）タクティカルハンドガード,実銃 ZZ VEL → AS Val
+weapon.ec_74u_shturm,AKS-74U Shturm,実銃 EC 74U → AKS-74U
