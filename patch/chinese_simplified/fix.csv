@@ -8,6 +8,10 @@ npc.networker,中间人,依据角色自述的人脉、情报与委托撮合职�
 npc.the_networker,中间人,依据角色自述的人脉、情报与委托撮合职责，将联络员统一改称中间人；相关提示同步称呼。
 npc.engineer_volkov,工程师 沃尔科夫,工程师是称谓而非姓名组成部分，去除误用的姓名间隔号。
 item.desc.to_use_this_repair_kit_put_the_weapon,将武器装备到主武器栏位，然后右键点击维修工具并选择使用，即可修理武器。,补明右键点击维修工具，而不是武器；保留主武器栏位的操作条件。
+stats.boss_lazar,首领：拉扎尔,统计页的 Boss 前缀未译，按同组 stats.boss_valentin 的“首领：”统一称谓和标点，保留角色名。
+stats.boss_arman,首领：阿尔曼,统计页的 Boss 前缀未译，按同组 stats.boss_valentin 的“首领：”统一称谓和标点，保留角色名。
+stats.boss_orel,首领：奥廖尔,统计页的 Boss 前缀未译，按同组 stats.boss_valentin 的“首领：”统一称谓和标点，保留角色名。
+stats.boss_kibba,首领：肌霸,统计页的 Boss 前缀未译，按同组 stats.boss_valentin 的“首领：”统一称谓和标点，保留角色名。
 stats.total_mutants_killed,猎杀突变体,Mutant 指游戏中的特定敌人类别，统一采用难度选项和存档统计的「突变体」。
 trade.trader.sniper_rifle_and_dmr,狙击枪和精准步枪,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 base.upgrade.building_kit_ammo_1,建造套件: 制弹机1,此处对应 Ammo producer 模块「制弹机」，用模块名标明制作条件或套件用途，避免与成品弹药混淆。
@@ -263,6 +267,7 @@ achievement.name.cannibal,食人者,Cannibal与舔舐伤口不是同义名称。
 achievement.name.aliens_exist,外星人确实存在,补译原本未本地化的成就标题。
 achievement.name.maxed_out_sniper,登峰造极：狙击枪,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
 achievement.desc.kill_50_animals,击杀50只动物,animals不泛指所有变异体，恢复动物类别。
+achievement.desc.defeat_kibba_the_boss_of_the_mall,击杀商场首领肌霸,原译只标注地点，漏掉 the boss of the mall 的首领身份。补为“商场首领”，保留角色名和击杀要求。
 achievement.desc.heal_bleed_heal_hp_at_10hp_or_less,在生命不超过10时止血或恢复生命,不是使用任意医疗用品都满足条件，应明确治疗出血或生命。
 achievement.desc.hold_less_than_10_roubles_at_once,持有少于10卢布,less than 10不包含10，原译不超过包含边界。
 achievement.desc.reach_maximum_level_for_sniper,狙击枪技能达到等级上限,按用户确定的术语，将“狙击步枪”统一为“狙击枪”。
@@ -374,6 +379,7 @@ dialogue.horizon_docks_reworded,听说工业区出现了一个自称为地平线
 credits.lockit_qa,Lockit QA,Lockit是鸣谢中的机构名，不应丢失为泛称本地化QA。
 achievement.name.one_man_s_trash,他人眼中的垃圾,One Man’s Trash并非独属一人，恢复垃圾与珍宝主题。
 achievement.desc.fill_any_container_to_1000_of_a_single,在任一收纳盒中存放1000+个同类物品,single item为同一种物品，原译可误解为混合物品总量。
+achievement.desc.own_each_of_the_bosses_unique_armors,集齐所有首领的专属护甲,原译保留了英文 Boss。按 ui.ux_c3_boss 的“首领”统一称谓，“集齐所有”保留 each 的收集要求。
 item.context.detach_suppressor,卸下消音器,suppressor是消音器，不是所有枪口配件。
 ui.shootingrange.green_is_with_mastery,绿色表示应用枪械精通加成,补明绿色对比线代表枪械精通加成。
 ui.position_already_occupied,该位置已被占用！,某个位置占用不等于所有配件位已满。
